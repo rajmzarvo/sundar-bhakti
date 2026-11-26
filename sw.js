@@ -1,0 +1,7 @@
+const C='sa-bhakti-v4';
+const CORE=["./", "index.html", "manifest.webmanifest", "icon.png", "logo.png", "icon-192.png", "baloo-2-devanagari-600-normal.woff2", "baloo-2-devanagari-800-normal.woff2", "baloo-2-latin-600-normal.woff2", "baloo-2-latin-800-normal.woff2", "durga_t.jpg", "ganesh1_t.jpg", "ganesh2_t.jpg", "hanuman1_t.jpg", "hanuman2_t.jpg", "khatu_t.jpg", "krishna1_t.jpg", "krishna2_t.jpg", "laxmi1_t.jpg", "laxmi2_t.jpg", "ram1_t.jpg", "ram2_t.jpg", "saraswati_t.jpg", "shani_t.jpg", "shiv1_t.jpg", "shiv2_t.jpg", "tiro-devanagari-hindi-devanagari-400-normal.woff2", "tiro-devanagari-hindi-latin-400-normal.woff2", "yatra-one-devanagari-400-normal.woff2", "yatra-one-latin-400-normal.woff2"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const cl=res.clone();caches.open(C).then(c=>c.put('index.html',cl));return res}).catch(()=>caches.match('index.html')));return}
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cl=res.clone();caches.open(C).then(c=>c.put(r,cl))}return res})))});
