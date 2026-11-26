@@ -26,6 +26,13 @@
 @font-face{font-family:Yatra;src:url(yatra-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Tiro;src:url(tiro-devanagari-hindi-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
 @font-face{font-family:Tiro;src:url(tiro-devanagari-hindi-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Baloo;src:url(baloo-thambi-2-tamil-600-normal.woff2) format('woff2');font-weight:600;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:Baloo;src:url(baloo-thambi-2-tamil-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:Baloo;src:url(baloo-tammudu-2-telugu-600-normal.woff2) format('woff2');font-weight:600;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
+@font-face{font-family:Baloo;src:url(baloo-tammudu-2-telugu-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
+@font-face{font-family:Baloo;src:url(baloo-tamma-2-kannada-600-normal.woff2) format('woff2');font-weight:600;unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC}
+@font-face{font-family:Baloo;src:url(baloo-tamma-2-kannada-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC}
+@font-face{font-family:Dancing;src:url(dancing-script-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
 :root{color-scheme:light;--m:#d81ba8;--v:#8a00f0;--deep:#2e0b4f;--ink:#1d1230;--mut:#6b5f7d;--line:#eee6f6;--bg:#fff;--soft:#f7f1ff;--saf:#f59e0b;--mar:#7a1030;--gold:#f7c948;--wa:#1faa59;--grad:linear-gradient(120deg,#e0249f,#8a00f0)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#1a0c2b}
@@ -207,6 +214,24 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
 .row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);font-size:17px;width:100%;text-align:left}
 #toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#2e0b4fee;color:#fff;padding:10px 18px;border-radius:24px;font-size:15px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 #toast.on{opacity:1;transform:translateX(-50%)}
+[hidden]{display:none!important}
+.lang{display:flex;align-items:center;gap:4px;padding:6px 9px 6px 7px;border-radius:20px;background:#f3ebff;border:1.5px solid #e2d2fb;font-weight:800;font-size:14px;color:#4b1d8f;flex:none;line-height:1}
+.lang:active{transform:scale(.96)}
+@media(max-width:380px){.coin{display:none}}
+.brand{white-space:nowrap;overflow:hidden}
+.brand small{overflow:hidden;text-overflow:ellipsis}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.lt{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:16px;border:2px solid var(--line);background:#fff;text-align:left}
+.lt i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:21px;font-weight:800;color:#fff;background:var(--grad)}
+.lt b{display:block;font-size:18px;line-height:1.15}
+.lt small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.lt.on{border-color:var(--v);background:var(--soft);box-shadow:0 4px 14px #8a00f022}
+.hero.gmh{background:linear-gradient(135deg,#4c1d95 0%,#c026d3 52%,#f59e0b 100%)}
+.hero.gmh .cta{color:#9d174d}
+html:lang(ta) .hero h2,html:lang(te) .hero h2,html:lang(kn) .hero h2{font-size:20px}
+#toast{white-space:normal;text-align:center;line-height:1.3}
+.ab{width:auto;min-width:64px;padding:0 8px;text-align:center;line-height:1.15}
+.meta span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -216,7 +241,7 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
 <section class="scr on" id="splash">
   <img class="ic" src="icon.png" alt="">
   <b>Sundar AI</b>
-  <small>अपनी फोटो, अपने अंदाज़ में</small>
+  <small data-i="tag">अपनी फोटो, अपने अंदाज़ में</small>
   <div class="ld"><i></i></div>
   <div class="by">Zarvonis Ventures</div>
 </section>
@@ -225,21 +250,21 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
   <div class="body" id="homeBody">
     <div class="top">
       <img src="icon.png" alt="">
-      <div class="brand">Sundar AI<small>अपनी फोटो, अपने अंदाज़ में</small></div>
+      <div class="brand">Sundar AI<small data-i="tag">अपनी फोटो, अपने अंदाज़ में</small></div>
       <div class="coin"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f7b500"/><circle cx="12" cy="12" r="7" fill="#ffd54a"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#a66a00">S</text></svg>120</div>
-      <button class="ib" id="bell" aria-label="Notifications"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4a3a5f" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+      <button class="lang" id="langBtn" aria-label="Language"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="langLbl">हिंदी</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
     <div class="chips" id="cats"></div>
     <div class="hero" id="heroCard">
       <div class="tx">
-        <span class="tag">NEW · भक्ति स्टेटस</span>
-        <h2>रोज़ नया मंत्र, आपकी फोटो के साथ</h2>
-        <p>भगवान चुनो, फोटो लगाओ, WhatsApp Status पर लगाओ</p>
-        <button class="cta" data-go="start">अपनी फोटो लगाओ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <span class="tag" id="heroTag">NEW · भक्ति स्टेटस</span>
+        <h2 id="heroH">रोज़ नया मंत्र, आपकी फोटो के साथ</h2>
+        <p id="heroP">भगवान चुनो, फोटो लगाओ, WhatsApp Status पर लगाओ</p>
+        <button class="cta" data-go="start"><span data-i="addPhoto">अपनी फोटो लगाओ</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <img id="heroImg" alt="">
     </div>
-    <div class="inst" id="installCard" hidden><img src="icon.png" alt=""><div><b>Sundar AI ऐप फोन में लगाएं</b><small>होम स्क्रीन पर आइकन, एक टैप में खुलेगा</small></div><button class="cta g" id="installBtn">इंस्टॉल</button></div>
+    <div class="inst" id="installCard" hidden><img src="icon.png" alt=""><div><b data-i="instT">Sundar AI ऐप फोन में लगाएं</b><small data-i="instS">होम स्क्रीन पर आइकन, एक टैप में खुलेगा</small></div><button class="cta g" id="installBtn" data-i="instB">इंस्टॉल</button></div>
     <div class="sec"><h3 id="todayH">आज का मंत्र</h3><span id="todayS"></span></div>
     <div class="today">
       <div class="pv" id="todayPv"><div class="sk"></div></div>
@@ -247,33 +272,33 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
         <b id="todayDay"></b>
         <h4 id="todayGod"></h4>
         <p id="todayTxt"></p>
-        <button class="cta g" id="todayBtn">स्टेटस बनाओ</button>
+        <button class="cta g" id="todayBtn" data-i="makeStatus">स्टेटस बनाओ</button>
       </div>
     </div>
-    <div class="sec"><h3>रोज़ का मंत्र</h3><span>7 दिन, 7 भगवान</span></div>
+    <div class="sec" id="weekSec"><h3 data-i="weekH">रोज़ का मंत्र</h3><span data-i="weekS">7 दिन, 7 भगवान</span></div>
     <div class="week" id="week"></div>
-    <div class="sec" id="gridH"><h3>भगवान चुनो</h3><span>टैप करो, स्टेटस तैयार</span></div>
+    <div class="sec" id="gridH"><h3 id="gridT">भगवान चुनो</h3><span id="gridS">टैप करो, स्टेटस तैयार</span></div>
     <div class="grid" id="grid"></div>
   </div>
   <nav class="nav">
-    <button class="on" data-nav="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>होम</button>
-    <button data-nav="bhakti"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c2 3 2 5 0 7-2-2-2-4 0-7z"/><path d="M5 21h14M7 21c0-4 2-7 5-8 3 1 5 4 5 8"/></svg>भक्ति</button>
+    <button class="on" data-nav="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg><span data-i="home">होम</span></button>
+    <button data-nav="bhakti"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c2 3 2 5 0 7-2-2-2-4 0-7z"/><path d="M5 21h14M7 21c0-4 2-7 5-8 3 1 5 4 5 8"/></svg><span data-i="cBhakti">भक्ति</span></button>
     <button data-nav="plus"><span class="plus"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-    <button data-nav="mine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>मेरी फोटो</button>
-    <button data-nav="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>प्रोफाइल</button>
+    <button data-nav="mine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span data-i="mine">मेरी फोटो</span></button>
+    <button data-nav="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i="profile">प्रोफाइल</span></button>
   </nav>
 </section>
 
 <section class="scr" id="photo">
-  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>अपनी फोटो लगाओ</h1></div>
+  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-i="addPhoto">अपनी फोटो लगाओ</h1></div>
   <div class="body">
     <div class="pick">
       <div class="ring"><div><svg width="96" height="96" viewBox="0 0 24 24" fill="#c9b6e4"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"/></svg></div></div>
-      <h2>अपनी सेल्फी लगाओ</h2>
-      <p>आपकी फोटो हर मंत्र स्टेटस पर, आपके नाम के साथ लगेगी</p>
-      <button class="big g" id="btnGal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>गैलरी से फोटो चुनें</button>
-      <button class="big o" id="btnCam"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2e0b4f" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>कैमरा से खींचें</button>
-      <div class="tips"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#22c55e"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg>चेहरा साफ़ दिखे</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#22c55e"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg>अच्छी रोशनी</span></div>
+      <h2 data-i="selfieH">अपनी सेल्फी लगाओ</h2>
+      <p data-i="selfieP">आपकी फोटो हर स्टेटस पर, आपके नाम के साथ लगेगी</p>
+      <button class="big g" id="btnGal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span data-i="gallery">गैलरी से फोटो चुनें</span></button>
+      <button class="big o" id="btnCam"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2e0b4f" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i="camera">कैमरा से खींचें</span></button>
+      <div class="tips"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#22c55e"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg><span data-i="tip1">चेहरा साफ़ दिखे</span></span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#22c55e"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg><span data-i="tip2">अच्छी रोशनी</span></span></div>
     </div>
   </div>
   <input type="file" id="fGal" accept="image/*" hidden>
@@ -281,32 +306,32 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
 </section>
 
 <section class="scr" id="edit">
-  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>फोटो और नाम सेट करो</h1></div>
+  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-i="editT">फोटो और नाम सेट करो</h1></div>
   <div class="body">
     <div class="ed">
       <div class="crop">
-        <div class="cv" id="cropBox"><canvas id="cropCv" width="340" height="340"></canvas><div class="bz" id="busy" hidden><div><span class="spin"></span>बैकग्राउंड हटा रहे हैं…</div></div></div>
-        <div class="seg" id="seg"><button data-mode="cut" class="on">बैकग्राउंड हटाओ</button><button data-mode="circle">गोल फोटो</button></div>
+        <div class="cv" id="cropBox"><canvas id="cropCv" width="340" height="340"></canvas><div class="bz" id="busy" hidden><div><span class="spin"></span><span data-i="busy">बैकग्राउंड हटा रहे हैं…</span></div></div></div>
+        <div class="seg" id="seg"><button data-mode="cut" class="on" data-i="segCut">बैकग्राउंड हटाओ</button><button data-mode="circle" data-i="segCircle">गोल फोटो</button></div>
         <div class="zr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="6"/><path d="M8 11h6M20 20l-4-4"/></svg><input type="range" id="zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="6"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg></div>
         <div class="hint" id="cropHint">फोटो को खिसकाओ और ज़ूम करो</div>
-        <button class="hint" id="changePic" style="color:var(--v);font-weight:800;font-size:14px">दूसरी फोटो चुनो</button>
+        <button class="hint" id="changePic" style="color:var(--v);font-weight:800;font-size:14px" data-i="changePic">दूसरी फोटो चुनो</button>
       </div>
-      <div class="edpv"><div class="pv" id="edPv"><canvas id="edCv" width="324" height="576"></canvas></div><small>लाइव प्रीव्यू</small></div>
-      <div class="f"><label for="nm">आपका नाम</label><input id="nm" maxlength="24" placeholder="जैसे: राज मिश्रा" autocomplete="off"></div>
-      <div class="f"><label for="ln">शहर / पद (ज़रूरी नहीं)</label><input id="ln" maxlength="30" placeholder="जैसे: गोरखपुर" autocomplete="off"></div>
+      <div class="edpv"><div class="pv" id="edPv"><canvas id="edCv" width="324" height="576"></canvas></div><small data-i="livePv">लाइव प्रीव्यू</small></div>
+      <div class="f"><label for="nm" data-i="nameL">आपका नाम</label><input id="nm" maxlength="24" data-ip="namePh" placeholder="जैसे: राज मिश्रा" autocomplete="off"></div>
+      <div class="f"><label for="ln" data-i="lineL">शहर / पद (ज़रूरी नहीं)</label><input id="ln" maxlength="30" data-ip="linePh" placeholder="जैसे: गोरखपुर" autocomplete="off"></div>
     </div>
   </div>
-  <div class="foot"><button class="big g" id="btnMake" style="margin:0">मंत्र स्टेटस बनाओ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="foot"><button class="big g" id="btnMake" style="margin:0"><span data-i="makeStatus">स्टेटस बनाओ</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </section>
 
 <section class="scr" id="making">
   <div class="orb"><canvas id="mkCv" width="256" height="256"></canvas></div>
-  <h2>आपके मंत्र स्टेटस बन रहे हैं…</h2>
-  <div class="steps" id="steps"><div><i>✓</i>फोटो सेट हो रही है</div><div><i>✓</i>भगवान और मंत्र जोड़ रहे हैं</div><div><i>✓</i>आपका नाम लिख रहे हैं</div></div>
+  <h2 data-i="makingH">आपके स्टेटस बन रहे हैं…</h2>
+  <div class="steps" id="steps"><div><i>✓</i><span data-i="step1">फोटो सेट हो रही है</span></div><div><i>✓</i><span data-i="step2">डिज़ाइन और शुभकामना जोड़ रहे हैं</span></div><div><i>✓</i><span data-i="step3">आपका नाम लिख रहे हैं</span></div></div>
 </section>
 
 <section class="scr" id="feed">
-  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>मेरा भक्ति स्टेटस</h1><button class="ib" id="feedEdit" aria-label="Edit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a3a5f" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
+  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="feedTitle">मेरा भक्ति स्टेटस</h1><button class="ib" id="feedEdit" aria-label="Edit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a3a5f" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
   <div class="body" id="feedBody">
     <div class="chips fchips" id="fchips"></div>
     <div id="cards"></div>
@@ -314,12 +339,12 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
 </section>
 
 <section class="scr" id="rset">
-  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>रिज़ल्ट फोटो सेट करो</h1></div>
+  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-i="pRes">रिज़ल्ट फोटो सेट करो</h1></div>
   <div class="body"><div class="rs">
-    <label for="rsPrompt">प्रॉम्प्ट (रिज़ल्ट स्क्रीन पर ऊपर टाइटल में दिखेगा)</label>
+    <label for="rsPrompt" data-i="rsLabel">प्रॉम्प्ट (रिज़ल्ट स्क्रीन पर ऊपर टाइटल में दिखेगा)</label>
     <input id="rsPrompt" maxlength="90" placeholder="Middle photo ko cricketer ke saath bana do" autocomplete="off">
-    <button class="rsdrop" id="rsPick"><img id="rsPrev" alt="" hidden><span id="rsHint"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8a00f0" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><b>रिज़ल्ट फोटो चुनें</b><small>गैलरी से वो फोटो चुनें जो रिज़ल्ट में दिखानी है</small></span></button>
-    <p class="rsnote">Done दबाते ही यह फोटो रिज़ल्ट स्क्रीन पर Share, Download और Edit के साथ दिखेगी।</p>
+    <button class="rsdrop" id="rsPick"><img id="rsPrev" alt="" hidden><span id="rsHint"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8a00f0" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><b data-i="rsPick">रिज़ल्ट फोटो चुनें</b><small data-i="rsPickS">गैलरी से वो फोटो चुनें जो रिज़ल्ट में दिखानी है</small></span></button>
+    <p class="rsnote" data-i="rsNote">Done दबाते ही यह फोटो रिज़ल्ट स्क्रीन पर Share, Download और Edit के साथ दिखेगी।</p>
   </div></div>
   <div class="foot"><button class="big g" id="rsDone" style="margin:0">Done</button></div>
   <input type="file" id="fRes" accept="image/*" hidden>
@@ -340,6 +365,7 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
 <div id="toast"></div>
 </div>
 
+<script>const TX={"hi":{"tag":"अपनी फोटो, अपने अंदाज़ में","cBhakti":"भक्ति","cBday":"जन्मदिन","cTravel":"घूमना-फिरना","heroTag":"NEW · भक्ति स्टेटस","heroH":"रोज़ नया मंत्र, आपकी फोटो के साथ","heroP":"भगवान चुनो, फोटो लगाओ, WhatsApp Status पर लगाओ","addPhoto":"अपनी फोटो लगाओ","gmTag":"NEW · Good Morning स्टेटस","gmHeroH":"हर सुबह नया Good Morning, आपकी फोटो के साथ","gmHeroP":"फूल, सूरज और भगवान के साथ सुंदर सुप्रभात","instT":"Sundar AI ऐप फोन में लगाएं","instS":"होम स्क्रीन पर आइकन, एक टैप में खुलेगा","instB":"इंस्टॉल","todayH":"आज का मंत्र","special":"{d} विशेष","makeStatus":"स्टेटस बनाओ","weekH":"रोज़ का मंत्र","weekS":"7 दिन, 7 भगवान","gridH":"भगवान चुनो","gridS":"टैप करो, स्टेटस तैयार","todayBadge":"आज","gmTodayH":"आज का Good Morning","gmTodayP":"अपनी फोटो और नाम के साथ भेजें","gmH":"Good Morning डिज़ाइन","gmS":"टैप करो, स्टेटस तैयार","home":"होम","mine":"मेरी फोटो","profile":"प्रोफाइल","selfieH":"अपनी सेल्फी लगाओ","selfieP":"आपकी फोटो हर स्टेटस पर, आपके नाम के साथ लगेगी","gallery":"गैलरी से फोटो चुनें","camera":"कैमरा से खींचें","tip1":"चेहरा साफ़ दिखे","tip2":"अच्छी रोशनी","editT":"फोटो और नाम सेट करो","busy":"बैकग्राउंड हटा रहे हैं…","segCut":"बैकग्राउंड हटाओ","segCircle":"गोल फोटो","hintCut":"स्लाइडर से फोटो छोटी-बड़ी करो","hintCircle":"फोटो को खिसकाओ और ज़ूम करो","changePic":"दूसरी फोटो चुनो","livePv":"लाइव प्रीव्यू","nameL":"आपका नाम","lineL":"शहर / पद (ज़रूरी नहीं)","namePh":"जैसे: राज मिश्रा","linePh":"जैसे: गोरखपुर","makingH":"आपके स्टेटस बन रहे हैं…","step1":"फोटो सेट हो रही है","step2":"डिज़ाइन और शुभकामना जोड़ रहे हैं","step3":"आपका नाम लिख रहे हैं","feedB":"मेरा भक्ति स्टेटस","feedG":"मेरा Good Morning","dailyB":"रोज़ सुबह नया स्टेटस","dailyS":"हर दिन आपकी फोटो के साथ तैयार मिलेगा","edit":"एडिट","download":"डाउनलोड","putStatus":"स्टेटस लगाओ","design":"डिज़ाइन बदलो","soon":"जल्द आ रहा है","firstPhoto":"पहले अपनी फोटो लगाओ","badPhoto":"यह फोटो नहीं खुल रही, दूसरी चुनो","cutFail":"बैकग्राउंड नहीं हट पाया, गोल फोटो लगा दी","needName":"अपना नाम लिखो","waitCut":"एक सेकंड, बैकग्राउंड हट रहा है…","saved":"फोटो गैलरी में सेव हो गई","holdSave":"फोटो पर दबाकर रखें और \"Download image\" चुनें","dailyOn":"ठीक है! रोज़ सुबह नया स्टेटस मिलेगा","dailyOff":"रिमाइंडर बंद","newDesign":"नया डिज़ाइन","shSaved":"स्टेटस फोटो सेव हो गई","shReady":"स्टेटस फोटो तैयार है","shNow":"अब WhatsApp पर Status लगाएं:","sh1":"WhatsApp खोलें","sh2":"Updates / Status में कैमरा दबाएं","sh3":"गैलरी से यह फोटो चुनें और भेज दें","waText":"मैंने अपना स्टेटस Sundar AI से बनाया","noPhoto":"अभी फोटो नहीं लगी","pEdit":"फोटो और नाम बदलें","pRes":"रिज़ल्ट फोटो सेट करो","pResView":"मेरी रिज़ल्ट फोटो देखें","pUpd":"ऐप अपडेट करें (नया वर्ज़न लें)","pReset":"सब हटाओ, नया शुरू करो","version":"वर्ज़न","pLang":"भाषा बदलें","cleared":"सब साफ़! नया शुरू करो","updating":"नया वर्ज़न ला रहे हैं…","installed":"ऐप इंस्टॉल हो गया! होम स्क्रीन पर देखें","insA1":"अगर ऊपर ✕ (क्रॉस) दिख रहा है, तो यह किसी दूसरी ऐप के अंदर खुला है। नीचे वाला बटन दबाकर Chrome में खोलें।","insA2":"Chrome में ऊपर ⋮ (तीन बिंदु) दबाएं","insA3":"\"Install app\" या \"Add to Home screen\" चुनें, फिर \"Install\" दबाएं","insChrome":"Chrome में खोलें","iosT":"iPhone पर ऐप लगाएं","ios1":"Safari में नीचे Share बटन दबाएं","ios2":"\"Add to Home Screen\" चुनें","ios3":"ऊपर \"Add\" दबाएं","rsLabel":"प्रॉम्प्ट (रिज़ल्ट स्क्रीन पर ऊपर टाइटल में दिखेगा)","rsPick":"रिज़ल्ट फोटो चुनें","rsPickS":"गैलरी से वो फोटो चुनें जो रिज़ल्ट में दिखानी है","rsNote":"Done दबाते ही यह फोटो रिज़ल्ट स्क्रीन पर Share, Download और Edit के साथ दिखेगी।","rsNeed":"पहले रिज़ल्ट फोटो चुनें","rsNew":"नई फोटो लग गई","fav":"Favourite में सेव हो गई","notImg":"यह फोटो नहीं है, दूसरी चुनो","langT":"भाषा चुनें","rSaved":"फोटो सेव हो गई","rReady":"फोटो तैयार है","rShNow":"अब WhatsApp या Instagram पर भेजें:","rSh2":"चैट या Status में गैलरी से यह फोटो चुनें","rSh3":"भेज दें"},"hg":{"tag":"Apni photo, apne andaaz mein","cBhakti":"Bhakti","cBday":"Janmdin","cTravel":"Travel","heroTag":"NEW · Bhakti Status","heroH":"Roz naya mantra, aapki photo ke saath","heroP":"Bhagwan chuno, photo lagao, WhatsApp Status pe lagao","addPhoto":"Apni photo lagao","gmTag":"NEW · Good Morning Status","gmHeroH":"Har subah naya Good Morning, aapki photo ke saath","gmHeroP":"Phool, suraj aur bhagwan ke saath sundar Good Morning","instT":"Sundar AI app phone mein lagao","instS":"Home screen pe icon, ek tap mein khulega","instB":"Install","todayH":"Aaj ka mantra","special":"{d} special","makeStatus":"Status banao","weekH":"Roz ka mantra","weekS":"7 din, 7 bhagwan","gridH":"Bhagwan chuno","gridS":"Tap karo, status taiyaar","todayBadge":"Aaj","gmTodayH":"Aaj ka Good Morning","gmTodayP":"Apni photo aur naam ke saath bhejo","gmH":"Good Morning designs","gmS":"Tap karo, status taiyaar","home":"Home","mine":"Meri photos","profile":"Profile","selfieH":"Apni selfie lagao","selfieP":"Aapki photo har status pe, naam ke saath lagegi","gallery":"Gallery se upload","camera":"Camera se kheecho","tip1":"Chehra saaf dikhe","tip2":"Achhi roshni","editT":"Photo aur naam set karo","busy":"Background hata rahe hain…","segCut":"Background hatao","segCircle":"Gol photo","hintCut":"Slider se photo chhoti-badi karo","hintCircle":"Photo ko khiskao aur zoom karo","changePic":"Dusri photo chuno","livePv":"Live preview","nameL":"Aapka naam","lineL":"Shehar / pad (optional)","namePh":"Jaise: Raj Mishra","linePh":"Jaise: Gorakhpur","makingH":"Aapke status ban rahe hain…","step1":"Photo set ho rahi hai","step2":"Design aur wishes jod rahe hain","step3":"Aapka naam likh rahe hain","feedB":"Mera Bhakti Status","feedG":"Mera Good Morning","dailyB":"Roz subah naya status","dailyS":"Har din aapki photo ke saath taiyaar milega","edit":"Edit","download":"Download","putStatus":"Status lagao","design":"Design badlo","soon":"Jaldi aa raha hai","firstPhoto":"Pehle apni photo lagao","badPhoto":"Ye photo nahi khul rahi, dusri chuno","cutFail":"Background nahi hat paya, gol photo laga di","needName":"Apna naam likho","waitCut":"Ek second, background hat raha hai…","saved":"Photo gallery mein save ho gayi","holdSave":"Photo pe dabake rakho, \"Download image\" chuno","dailyOn":"Theek hai! Roz subah naya status milega","dailyOff":"Reminder band","newDesign":"Naya design","shSaved":"Status photo save ho gayi","shReady":"Status photo taiyaar hai","shNow":"Ab WhatsApp pe Status lagao:","sh1":"WhatsApp kholo","sh2":"Updates / Status mein camera dabao","sh3":"Gallery se ye photo chuno, bhej do","waText":"Maine apna status Sundar AI se banaya","noPhoto":"Abhi photo nahi lagi","pEdit":"Photo aur naam badlo","pRes":"Result photo set karo","pResView":"Meri result photo dekho","pUpd":"App update karo (naya version)","pReset":"Sab hatao, naya shuru karo","version":"Version","pLang":"Bhasha badlo","cleared":"Sab saaf! Naya shuru karo","updating":"Naya version la rahe hain…","installed":"App install ho gaya! Home screen pe dekho","insA1":"Agar upar ✕ dikh raha hai, to ye kisi dusri app ke andar khula hai. Neeche wala button daba ke Chrome mein kholo.","insA2":"Chrome mein upar ⋮ (teen dot) dabao","insA3":"\"Install app\" ya \"Add to Home screen\" chuno, phir \"Install\" dabao","insChrome":"Chrome mein kholo","iosT":"iPhone pe app lagao","ios1":"Safari mein neeche Share button dabao","ios2":"\"Add to Home Screen\" chuno","ios3":"Upar \"Add\" dabao","rsLabel":"Prompt (result screen pe title mein dikhega)","rsPick":"Result photo chuno","rsPickS":"Gallery se wo photo chuno jo result mein dikhani hai","rsNote":"Done dabate hi ye photo result screen pe Share, Download aur Edit ke saath dikhegi.","rsNeed":"Pehle result photo chuno","rsNew":"Nayi photo lag gayi","fav":"Favourite mein save ho gayi","notImg":"Ye photo nahi hai, dusri chuno","langT":"Bhasha chuno","rSaved":"Photo save ho gayi","rReady":"Photo taiyaar hai","rShNow":"Ab WhatsApp ya Instagram pe bhejo:","rSh2":"Chat ya Status mein gallery se ye photo chuno","rSh3":"Bhej do"},"en":{"tag":"Your photo, your style","cBhakti":"Devotional","cBday":"Birthday","cTravel":"Travel","heroTag":"NEW · Devotional Status","heroH":"A new mantra every day, with your photo","heroP":"Pick a deity, add your photo, post it on WhatsApp Status","addPhoto":"Add your photo","gmTag":"NEW · Good Morning Status","gmHeroH":"A fresh Good Morning every day, with your photo","gmHeroP":"Lovely wishes with flowers, sunrise and blessings","instT":"Install Sundar AI on your phone","instS":"Icon on your home screen, opens in one tap","instB":"Install","todayH":"Today's mantra","special":"{d} special","makeStatus":"Make status","weekH":"Daily mantra","weekS":"7 days, 7 deities","gridH":"Choose a deity","gridS":"Tap and your status is ready","todayBadge":"Today","gmTodayH":"Today's Good Morning","gmTodayP":"Send it with your photo and name","gmH":"Good Morning designs","gmS":"Tap and your status is ready","home":"Home","mine":"My photos","profile":"Profile","selfieH":"Add your selfie","selfieP":"Your photo goes on every status, with your name","gallery":"Choose from gallery","camera":"Take a photo","tip1":"Face clearly visible","tip2":"Good light","editT":"Set photo and name","busy":"Removing background…","segCut":"Remove background","segCircle":"Round photo","hintCut":"Use the slider to resize","hintCircle":"Drag and zoom the photo","changePic":"Choose another photo","livePv":"Live preview","nameL":"Your name","lineL":"City / title (optional)","namePh":"e.g. Raj Mishra","linePh":"e.g. Gorakhpur","makingH":"Making your statuses…","step1":"Setting your photo","step2":"Adding designs and wishes","step3":"Writing your name","feedB":"My Devotional Status","feedG":"My Good Morning","dailyB":"A new status every morning","dailyS":"Ready every day with your photo","edit":"Edit","download":"Download","putStatus":"Post status","design":"Change design","soon":"Coming soon","firstPhoto":"Add your photo first","badPhoto":"This photo won't open, pick another","cutFail":"Couldn't remove the background, using a round photo","needName":"Write your name","waitCut":"One second, removing background…","saved":"Saved to your gallery","holdSave":"Long-press the photo and choose \"Download image\"","dailyOn":"Done! You'll get a new status every morning","dailyOff":"Reminder off","newDesign":"New design","shSaved":"Status photo saved","shReady":"Status photo is ready","shNow":"Now post it on WhatsApp Status:","sh1":"Open WhatsApp","sh2":"Tap the camera in Updates / Status","sh3":"Pick this photo from the gallery and send","waText":"I made my status with Sundar AI","noPhoto":"No photo yet","pEdit":"Change photo and name","pRes":"Set result photo","pResView":"View my result photo","pUpd":"Update app (get the new version)","pReset":"Clear everything, start fresh","version":"Version","pLang":"Change language","cleared":"All cleared! Start fresh","updating":"Getting the new version…","installed":"App installed! Check your home screen","insA1":"If you see ✕ at the top, this opened inside another app. Tap the button below to open it in Chrome.","insA2":"In Chrome, tap ⋮ (three dots) at the top","insA3":"Choose \"Install app\" or \"Add to Home screen\", then tap \"Install\"","insChrome":"Open in Chrome","iosT":"Install on iPhone","ios1":"In Safari, tap the Share button at the bottom","ios2":"Choose \"Add to Home Screen\"","ios3":"Tap \"Add\" at the top","rsLabel":"Prompt (shown as the title on the result screen)","rsPick":"Choose result photo","rsPickS":"Pick the photo you want to show as the result","rsNote":"Tap Done to see this photo with Share, Download and Edit.","rsNeed":"Choose a result photo first","rsNew":"New photo added","fav":"Saved to favourites","notImg":"That's not a photo, pick another","langT":"Choose language","rSaved":"Photo saved","rReady":"Photo is ready","rShNow":"Now send it on WhatsApp or Instagram:","rSh2":"In a chat or Status, pick this photo from the gallery","rSh3":"Send"},"ta":{"tag":"உங்கள் புகைப்படம், உங்கள் ஸ்டைலில்","cBhakti":"பக்தி","cBday":"பிறந்தநாள்","cTravel":"பயணம்","heroTag":"NEW · பக்தி ஸ்டேட்டஸ்","heroH":"தினமும் புதிய மந்திரம், உங்கள் புகைப்படத்துடன்","heroP":"தெய்வத்தைத் தேர்ந்தெடுத்து, புகைப்படம் சேர்த்து, WhatsApp Status-ல் வையுங்கள்","addPhoto":"உங்கள் புகைப்படம் சேர்க்கவும்","gmTag":"NEW · Good Morning ஸ்டேட்டஸ்","gmHeroH":"ஒவ்வொரு காலையும் புதிய Good Morning, உங்கள் புகைப்படத்துடன்","gmHeroP":"மலர்கள், சூரிய உதயம், இறை அருளுடன் அழகான வாழ்த்துகள்","instT":"Sundar AI ஆப்பை போனில் நிறுவுங்கள்","instS":"முகப்புத் திரையில் ஐகான், ஒரே தட்டலில் திறக்கும்","instB":"நிறுவு","todayH":"இன்றைய மந்திரம்","special":"{d} சிறப்பு","makeStatus":"ஸ்டேட்டஸ் உருவாக்கு","weekH":"தினசரி மந்திரம்","weekS":"7 நாட்கள், 7 தெய்வங்கள்","gridH":"தெய்வத்தைத் தேர்ந்தெடுங்கள்","gridS":"தட்டினால் ஸ்டேட்டஸ் தயார்","todayBadge":"இன்று","gmTodayH":"இன்றைய Good Morning","gmTodayP":"உங்கள் புகைப்படம், பெயருடன் அனுப்புங்கள்","gmH":"Good Morning டிசைன்கள்","gmS":"தட்டினால் ஸ்டேட்டஸ் தயார்","home":"முகப்பு","mine":"என் படங்கள்","profile":"சுயவிவரம்","selfieH":"உங்கள் செல்ஃபியைச் சேர்க்கவும்","selfieP":"ஒவ்வொரு ஸ்டேட்டஸிலும் உங்கள் புகைப்படம் பெயருடன் வரும்","gallery":"கேலரியிலிருந்து தேர்வு செய்","camera":"கேமராவில் எடு","tip1":"முகம் தெளிவாக","tip2":"நல்ல வெளிச்சம்","editT":"புகைப்படம், பெயர் அமைக்கவும்","busy":"பின்னணியை நீக்குகிறோம்…","segCut":"பின்னணி நீக்கு","segCircle":"வட்டப் படம்","hintCut":"ஸ்லைடரால் அளவை மாற்றுங்கள்","hintCircle":"படத்தை நகர்த்தி பெரிதாக்குங்கள்","changePic":"வேறு படம் தேர்வு செய்","livePv":"நேரடி முன்னோட்டம்","nameL":"உங்கள் பெயர்","lineL":"ஊர் / பதவி (விருப்பம்)","namePh":"எ.கா: ராஜ்","linePh":"எ.கா: சென்னை","makingH":"உங்கள் ஸ்டேட்டஸ்கள் தயாராகின்றன…","step1":"புகைப்படம் அமைக்கப்படுகிறது","step2":"டிசைன், வாழ்த்துகள் சேர்க்கப்படுகின்றன","step3":"உங்கள் பெயர் எழுதப்படுகிறது","feedB":"என் பக்தி ஸ்டேட்டஸ்","feedG":"என் Good Morning","dailyB":"தினமும் காலையில் புதிய ஸ்டேட்டஸ்","dailyS":"தினமும் உங்கள் புகைப்படத்துடன் தயார்","edit":"திருத்து","download":"பதிவிறக்கு","putStatus":"ஸ்டேட்டஸ் வை","design":"டிசைன் மாற்று","soon":"விரைவில் வருகிறது","firstPhoto":"முதலில் உங்கள் புகைப்படம் சேர்க்கவும்","badPhoto":"இந்தப் படம் திறக்கவில்லை, வேறு தேர்வு செய்யுங்கள்","cutFail":"பின்னணி நீக்க முடியவில்லை, வட்டப் படம் வைத்தோம்","needName":"உங்கள் பெயரை எழுதுங்கள்","waitCut":"ஒரு நொடி, பின்னணி நீக்கப்படுகிறது…","saved":"கேலரியில் சேமிக்கப்பட்டது","holdSave":"படத்தை அழுத்திப் பிடித்து \"Download image\" தேர்வு செய்யுங்கள்","dailyOn":"சரி! தினமும் காலையில் புதிய ஸ்டேட்டஸ் கிடைக்கும்","dailyOff":"நினைவூட்டல் நிறுத்தப்பட்டது","newDesign":"புதிய டிசைன்","shSaved":"ஸ்டேட்டஸ் படம் சேமிக்கப்பட்டது","shReady":"ஸ்டேட்டஸ் படம் தயார்","shNow":"இப்போது WhatsApp Status-ல் வையுங்கள்:","sh1":"WhatsApp திறக்கவும்","sh2":"Updates / Status-ல் கேமராவைத் தட்டுங்கள்","sh3":"கேலரியில் இந்தப் படத்தைத் தேர்ந்து அனுப்புங்கள்","waText":"என் ஸ்டேட்டஸை Sundar AI-ல் உருவாக்கினேன்","noPhoto":"இன்னும் புகைப்படம் இல்லை","pEdit":"புகைப்படம், பெயர் மாற்று","pRes":"முடிவுப் படத்தை அமை","pResView":"என் முடிவுப் படத்தைப் பார்","pUpd":"ஆப்பைப் புதுப்பி (புதிய பதிப்பு)","pReset":"அனைத்தையும் அழித்து புதிதாகத் தொடங்கு","version":"பதிப்பு","pLang":"மொழியை மாற்று","cleared":"அனைத்தும் அழிக்கப்பட்டது! புதிதாகத் தொடங்குங்கள்","updating":"புதிய பதிப்பு ஏற்றப்படுகிறது…","installed":"ஆப் நிறுவப்பட்டது! முகப்புத் திரையில் பாருங்கள்","insA1":"மேலே ✕ தெரிந்தால், இது வேறு ஒரு ஆப்பிற்குள் திறந்துள்ளது. கீழே உள்ள பொத்தானைத் தட்டி Chrome-ல் திறக்கவும்.","insA2":"Chrome-ல் மேலே ⋮ (மூன்று புள்ளி) தட்டுங்கள்","insA3":"\"Install app\" அல்லது \"Add to Home screen\" தேர்வு செய்து, \"Install\" தட்டுங்கள்","insChrome":"Chrome-ல் திற","iosT":"iPhone-ல் ஆப்பை நிறுவுங்கள்","ios1":"Safari-ல் கீழே Share பொத்தானைத் தட்டுங்கள்","ios2":"\"Add to Home Screen\" தேர்வு செய்யுங்கள்","ios3":"மேலே \"Add\" தட்டுங்கள்","rsLabel":"ப்ராம்ப்ட் (முடிவுத் திரையின் தலைப்பில் வரும்)","rsPick":"முடிவுப் படத்தைத் தேர்வு செய்","rsPickS":"முடிவாகக் காட்ட வேண்டிய படத்தை கேலரியில் தேர்வு செய்யுங்கள்","rsNote":"Done தட்டியதும் இந்தப் படம் Share, Download, Edit உடன் தெரியும்.","rsNeed":"முதலில் முடிவுப் படத்தைத் தேர்வு செய்யுங்கள்","rsNew":"புதிய படம் சேர்க்கப்பட்டது","fav":"பிடித்தவையில் சேமிக்கப்பட்டது","notImg":"இது படம் அல்ல, வேறு தேர்வு செய்யுங்கள்","langT":"மொழியைத் தேர்வு செய்யுங்கள்","rSaved":"படம் சேமிக்கப்பட்டது","rReady":"படம் தயார்","rShNow":"இப்போது WhatsApp அல்லது Instagram-ல் அனுப்புங்கள்:","rSh2":"சாட் அல்லது Status-ல் கேலரியிலிருந்து இந்தப் படத்தைத் தேர்வு செய்யுங்கள்","rSh3":"அனுப்புங்கள்"},"te":{"tag":"మీ ఫోటో, మీ స్టైల్‌లో","cBhakti":"భక్తి","cBday":"పుట్టినరోజు","cTravel":"ప్రయాణం","heroTag":"NEW · భక్తి స్టేటస్","heroH":"ప్రతిరోజూ కొత్త మంత్రం, మీ ఫోటోతో","heroP":"దేవుడిని ఎంచుకోండి, ఫోటో పెట్టి, WhatsApp Status లో పెట్టండి","addPhoto":"మీ ఫోటో పెట్టండి","gmTag":"NEW · Good Morning స్టేటస్","gmHeroH":"ప్రతి ఉదయం కొత్త Good Morning, మీ ఫోటోతో","gmHeroP":"పూలు, సూర్యోదయం, దైవ ఆశీస్సులతో అందమైన శుభాకాంక్షలు","instT":"Sundar AI యాప్‌ను ఫోన్‌లో ఇన్‌స్టాల్ చేయండి","instS":"హోమ్ స్క్రీన్‌పై ఐకాన్, ఒక్క ట్యాప్‌తో తెరుచుకుంటుంది","instB":"ఇన్‌స్టాల్","todayH":"ఈరోజు మంత్రం","special":"{d} ప్రత్యేకం","makeStatus":"స్టేటస్ చేయండి","weekH":"రోజువారీ మంత్రం","weekS":"7 రోజులు, 7 దేవుళ్లు","gridH":"దేవుడిని ఎంచుకోండి","gridS":"ట్యాప్ చేస్తే స్టేటస్ రెడీ","todayBadge":"ఈరోజు","gmTodayH":"ఈరోజు Good Morning","gmTodayP":"మీ ఫోటో, పేరుతో పంపండి","gmH":"Good Morning డిజైన్లు","gmS":"ట్యాప్ చేస్తే స్టేటస్ రెడీ","home":"హోమ్","mine":"నా ఫోటోలు","profile":"ప్రొఫైల్","selfieH":"మీ సెల్ఫీ పెట్టండి","selfieP":"ప్రతి స్టేటస్‌పై మీ ఫోటో, మీ పేరుతో వస్తుంది","gallery":"గ్యాలరీ నుండి ఎంచుకోండి","camera":"కెమెరాతో తీయండి","tip1":"ముఖం స్పష్టంగా","tip2":"మంచి వెలుతురు","editT":"ఫోటో, పేరు సెట్ చేయండి","busy":"బ్యాక్‌గ్రౌండ్ తొలగిస్తున్నాం…","segCut":"బ్యాక్‌గ్రౌండ్ తీసేయండి","segCircle":"గుండ్రని ఫోటో","hintCut":"స్లైడర్‌తో సైజ్ మార్చండి","hintCircle":"ఫోటోను జరిపి జూమ్ చేయండి","changePic":"వేరే ఫోటో ఎంచుకోండి","livePv":"లైవ్ ప్రివ్యూ","nameL":"మీ పేరు","lineL":"ఊరు / హోదా (ఐచ్ఛికం)","namePh":"ఉదా: రాజ్","linePh":"ఉదా: హైదరాబాద్","makingH":"మీ స్టేటస్‌లు తయారవుతున్నాయి…","step1":"ఫోటో సెట్ అవుతోంది","step2":"డిజైన్లు, శుభాకాంక్షలు జోడిస్తున్నాం","step3":"మీ పేరు రాస్తున్నాం","feedB":"నా భక్తి స్టేటస్","feedG":"నా Good Morning","dailyB":"ప్రతి ఉదయం కొత్త స్టేటస్","dailyS":"ప్రతిరోజూ మీ ఫోటోతో సిద్ధంగా ఉంటుంది","edit":"ఎడిట్","download":"డౌన్‌లోడ్","putStatus":"స్టేటస్ పెట్టండి","design":"డిజైన్ మార్చండి","soon":"త్వరలో వస్తోంది","firstPhoto":"ముందు మీ ఫోటో పెట్టండి","badPhoto":"ఈ ఫోటో తెరుచుకోవడం లేదు, వేరేది ఎంచుకోండి","cutFail":"బ్యాక్‌గ్రౌండ్ తీయలేకపోయాం, గుండ్రని ఫోటో పెట్టాం","needName":"మీ పేరు రాయండి","waitCut":"ఒక్క క్షణం, బ్యాక్‌గ్రౌండ్ తీస్తున్నాం…","saved":"గ్యాలరీలో సేవ్ అయింది","holdSave":"ఫోటోపై నొక్కి పట్టి \"Download image\" ఎంచుకోండి","dailyOn":"సరే! ప్రతి ఉదయం కొత్త స్టేటస్ వస్తుంది","dailyOff":"రిమైండర్ ఆఫ్","newDesign":"కొత్త డిజైన్","shSaved":"స్టేటస్ ఫోటో సేవ్ అయింది","shReady":"స్టేటస్ ఫోటో సిద్ధం","shNow":"ఇప్పుడు WhatsApp Status లో పెట్టండి:","sh1":"WhatsApp తెరవండి","sh2":"Updates / Status లో కెమెరా నొక్కండి","sh3":"గ్యాలరీ నుండి ఈ ఫోటో ఎంచుకుని పంపండి","waText":"నా స్టేటస్‌ను Sundar AI తో చేశాను","noPhoto":"ఇంకా ఫోటో లేదు","pEdit":"ఫోటో, పేరు మార్చండి","pRes":"రిజల్ట్ ఫోటో సెట్ చేయండి","pResView":"నా రిజల్ట్ ఫోటో చూడండి","pUpd":"యాప్ అప్‌డేట్ చేయండి (కొత్త వెర్షన్)","pReset":"అన్నీ తీసేసి కొత్తగా మొదలుపెట్టండి","version":"వెర్షన్","pLang":"భాష మార్చండి","cleared":"అన్నీ క్లియర్! కొత్తగా మొదలుపెట్టండి","updating":"కొత్త వెర్షన్ వస్తోంది…","installed":"యాప్ ఇన్‌స్టాల్ అయింది! హోమ్ స్క్రీన్‌లో చూడండి","insA1":"పైన ✕ కనిపిస్తే, ఇది వేరే యాప్ లోపల తెరుచుకుంది. కింది బటన్ నొక్కి Chrome లో తెరవండి.","insA2":"Chrome లో పైన ⋮ (మూడు చుక్కలు) నొక్కండి","insA3":"\"Install app\" లేదా \"Add to Home screen\" ఎంచుకుని, \"Install\" నొక్కండి","insChrome":"Chrome లో తెరవండి","iosT":"iPhone లో యాప్ పెట్టండి","ios1":"Safari లో కింద Share బటన్ నొక్కండి","ios2":"\"Add to Home Screen\" ఎంచుకోండి","ios3":"పైన \"Add\" నొక్కండి","rsLabel":"ప్రాంప్ట్ (రిజల్ట్ స్క్రీన్ టైటిల్‌లో కనిపిస్తుంది)","rsPick":"రిజల్ట్ ఫోటో ఎంచుకోండి","rsPickS":"రిజల్ట్‌గా చూపాల్సిన ఫోటోను గ్యాలరీ నుండి ఎంచుకోండి","rsNote":"Done నొక్కగానే ఈ ఫోటో Share, Download, Edit తో కనిపిస్తుంది.","rsNeed":"ముందు రిజల్ట్ ఫోటో ఎంచుకోండి","rsNew":"కొత్త ఫోటో పెట్టాం","fav":"ఫేవరెట్‌లో సేవ్ అయింది","notImg":"ఇది ఫోటో కాదు, వేరేది ఎంచుకోండి","langT":"భాషను ఎంచుకోండి","rSaved":"ఫోటో సేవ్ అయింది","rReady":"ఫోటో సిద్ధం","rShNow":"ఇప్పుడు WhatsApp లేదా Instagram లో పంపండి:","rSh2":"చాట్ లేదా Status లో గ్యాలరీ నుండి ఈ ఫోటో ఎంచుకోండి","rSh3":"పంపండి"},"kn":{"tag":"ನಿಮ್ಮ ಫೋಟೋ, ನಿಮ್ಮ ಶೈಲಿಯಲ್ಲಿ","cBhakti":"ಭಕ್ತಿ","cBday":"ಹುಟ್ಟುಹಬ್ಬ","cTravel":"ಪ್ರವಾಸ","heroTag":"NEW · ಭಕ್ತಿ ಸ್ಟೇಟಸ್","heroH":"ಪ್ರತಿದಿನ ಹೊಸ ಮಂತ್ರ, ನಿಮ್ಮ ಫೋಟೋದೊಂದಿಗೆ","heroP":"ದೇವರನ್ನು ಆರಿಸಿ, ಫೋಟೋ ಹಾಕಿ, WhatsApp Status ನಲ್ಲಿ ಹಾಕಿ","addPhoto":"ನಿಮ್ಮ ಫೋಟೋ ಹಾಕಿ","gmTag":"NEW · Good Morning ಸ್ಟೇಟಸ್","gmHeroH":"ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಹೊಸ Good Morning, ನಿಮ್ಮ ಫೋಟೋದೊಂದಿಗೆ","gmHeroP":"ಹೂವು, ಸೂರ್ಯೋದಯ, ದೈವ ಆಶೀರ್ವಾದದೊಂದಿಗೆ ಸುಂದರ ಶುಭಾಶಯಗಳು","instT":"Sundar AI ಆ್ಯಪ್ ಅನ್ನು ಫೋನ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ","instS":"ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಐಕಾನ್, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ","instB":"ಇನ್‌ಸ್ಟಾಲ್","todayH":"ಇಂದಿನ ಮಂತ್ರ","special":"{d} ವಿಶೇಷ","makeStatus":"ಸ್ಟೇಟಸ್ ಮಾಡಿ","weekH":"ದಿನದ ಮಂತ್ರ","weekS":"7 ದಿನ, 7 ದೇವರು","gridH":"ದೇವರನ್ನು ಆರಿಸಿ","gridS":"ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಸ್ಟೇಟಸ್ ರೆಡಿ","todayBadge":"ಇಂದು","gmTodayH":"ಇಂದಿನ Good Morning","gmTodayP":"ನಿಮ್ಮ ಫೋಟೋ ಮತ್ತು ಹೆಸರಿನೊಂದಿಗೆ ಕಳುಹಿಸಿ","gmH":"Good Morning ವಿನ್ಯಾಸಗಳು","gmS":"ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಸ್ಟೇಟಸ್ ರೆಡಿ","home":"ಮುಖಪುಟ","mine":"ನನ್ನ ಫೋಟೋಗಳು","profile":"ಪ್ರೊಫೈಲ್","selfieH":"ನಿಮ್ಮ ಸೆಲ್ಫಿ ಹಾಕಿ","selfieP":"ಪ್ರತಿ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಫೋಟೋ ಹೆಸರಿನೊಂದಿಗೆ ಬರುತ್ತದೆ","gallery":"ಗ್ಯಾಲರಿಯಿಂದ ಆರಿಸಿ","camera":"ಕ್ಯಾಮೆರಾದಿಂದ ತೆಗೆಯಿರಿ","tip1":"ಮುಖ ಸ್ಪಷ್ಟವಾಗಿ","tip2":"ಉತ್ತಮ ಬೆಳಕು","editT":"ಫೋಟೋ ಮತ್ತು ಹೆಸರು ಹೊಂದಿಸಿ","busy":"ಹಿನ್ನೆಲೆ ತೆಗೆಯುತ್ತಿದ್ದೇವೆ…","segCut":"ಹಿನ್ನೆಲೆ ತೆಗೆಯಿರಿ","segCircle":"ದುಂಡು ಫೋಟೋ","hintCut":"ಸ್ಲೈಡರ್‌ನಿಂದ ಗಾತ್ರ ಬದಲಿಸಿ","hintCircle":"ಫೋಟೋ ಸರಿಸಿ ಜೂಮ್ ಮಾಡಿ","changePic":"ಬೇರೆ ಫೋಟೋ ಆರಿಸಿ","livePv":"ಲೈವ್ ಪ್ರಿವ್ಯೂ","nameL":"ನಿಮ್ಮ ಹೆಸರು","lineL":"ಊರು / ಹುದ್ದೆ (ಐಚ್ಛಿಕ)","namePh":"ಉದಾ: ರಾಜ್","linePh":"ಉದಾ: ಬೆಂಗಳೂರು","makingH":"ನಿಮ್ಮ ಸ್ಟೇಟಸ್‌ಗಳು ತಯಾರಾಗುತ್ತಿವೆ…","step1":"ಫೋಟೋ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ","step2":"ವಿನ್ಯಾಸ, ಶುಭಾಶಯ ಸೇರಿಸಲಾಗುತ್ತಿದೆ","step3":"ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಲಾಗುತ್ತಿದೆ","feedB":"ನನ್ನ ಭಕ್ತಿ ಸ್ಟೇಟಸ್","feedG":"ನನ್ನ Good Morning","dailyB":"ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಹೊಸ ಸ್ಟೇಟಸ್","dailyS":"ಪ್ರತಿದಿನ ನಿಮ್ಮ ಫೋಟೋದೊಂದಿಗೆ ಸಿದ್ಧ","edit":"ಎಡಿಟ್","download":"ಡೌನ್‌ಲೋಡ್","putStatus":"ಸ್ಟೇಟಸ್ ಹಾಕಿ","design":"ವಿನ್ಯಾಸ ಬದಲಿಸಿ","soon":"ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ","firstPhoto":"ಮೊದಲು ನಿಮ್ಮ ಫೋಟೋ ಹಾಕಿ","badPhoto":"ಈ ಫೋಟೋ ತೆರೆಯುತ್ತಿಲ್ಲ, ಬೇರೆ ಆರಿಸಿ","cutFail":"ಹಿನ್ನೆಲೆ ತೆಗೆಯಲಾಗಲಿಲ್ಲ, ದುಂಡು ಫೋಟೋ ಹಾಕಿದ್ದೇವೆ","needName":"ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ","waitCut":"ಒಂದು ಕ್ಷಣ, ಹಿನ್ನೆಲೆ ತೆಗೆಯಲಾಗುತ್ತಿದೆ…","saved":"ಗ್ಯಾಲರಿಯಲ್ಲಿ ಸೇವ್ ಆಯಿತು","holdSave":"ಫೋಟೋ ಮೇಲೆ ಒತ್ತಿ ಹಿಡಿದು \"Download image\" ಆರಿಸಿ","dailyOn":"ಸರಿ! ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಹೊಸ ಸ್ಟೇಟಸ್ ಸಿಗುತ್ತದೆ","dailyOff":"ರಿಮೈಂಡರ್ ಆಫ್","newDesign":"ಹೊಸ ವಿನ್ಯಾಸ","shSaved":"ಸ್ಟೇಟಸ್ ಫೋಟೋ ಸೇವ್ ಆಯಿತು","shReady":"ಸ್ಟೇಟಸ್ ಫೋಟೋ ಸಿದ್ಧ","shNow":"ಈಗ WhatsApp Status ನಲ್ಲಿ ಹಾಕಿ:","sh1":"WhatsApp ತೆರೆಯಿರಿ","sh2":"Updates / Status ನಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಒತ್ತಿ","sh3":"ಗ್ಯಾಲರಿಯಿಂದ ಈ ಫೋಟೋ ಆರಿಸಿ ಕಳುಹಿಸಿ","waText":"ನನ್ನ ಸ್ಟೇಟಸ್ ಅನ್ನು Sundar AI ನಲ್ಲಿ ಮಾಡಿದೆ","noPhoto":"ಇನ್ನೂ ಫೋಟೋ ಇಲ್ಲ","pEdit":"ಫೋಟೋ ಮತ್ತು ಹೆಸರು ಬದಲಿಸಿ","pRes":"ರಿಸಲ್ಟ್ ಫೋಟೋ ಹೊಂದಿಸಿ","pResView":"ನನ್ನ ರಿಸಲ್ಟ್ ಫೋಟೋ ನೋಡಿ","pUpd":"ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ (ಹೊಸ ಆವೃತ್ತಿ)","pReset":"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ, ಹೊಸದಾಗಿ ಶುರು ಮಾಡಿ","version":"ಆವೃತ್ತಿ","pLang":"ಭಾಷೆ ಬದಲಿಸಿ","cleared":"ಎಲ್ಲವೂ ಅಳಿಸಲಾಗಿದೆ! ಹೊಸದಾಗಿ ಶುರು ಮಾಡಿ","updating":"ಹೊಸ ಆವೃತ್ತಿ ಬರುತ್ತಿದೆ…","installed":"ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು! ಹೋಮ್ ಸ್ಕ್ರೀನ್ ನೋಡಿ","insA1":"ಮೇಲೆ ✕ ಕಾಣಿಸಿದರೆ, ಇದು ಬೇರೆ ಆ್ಯಪ್ ಒಳಗೆ ತೆರೆದಿದೆ. ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ.","insA2":"Chrome ನಲ್ಲಿ ಮೇಲೆ ⋮ (ಮೂರು ಚುಕ್ಕೆ) ಒತ್ತಿ","insA3":"\"Install app\" ಅಥವಾ \"Add to Home screen\" ಆರಿಸಿ, ನಂತರ \"Install\" ಒತ್ತಿ","insChrome":"Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ","iosT":"iPhone ನಲ್ಲಿ ಆ್ಯಪ್ ಹಾಕಿ","ios1":"Safari ಯಲ್ಲಿ ಕೆಳಗಿನ Share ಬಟನ್ ಒತ್ತಿ","ios2":"\"Add to Home Screen\" ಆರಿಸಿ","ios3":"ಮೇಲೆ \"Add\" ಒತ್ತಿ","rsLabel":"ಪ್ರಾಂಪ್ಟ್ (ರಿಸಲ್ಟ್ ಸ್ಕ್ರೀನ್ ಶೀರ್ಷಿಕೆಯಲ್ಲಿ ಕಾಣುತ್ತದೆ)","rsPick":"ರಿಸಲ್ಟ್ ಫೋಟೋ ಆರಿಸಿ","rsPickS":"ರಿಸಲ್ಟ್ ಆಗಿ ತೋರಿಸಬೇಕಾದ ಫೋಟೋವನ್ನು ಗ್ಯಾಲರಿಯಿಂದ ಆರಿಸಿ","rsNote":"Done ಒತ್ತಿದ ತಕ್ಷಣ ಈ ಫೋಟೋ Share, Download, Edit ಜೊತೆ ಕಾಣುತ್ತದೆ.","rsNeed":"ಮೊದಲು ರಿಸಲ್ಟ್ ಫೋಟೋ ಆರಿಸಿ","rsNew":"ಹೊಸ ಫೋಟೋ ಹಾಕಲಾಗಿದೆ","fav":"ಮೆಚ್ಚಿನವುಗಳಲ್ಲಿ ಸೇವ್ ಆಯಿತು","notImg":"ಇದು ಫೋಟೋ ಅಲ್ಲ, ಬೇರೆ ಆರಿಸಿ","langT":"ಭಾಷೆ ಆರಿಸಿ","rSaved":"ಫೋಟೋ ಸೇವ್ ಆಯಿತು","rReady":"ಫೋಟೋ ಸಿದ್ಧ","rShNow":"ಈಗ WhatsApp ಅಥವಾ Instagram ನಲ್ಲಿ ಕಳುಹಿಸಿ:","rSh2":"ಚಾಟ್ ಅಥವಾ Status ನಲ್ಲಿ ಗ್ಯಾಲರಿಯಿಂದ ಈ ಫೋಟೋ ಆರಿಸಿ","rSh3":"ಕಳುಹಿಸಿ"}};</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -359,23 +385,84 @@ const GODS=[
 ];
 const G=Object.fromEntries(GODS.map(g=>[g.id,g]));
 const today=new Date().getDay();
+/* ---------- language ---------- */
+const LANGS=[['hi','हिंदी','Hindi','अ'],['hg','Hinglish','Hindi in English letters','Aa'],['en','English','English','A'],['ta','தமிழ்','Tamil','அ'],['te','తెలుగు','Telugu','అ'],['kn','ಕನ್ನಡ','Kannada','ಅ']];
+let LANG=(()=>{try{const l=localStorage.getItem('saLang');if(l&&TX[l])return l}catch(e){}return 'hi'})();
+const tx=k=>(TX[LANG]&&TX[LANG][k])||TX.hi[k]||k;
+const langName=L=>(LANGS.find(x=>x[0]===L)||LANGS[0])[1];
+const DAYL={hi:['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],hg:['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ta:['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'],te:['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'],kn:['ಭಾನುವಾರ','ಸೋಮವಾರ','ಮಂಗಳವಾರ','ಬುಧವಾರ','ಗುರುವಾರ','ಶುಕ್ರವಾರ','ಶನಿವಾರ']};
+const dayName=(d,L=LANG)=>DAYL[L][d];
+const dayPill=(L=LANG,d=today)=>({hi:'शुभ ',hg:'Shubh ',en:'Happy ',ta:'இனிய ',te:'శుభ ',kn:'ಶುಭ '}[L])+DAYL[L][d];
+const GN={en:{shiv:'Lord Shiva',hanuman:'Lord Hanuman',ganesh:'Lord Ganesha',krishna:'Lord Krishna',laxmi:'Maa Lakshmi',shani:'Shani Dev',ram:'Lord Rama',durga:'Maa Durga',khatu:'Khatu Shyam',saraswati:'Maa Saraswati'},
+ ta:{shiv:'சிவபெருமான்',hanuman:'அனுமன்',ganesh:'விநாயகர்',krishna:'ஸ்ரீ கிருஷ்ணர்',laxmi:'மகாலட்சுமி',shani:'சனீஸ்வரர்',ram:'ஸ்ரீ ராமர்',durga:'துர்கை அம்மன்',khatu:'ஸ்ரீ ஷ்யாம் பாபா',saraswati:'சரஸ்வதி தேவி'},
+ te:{shiv:'శివుడు',hanuman:'హనుమంతుడు',ganesh:'వినాయకుడు',krishna:'శ్రీ కృష్ణుడు',laxmi:'లక్ష్మీ దేవి',shani:'శని దేవుడు',ram:'శ్రీ రాముడు',durga:'దుర్గా దేవి',khatu:'ఖాటు శ్యామ్',saraswati:'సరస్వతి దేవి'},
+ kn:{shiv:'ಶಿವ',hanuman:'ಹನುಮಂತ',ganesh:'ಗಣೇಶ',krishna:'ಶ್ರೀ ಕೃಷ್ಣ',laxmi:'ಲಕ್ಷ್ಮೀ ದೇವಿ',shani:'ಶನಿ ದೇವ',ram:'ಶ್ರೀ ರಾಮ',durga:'ದುರ್ಗಾ ದೇವಿ',khatu:'ಖಾಟು ಶ್ಯಾಮ್',saraswati:'ಸರಸ್ವತಿ ದೇವಿ'}};
+const gName=(g,L=LANG)=>L==='hi'?g.n:L==='hg'?g.r:GN[L][g.id];
+/* per poster: [roman mantra, hinglish line, english line, tamil mantra] */
+const MX={shiv1:['Om Namah Shivaya','Bholenath aapki har manokamna poori karein','May Lord Shiva fulfil all your wishes','ஓம் நமசிவாய'],
+ shiv2:['Har Har Mahadev','Mahadev sada aapki raksha karein','May Mahadev always protect you','ஹர ஹர மஹாதேவா'],
+ hanuman1:['Om Han Hanumate Namah','Bajrangbali saare sankat door karein','May Bajrangbali remove all your troubles','ஓம் ஹம் ஹனுமதே நமஹ'],
+ hanuman2:['Jai Hanuman Gyan Gun Sagar|Jai Kapees Tihun Lok Ujagar','Jai Shri Ram · Jai Bajrangbali','Jai Shri Ram · Jai Bajrangbali','ஜெய் ஹனுமான் ஞான குண சாகர்|ஜெய் கபீஸ் திஹு லோக் உஜாகர்'],
+ ganesh2:['Om Gan Ganapataye Namah','Vighnaharta aapke sab kaam safal karein','May Vighnaharta bring success to all your work','ஓம் கம் கணபதயே நமஹ'],
+ ganesh1:['Vakratunda Mahakaya|Suryakoti Samaprabha','Nirvighnam kuru me deva sarva-karyeshu sarvada','Lord, keep every task of mine free of obstacles','வக்ரதுண்ட மஹாகாய|சூர்யகோடி சமப்ரப'],
+ krishna1:['Om Namo Bhagavate|Vasudevaya','Shri Hari ki kripa sada bani rahe','May Shri Hari’s grace always be with you','ஓம் நமோ பகவதே|வாசுதேவாய'],
+ krishna2:['Hare Krishna Hare Krishna|Krishna Krishna Hare Hare','Radhe Radhe · Jai Shri Krishna','Radhe Radhe · Jai Shri Krishna','ஹரே கிருஷ்ண ஹரே கிருஷ்ண|கிருஷ்ண கிருஷ்ண ஹரே ஹரே'],
+ laxmi1:['Om Shreem Mahalakshmyai Namah','Maa Lakshmi ghar mein sukh-samriddhi laayein','May Maa Lakshmi bring joy and prosperity home','ஓம் ஸ்ரீம் மஹாலக்ஷ்ம்யை நமஹ'],
+ laxmi2:['Namastestu Mahamaye|Shripeethe Surapujite','Dhan, dhaanya aur khushiyon se bhara rahe aapka ghar','May your home stay full of wealth and happiness','நமஸ்தேஸ்து மஹாமாயே|ஸ்ரீபீடே சுரபூஜிதே'],
+ shani:['Om Sham Shanaishcharaya Namah','Shanidev ki kripa se sab kasht door hon','By Shani Dev’s grace, may all troubles go away','ஓம் சம் சனைச்சராய நமஹ'],
+ ram1:['Shri Ram Jai Ram|Jai Jai Ram','Prabhu Shri Ram sabka bhala karein','May Lord Rama bless everyone','ஸ்ரீ ராம் ஜெய ராம்|ஜெய ஜெய ராம்'],
+ ram2:['Siyavar Ramchandra Ki Jai','Jai Shri Ram','Jai Shri Ram','சியாவர் ராமச்சந்திர கி ஜெய்'],
+ durga:['Om Dum Durgayai Namah','Ya Devi Sarvabhuteshu Shakti-rupena Samsthita','Salutations to the Goddess who lives in all as strength','ஓம் தும் துர்காயை நமஹ'],
+ khatu:['Haare Ka Sahara|Baba Shyam Hamara','Khatu wale Shyam ki jai','Glory to Khatu Shyam Baba','ஹாரே கா சஹாரா|பாபா ஷ்யாம் ஹமாரா'],
+ saraswati:['Om Aim Saraswatyai Namah','Maa Saraswati gyaan aur buddhi dein','May Maa Saraswati bless you with wisdom','ஓம் ஐம் சரஸ்வத்யை நமஹ']};
+/* Devanagari to Telugu / Kannada (the Unicode blocks line up) */
+function trI(str,L){const off=L==='te'?0x300:0x380;let o='';for(const ch of str){const c=ch.codePointAt(0);if(ch==='ॐ'){o+=L==='te'?'ఓం':'ಓಂ';continue}if(c===0x901){o+=String.fromCodePoint(0x902+off);continue}o+=(c>=0x900&&c<=0x963)?String.fromCodePoint(c+off):ch}return o}
+const RSUB={ta:[n=>`${n} என்றும் உங்களுக்கு நல்லருள் புரியட்டும்`,n=>`ஜெய் ${n}! உங்கள் இல்லம் மகிழ்ச்சியால் நிறையட்டும்`],
+ te:[n=>`${n} మీకు ఎల్లప్పుడూ శుభం కలిగించాలి`,n=>`జై ${n}! మీ ఇంట సుఖసంతోషాలు నిండాలి`],
+ kn:[n=>`${n} ನಿಮಗೆ ಸದಾ ಒಳ್ಳೆಯದನ್ನು ಮಾಡಲಿ`,n=>`ಜೈ ${n}! ನಿಮ್ಮ ಮನೆ ಸುಖ ಸಂತೋಷದಿಂದ ತುಂಬಿರಲಿ`]};
+const mantraL=(g,i,L=LANG)=>{const v=g.v[i],x=MX[v[0]];return L==='hi'?v[1]:LAT(L)?x[0]:L==='ta'?x[3]:trI(v[1],L)};
+const subL=(g,i,L=LANG)=>{const v=g.v[i],x=MX[v[0]];return L==='hi'?v[2]:L==='hg'?x[1]:L==='en'?x[2]:RSUB[L][i%2](gName(g,L))};
+const PILLX={durga:{hi:'जय माता दी',hg:'Jai Mata Di',en:'Jai Mata Di',ta:'ஜெய் மாதா தி',te:'జై మాతా ది',kn:'ಜೈ ಮಾತಾ ದಿ'},
+ khatu:{hi:'जय श्री श्याम',hg:'Jai Shri Shyam',en:'Jai Shri Shyam',ta:'ஜெய் ஸ்ரீ ஷ்யாம்',te:'జై శ్రీ శ్యామ్',kn:'ಜೈ ಶ್ರೀ ಶ್ಯಾಮ್'},
+ saraswati:{hi:'जय माँ शारदे',hg:'Jai Maa Sharde',en:'Jai Maa Sharde',ta:'ஜெய் மா சாரதே',te:'జై మా శారదే',kn:'ಜೈ ಮಾ ಶಾರದೆ'}};
+const TPLNL={hi:['दर्शन पट्टी','मंदिर द्वार','शुभ लाल','दिव्य रात','सुंदर गुलाबी','सुनहरी दीया'],x:['Darshan Patti','Mandir Dwar','Shubh Laal','Divya Raat','Sundar Gulabi','Sunehri Diya']};
+const tplName=i=>(LANG==='hi'?TPLNL.hi:TPLNL.x)[i];
+/* Good Morning words */
+const GMH={hi:['सुप्रभात','Good Morning'],hg:['Good Morning',''],en:['Good Morning',''],ta:['காலை வணக்கம்','Good Morning'],te:['శుభోదయం','Good Morning'],kn:['ಶುಭೋದಯ','Good Morning']};
+const GMQ={hi:['हर सुबह एक नई शुरुआत है, मुस्कुराइए और आगे बढ़िए','आपका दिन फूलों की तरह खिला-खिला रहे','भगवान का आशीर्वाद सदा आप पर बना रहे','उगता सूरज आपके जीवन में नई रोशनी लाए','चाय की पहली चुस्की और अपनों की याद, बन जाए दिन खास','खुश रहिए, मुस्कुराते रहिए, आपका दिन मंगलमय हो','सुबह की ताज़गी आपके मन को भी ताज़ा कर दे','जो बीत गया उसे भूलिए, आज को खुलकर जीइए'],
+ hg:['Har subah ek nayi shuruaat hai, muskurao aur aage badho','Aapka din phoolon ki tarah khila-khila rahe','Bhagwan ka aashirwad sada aap par bana rahe','Ugta suraj aapki zindagi mein nayi roshni laaye','Chai ki pehli chuski aur apno ki yaad, din ban jaaye khaas','Khush raho, muskurate raho, aapka din mangalmay ho','Subah ki taazgi aapke mann ko bhi taaza kar de','Jo beet gaya use bhoolo, aaj ko khul ke jiyo'],
+ en:['Every morning is a fresh start. Smile and shine!','May your day bloom like a beautiful flower','Wishing you a day full of peace, love and blessings','May the rising sun fill your life with new light','A cup of chai and a happy heart, the perfect start','Stay blessed, stay happy, have a wonderful day','Let the fresh morning refresh your mind too','Today is a new page, write a beautiful story'],
+ ta:['ஒவ்வொரு காலையும் ஒரு புதிய தொடக்கம், புன்னகையுடன் முன்னேறுங்கள்','உங்கள் நாள் மலர் போல மலரட்டும்','இறைவன் அருள் என்றும் உங்களுடன் இருக்கட்டும்','உதிக்கும் சூரியன் உங்கள் வாழ்வில் புதிய ஒளி தரட்டும்','ஒரு கப் டீயும் இனிய நினைவுகளும், நாளை சிறப்பாக்கட்டும்','மகிழ்ச்சியாக இருங்கள், இனிய நாளாக அமையட்டும்','காலைப் புத்துணர்ச்சி உங்கள் மனதையும் புதுப்பிக்கட்டும்','இன்றைய நாளை முழு மனதுடன் வாழுங்கள்'],
+ te:['ప్రతి ఉదయం ఒక కొత్త ఆరంభం, చిరునవ్వుతో ముందుకు సాగండి','మీ రోజు పువ్వులా వికసించాలి','దేవుని ఆశీస్సులు ఎల్లప్పుడూ మీపై ఉండాలి','ఉదయించే సూర్యుడు మీ జీవితంలో కొత్త వెలుగు నింపాలి','ఒక కప్పు టీ, మధురమైన జ్ఞాపకాలు, మీ రోజును ప్రత్యేకం చేయాలి','సంతోషంగా ఉండండి, మీ రోజు శుభప్రదంగా సాగాలి','ఉదయపు తాజాదనం మీ మనసును కూడా తాజాగా చేయాలి','ఈ రోజును మనసారా ఆస్వాదించండి'],
+ kn:['ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಹೊಸ ಆರಂಭ, ನಗುತ್ತಾ ಮುಂದೆ ಸಾಗಿ','ನಿಮ್ಮ ದಿನ ಹೂವಿನಂತೆ ಅರಳಲಿ','ದೇವರ ಆಶೀರ್ವಾದ ಸದಾ ನಿಮ್ಮ ಮೇಲಿರಲಿ','ಉದಯಿಸುವ ಸೂರ್ಯ ನಿಮ್ಮ ಬಾಳಿಗೆ ಹೊಸ ಬೆಳಕು ತರಲಿ','ಒಂದು ಕಪ್ ಚಹಾ, ಸಿಹಿ ನೆನಪುಗಳು, ನಿಮ್ಮ ದಿನ ವಿಶೇಷವಾಗಲಿ','ಸಂತೋಷವಾಗಿರಿ, ನಿಮ್ಮ ದಿನ ಶುಭವಾಗಲಿ','ಬೆಳಗಿನ ತಾಜಾತನ ನಿಮ್ಮ ಮನಸ್ಸನ್ನೂ ತಾಜಾಗೊಳಿಸಲಿ','ಇಂದಿನ ದಿನವನ್ನು ಮನಸಾರೆ ಆನಂದಿಸಿ']};
+const GMTN={hi:['सूर्योदय','गुलाब बहार','चाय की चुस्की','भक्ति प्रभात','कमल सरोवर','दिव्य मंडल','सूरजमुखी','मोर पंख'],
+ x:['Sunrise','Rose Garden','Morning Chai','Bhakti Morning','Lotus Lake','Divine Mandala','Sunflower','Peacock Feather'],
+ ta:['சூரிய உதயம்','ரோஜா தோட்டம்','காலை டீ','பக்தி காலை','தாமரைக் குளம்','தெய்வீக மண்டலம்','சூரியகாந்தி','மயில் இறகு'],
+ te:['సూర్యోదయం','గులాబీ తోట','ఉదయపు టీ','భక్తి ఉదయం','తామర కొలను','దివ్య మండలం','పొద్దుతిరుగుడు','నెమలి ఈక'],
+ kn:['ಸೂರ್ಯೋದಯ','ಗುಲಾಬಿ ತೋಟ','ಬೆಳಗಿನ ಚಹಾ','ಭಕ್ತಿ ಬೆಳಗು','ಕಮಲ ಸರೋವರ','ದಿವ್ಯ ಮಂಡಲ','ಸೂರ್ಯಕಾಂತಿ','ನವಿಲು ಗರಿ']};
+const gmTName=i=>(GMTN[LANG]||GMTN.x)[i];
+const TQ=[3,1,4,2,6,5,0,7];
+const L2=()=>LANG==='en'?'hi':'en';
 const byDay=d=>GODS.find(g=>g.day===d);
-const pillOf=g=>g.pill||('शुभ '+DAYS[g.day]);
-const post=(g,i,t=0)=>({g,img:g.v[i][0],m:g.v[i][1],sub:g.v[i][2],pill:pillOf(g),t});
+const pillOf=(g,L=LANG)=>g.pill?PILLX[g.id][L]:dayPill(L,g.day);
+const post=(g,i,t=0,L=LANG)=>({cat:'b',L,g,img:g.v[i][0],m:mantraL(g,i,L),sub:subL(g,i,L),pill:pillOf(g,L),t});
+const gmPost=(t,L=LANG,g=byDay(today))=>({cat:'gm',L,t,g,head:GMH[L][0],head2:GMH[L][1],q:GMQ[L][TQ[t%8]],pill:dayPill(L),img:g.v[0][0],m:mantraL(g,0,L).replace(/\|/g,' ')});
 
 /* ---------- state ---------- */
-const S={name:'',line:'',pic:null,z:1,ox:0,oy:0,god:null,daily:false,mode:'cut',cut:null,cz:1,cutId:0,cutP:null};
+const S={cat:'b',gmT:0,gmL:null,name:'',line:'',pic:null,z:1,ox:0,oy:0,god:null,daily:false,mode:'cut',cut:null,cz:1,cutId:0,cutP:null};
 let downloads=null;
 try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{downloads=d}).catch(()=>{})}catch(e){}
-function save(){try{let p=null;if(S.pic){const c=document.createElement('canvas');const k=Math.min(1,640/Math.max(S.pic.width,S.pic.height));c.width=S.pic.width*k;c.height=S.pic.height*k;c.getContext('2d').drawImage(S.pic,0,0,c.width,c.height);p=c.toDataURL('image/jpeg',.86)}let q=null;if(S.cut){const c=document.createElement('canvas');const k=Math.min(1,760/S.cut.height);c.width=S.cut.width*k;c.height=S.cut.height*k;c.getContext('2d').drawImage(S.cut,0,0,c.width,c.height);q=c.toDataURL('image/png')}const o={name:S.name,line:S.line,z:S.z,ox:S.ox,oy:S.oy,daily:S.daily,mode:S.mode,cz:S.cz,p,q};try{localStorage.setItem('saBhakti',JSON.stringify(o))}catch(e){o.q=null;localStorage.setItem('saBhakti',JSON.stringify(o))}}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('saBhakti')||'null');if(!d)return;Object.assign(S,{name:d.name||'',line:d.line||'',z:d.z||1,ox:d.ox||0,oy:d.oy||0,daily:!!d.daily,mode:d.q?(d.mode||'cut'):'circle',cz:d.cz||1});if(d.q){const cm=new Image();cm.onload=()=>{S.cut=cm;S.cutId++;refreshHome()};cm.src=d.q}if(d.p){const im=new Image();im.onload=()=>{S.pic=im;refreshHome()};im.src=d.p}}catch(e){}}
+function save(){try{let p=null;if(S.pic){const c=document.createElement('canvas');const k=Math.min(1,640/Math.max(S.pic.width,S.pic.height));c.width=S.pic.width*k;c.height=S.pic.height*k;c.getContext('2d').drawImage(S.pic,0,0,c.width,c.height);p=c.toDataURL('image/jpeg',.86)}let q=null;if(S.cut){const c=document.createElement('canvas');const k=Math.min(1,760/S.cut.height);c.width=S.cut.width*k;c.height=S.cut.height*k;c.getContext('2d').drawImage(S.cut,0,0,c.width,c.height);q=c.toDataURL('image/png')}const o={name:S.name,line:S.line,z:S.z,ox:S.ox,oy:S.oy,daily:S.daily,mode:S.mode,cz:S.cz,cat:S.cat,p,q};try{localStorage.setItem('saBhakti',JSON.stringify(o))}catch(e){o.q=null;localStorage.setItem('saBhakti',JSON.stringify(o))}}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('saBhakti')||'null');if(!d)return;Object.assign(S,{cat:d.cat==='gm'?'gm':'b',name:d.name||'',line:d.line||'',z:d.z||1,ox:d.ox||0,oy:d.oy||0,daily:!!d.daily,mode:d.q?(d.mode||'cut'):'circle',cz:d.cz||1});if(d.q){const cm=new Image();cm.onload=()=>{S.cut=cm;S.cutId++;refreshHome()};cm.src=d.q}if(d.p){const im=new Image();im.onload=()=>{S.pic=im;refreshHome()};im.src=d.p}}catch(e){}}
 
 /* ---------- images + fonts ---------- */
 const cache={},U=p=>(window.__A&&window.__A[p])||p;
 function img(src){return cache[src]||(cache[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=U(src)}))}
 const full=k=>img(''+k+'.jpg'),thumb=k=>img(''+k+'_t.jpg');
 let logoP=img('logo.png');
-const fontsReady=Promise.all(['800 40px Baloo','600 40px Baloo','40px Yatra','40px Tiro'].map(f=>document.fonts.load(f,'ॐ नमः Aa').catch(()=>{}))).then(()=>document.fonts.ready);
+const fontsReady=Promise.all([['800 40px Baloo','ॐ नमः Aa'],['600 40px Baloo','ॐ नमः Aa'],['40px Yatra','ॐ नमः Aa'],['40px Tiro','ॐ नमः Aa'],['700 40px Dancing','Good Morning']].map(([f,t])=>document.fonts.load(f,t).catch(()=>{}))).then(()=>document.fonts.ready);
+const RSAMP={ta:'காலை வணக்கம்',te:'శుభోదయం',kn:'ಶುಭೋದಯ'},fontL={};
+const fontsFor=L=>RSAMP[L]?(fontL[L]||(fontL[L]=Promise.all(['800 40px Baloo','600 40px Baloo'].map(f=>document.fonts.load(f,RSAMP[L]).catch(()=>{}))))):fontsReady;
 
 /* ---------- poster renderer (1080x1920 base) ---------- */
 function wrap(ctx,text,maxW){const out=[];for(const part of text.split('|')){const w=part.split(' ');let line='';for(const word of w){const t=line?line+' '+word:word;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=word}else line=t}out.push(line)}return out}
@@ -393,9 +480,9 @@ function cover(ctx,img,x,y,w,h,fy,fa=.2){ctx.save();ctx.beginPath();ctx.rect(x,y
   const top=Math.max(0,Math.min(dh-h,fy*dh-h*fa)),left=(dw-w)/2;ctx.drawImage(img,x-left,y-top,dw,dh);ctx.restore()}
 function textM(ctx,p,s,maxW,o={}){
   const n0=p.m.split('|').length,f0=o.mx||(n0>2?78:n0===2?96:110);
-  const tryFit=(minF,lim)=>{for(let f=f0;f>=minF;f-=2){ctx.font=`${f*s}px Yatra`;const L=wrap(ctx,p.m,maxW);if(L.length<=lim)return [f,L]}return null};
-  const [fs,lines]=tryFit(o.min||(n0>2?58:64),n0)||tryFit(42,o.maxL||Math.max(n0,4))||[42,(ctx.font=`${42*s}px Yatra`,wrap(ctx,p.m,maxW))];
-  const sf=o.sf||46;ctx.font=`${sf*s}px Tiro`;const subL=wrap(ctx,p.sub,maxW);
+  const tryFit=(minF,lim)=>{for(let f=f0;f>=minF;f-=2){ctx.font=`${f*s}px Yatra, Baloo`;const L=wrap(ctx,p.m,maxW);if(L.length<=lim&&L.every(l=>ctx.measureText(l).width<=maxW))return [f,L]}return null};
+  const [fs,lines]=tryFit(o.min||(n0>2?58:64),n0)||tryFit(42,o.maxL||Math.max(n0,4))||[42,(ctx.font=`${42*s}px Yatra, Baloo`,wrap(ctx,p.m,maxW))];
+  const sf=o.sf||46;ctx.font=`${sf*s}px Tiro, Baloo`;const subL=wrap(ctx,p.sub,maxW);
   const lh=fs*1.3*s,slh=sf*1.22*s,ph=66*s;
   return {fs,lines,lh,sf,subL,slh,ph,w:maxW,h:ph+36*s+fs*s*.95+lh*(lines.length-1)+38*s+sf*s*1.1+slh*(subL.length-1)+16*s};
 }
@@ -403,12 +490,12 @@ function textD(ctx,p,M,cx,y,s,st){
   ctx.textAlign='center';ctx.font=`800 ${42*s}px Baloo`;const pw=ctx.measureText(p.pill).width+64*s;
   ctx.fillStyle=grad(ctx,0,y,0,y+M.ph,st.pill);ctx.beginPath();ctx.roundRect(cx-pw/2,y,pw,M.ph,M.ph/2);ctx.fill();
   ctx.fillStyle=st.pillInk;ctx.fillText(p.pill,cx,y+M.ph*.7);
-  const m0=y+M.ph+36*s+M.fs*s*.95,mE=m0+M.lh*(M.lines.length-1);ctx.font=`${M.fs*s}px Yatra`;const fg=grad(ctx,0,m0-M.fs*s,0,mE+10*s,st.fill);
+  const m0=y+M.ph+36*s+M.fs*s*.95,mE=m0+M.lh*(M.lines.length-1);ctx.font=`${M.fs*s}px Yatra, Baloo`;const fg=grad(ctx,0,m0-M.fs*s,0,mE+10*s,st.fill);
   M.lines.forEach((l,i)=>{const yy=m0+i*M.lh;if(st.stroke){ctx.lineJoin='round';ctx.lineWidth=(st.sw||8)*s;ctx.strokeStyle=st.stroke;if(st.glow){ctx.shadowColor=st.glow;ctx.shadowBlur=14*s}ctx.strokeText(l,cx,yy);ctx.shadowBlur=0}ctx.fillStyle=fg;ctx.fillText(l,cx,yy)});
   const yd=mE+38*s,dw=Math.min(240*s,M.w/2-10*s);ctx.strokeStyle=st.div;ctx.fillStyle=st.div;ctx.lineWidth=4*s;
   ctx.beginPath();ctx.moveTo(cx-dw,yd);ctx.lineTo(cx-30*s,yd);ctx.moveTo(cx+30*s,yd);ctx.lineTo(cx+dw,yd);ctx.stroke();
   ctx.beginPath();ctx.moveTo(cx,yd-15*s);ctx.lineTo(cx+17*s,yd);ctx.lineTo(cx,yd+15*s);ctx.lineTo(cx-17*s,yd);ctx.fill();
-  ctx.font=`${M.sf*s}px Tiro`;ctx.fillStyle=st.sub;const s0=yd+M.sf*s*1.1;M.subL.forEach((l,i)=>ctx.fillText(l,cx,s0+i*M.slh));
+  ctx.font=`${M.sf*s}px Tiro, Baloo`;ctx.fillStyle=st.sub;const s0=yd+M.sf*s*1.1;M.subL.forEach((l,i)=>ctx.fillText(l,cx,s0+i*M.slh));
 }
 function goldBar(ctx,W,y,h){ctx.fillStyle=grad(ctx,0,0,W,0,['#b7791f','#ffe27a','#b7791f']);ctx.fillRect(0,y,W,h)}
 function nameBand(ctx,W,H,s,bh,cs,line=true){ctx.fillStyle=grad(ctx,0,H-bh,W,H,cs);ctx.fillRect(0,H-bh,W,bh);if(line)goldBar(ctx,W,H-bh,7*s)}
@@ -425,7 +512,7 @@ function userName(ctx,u,W,H,s,logo,o={}){
     ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=30*s;ctx.fillStyle='#f7c948';ctx.beginPath();ctx.arc(cx,cy,r+12*s,0,7);ctx.fill();ctx.restore();
     drawUser(ctx,cx,cy,r,u);goldRing(ctx,cx,cy,r+5*s,14*s);nameMax=cx-r-nx-30*s;
   }
-  const name=u.name||'आपका नाम';let nf=78;ctx.font=`800 ${nf*s}px Baloo`;while(ctx.measureText(name).width>nameMax&&nf>38){nf-=4;ctx.font=`800 ${nf*s}px Baloo`}
+  const name=u.name||tx('nameL');let nf=78;ctx.font=`800 ${nf*s}px Baloo`;while(ctx.measureText(name).width>nameMax&&nf>38){nf-=4;ctx.font=`800 ${nf*s}px Baloo`}
   ctx.fillStyle=o.ink||'#fff';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8*s;ctx.fillText(name,nx,H-118*s);ctx.shadowBlur=0;
   if(u.line){ctx.font=`600 ${40*s}px Baloo`;ctx.fillStyle=o.ink2||'#ffe3a3';let t=u.line;while(ctx.measureText(t).width>nameMax&&t.length>2)t=t.slice(0,-1);ctx.fillText(t,nx,H-68*s)}
   ctx.globalAlpha=.85;const ly=H-30*s;ctx.drawImage(logo,nx,ly-26*s,32*s,32*s);ctx.font=`800 ${26*s}px Baloo`;ctx.fillStyle=o.ink||'#fff';ctx.fillText('Sundar AI',nx+40*s,ly-2*s);ctx.globalAlpha=1;
@@ -508,35 +595,297 @@ const TPL=[
   nameBand(ctx,W,H,s,bh,['#4a0820','#7a1030','#9b1c31']);userName(ctx,u,W,H,s,logo);
  }
 ];
+/* ---------- Good Morning: hand-drawn art (all procedural, no stock photos) ---------- */
+const TAU=Math.PI*2;
+function petalPath(ctx,len,wid){ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(wid,-len*.3,wid*.8,-len*.78,0,-len);ctx.bezierCurveTo(-wid*.8,-len*.78,-wid,-len*.3,0,0);ctx.closePath()}
+function genda(ctx,x,y,r,alt){
+  const cs=alt?['#bf360c','#e65100','#f57c00','#fb8c00','#ffa726']:['#e65100','#f57c00','#ff9800','#ffb300','#ffd54f'];
+  ctx.save();ctx.translate(x,y);
+  for(let k=0;k<5;k++){const rr=r*(1-k*.19),n=18-k*2;ctx.fillStyle=cs[k];for(let i=0;i<n;i++){const a=i/n*TAU+k*.5;ctx.beginPath();ctx.ellipse(Math.cos(a)*rr*.62,Math.sin(a)*rr*.62,rr*.4,rr*.25,a,0,TAU);ctx.fill()}}
+  ctx.fillStyle=alt?'#ffcc80':'#fff3b0';ctx.beginPath();ctx.arc(0,0,r*.12,0,TAU);ctx.fill();
+  ctx.restore();
+}
+function leaf(ctx,x,y,len,ang,c1='#2e7d32',c2='#66bb6a'){ctx.save();ctx.translate(x,y);ctx.rotate(ang);const g=ctx.createLinearGradient(0,-len*.15,0,len*.15);g.addColorStop(0,c2);g.addColorStop(1,c1);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(len*.45,-len*.3,len,0);ctx.quadraticCurveTo(len*.45,len*.3,0,0);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=Math.max(1,len*.025);ctx.beginPath();ctx.moveTo(len*.04,0);ctx.quadraticCurveTo(len*.5,-len*.03,len*.94,0);ctx.stroke();ctx.restore()}
+function toran(ctx,W,s,y=0){
+  for(let x=-30*s,i=0;x<W+60*s;x+=74*s,i++)leaf(ctx,x,y+22*s,120*s,Math.PI/2+(i%2?.38:-.38),'#1b5e20','#8bc34a');
+  ctx.fillStyle=grad(ctx,0,0,W,0,['#8d5a12','#e0b04a','#8d5a12']);ctx.fillRect(0,y+17*s,W,9*s);
+  for(let x=78*s,i=0;x<W;x+=156*s,i++){const n=i%2?2:3;ctx.strokeStyle='#a87a20';ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(x,y+22*s);ctx.lineTo(x,y+22*s+n*46*s+18*s);ctx.stroke();for(let k=1;k<=n;k++)genda(ctx,x,y+22*s+k*46*s,(25-k*2)*s,k%2);ctx.fillStyle='#ffd54f';ctx.beginPath();ctx.arc(x,y+22*s+n*46*s+30*s,8*s,0,TAU);ctx.fill();ctx.fillStyle='#c62828';ctx.beginPath();ctx.moveTo(x-7*s,y+22*s+n*46*s+36*s);ctx.lineTo(x+7*s,y+22*s+n*46*s+36*s);ctx.lineTo(x,y+22*s+n*46*s+64*s);ctx.fill()}
+  for(let x=0,i=0;x<W+40*s;x+=50*s,i++)genda(ctx,x,y+22*s,26*s,i%2);
+}
+function rose(ctx,x,y,r,c=['#ff9ec4','#ec407a','#ad1457']){
+  ctx.save();ctx.translate(x,y);
+  const pet=(a,d,rx,ry,col)=>{ctx.save();ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,-d,rx,ry,0,0,TAU);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=Math.max(1,r*.022);ctx.strokeStyle='rgba(110,0,40,.32)';ctx.stroke();ctx.restore()};
+  const g0=ctx.createRadialGradient(0,0,r*.2,0,0,r);g0.addColorStop(0,c[1]);g0.addColorStop(1,c[0]);
+  for(let i=0;i<6;i++)pet(i/6*TAU+.3,r*.5,r*.5,r*.46,g0);
+  const g1=ctx.createRadialGradient(0,0,r*.05,0,0,r*.62);g1.addColorStop(0,c[2]);g1.addColorStop(1,c[1]);
+  for(let i=0;i<5;i++)pet(i/5*TAU,r*.3,r*.36,r*.3,g1);
+  for(let i=0;i<10;i++){const k=1-i/10;pet(i*2.4,r*.17*k,r*(.22*k+.05),r*(.15*k+.045),i%2?c[2]:c[1])}
+  ctx.restore();
+}
+function lotus(ctx,x,y,r){
+  ctx.save();ctx.translate(x,y);
+  const P=(a,len,wid,c0,c1)=>{ctx.save();ctx.rotate(a);const g=ctx.createLinearGradient(0,0,0,-len);g.addColorStop(0,c0);g.addColorStop(1,c1);petalPath(ctx,len,wid);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=Math.max(1,r*.012);ctx.strokeStyle='rgba(173,20,87,.4)';ctx.stroke();ctx.restore()};
+  for(const a of [-1.25,-.85,-.42,0,.42,.85,1.25])P(a,r,r*.34,'#fde7ef','#f06292');
+  for(const a of [-1.8,1.8])P(a,r*.66,r*.27,'#f8bbd0','#d81b60');
+  for(const a of [-.62,-.2,.2,.62])P(a,r*.86,r*.3,'#fff6f9','#ec407a');
+  P(0,r*.72,r*.28,'#ffffff','#f48fb1');
+  ctx.fillStyle='#ffca28';ctx.beginPath();ctx.ellipse(0,-r*.1,r*.15,r*.06,0,0,TAU);ctx.fill();
+  ctx.restore();
+}
+function pad(ctx,x,y,rx,ry,ang=0){ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);const g=ctx.createRadialGradient(-rx*.25,-rx*.25,rx*.1,0,0,rx);g.addColorStop(0,'#8bd18f');g.addColorStop(1,'#2e7d32');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,rx,ang+.2,ang+TAU-.2);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=rx*.03;for(let i=1;i<9;i++){const a=ang+.2+i/9*(TAU-.4);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*rx*.9,Math.sin(a)*rx*.9);ctx.stroke()}ctx.restore()}
+function sunflower(ctx,x,y,r){
+  ctx.save();ctx.translate(x,y);
+  for(let L=0;L<2;L++){const n=24,len=r*(L?.6:.68),off=L?Math.PI/n:0;for(let i=0;i<n;i++){ctx.save();ctx.rotate(i/n*TAU+off);ctx.translate(0,-r*.36);const g=ctx.createLinearGradient(0,0,0,-len);g.addColorStop(0,L?'#f9a825':'#ffa000');g.addColorStop(1,L?'#ffe082':'#ffd54f');petalPath(ctx,len,r*.11);ctx.fillStyle=g;ctx.fill();ctx.restore()}}
+  const g=ctx.createRadialGradient(0,0,r*.05,0,0,r*.42);g.addColorStop(0,'#5d4037');g.addColorStop(.8,'#3e2723');g.addColorStop(1,'#795548');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r*.42,0,TAU);ctx.fill();
+  for(let i=1;i<170;i++){const a=i*2.39996,d=Math.sqrt(i/170)*r*.39;ctx.fillStyle=i%3?'rgba(255,204,128,.5)':'rgba(30,15,10,.7)';ctx.beginPath();ctx.arc(Math.cos(a)*d,Math.sin(a)*d,r*.017,0,TAU);ctx.fill()}
+  ctx.restore();
+}
+function feather(ctx,x0,y0,x1,y1,w){
+  const len=Math.hypot(x1-x0,y1-y0);ctx.save();ctx.translate(x0,y0);ctx.rotate(Math.atan2(y1-y0,x1-x0));ctx.lineCap='round';
+  const pr=t=>t<.78?.1+.9*Math.pow(t/.78,1.5):1-(t-.78)/.22*.55,jit=i=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v)};
+  ctx.beginPath();ctx.moveTo(len*.05,0);for(let i=0;i<=40;i++){const t=i/40;ctx.lineTo(len*(.05+.88*t)+w*pr(t)*.6,-w*pr(t)*.95)}for(let i=40;i>=0;i--){const t=i/40;ctx.lineTo(len*(.05+.88*t)+w*pr(t)*.6,w*pr(t)*.95)}ctx.closePath();
+  const vg=ctx.createLinearGradient(0,0,len,0);vg.addColorStop(0,'rgba(120,150,40,.05)');vg.addColorStop(.7,'rgba(70,160,90,.32)');vg.addColorStop(1,'rgba(40,150,140,.25)');ctx.fillStyle=vg;ctx.fill();
+  for(let i=0;i<190;i++){const t=i/190,px=len*(.05+.88*t),bl=w*pr(t)*(.85+.3*jit(i));ctx.strokeStyle=`hsla(${70+t*85},${70+jit(i+7)*20}%,${34+t*18+jit(i+3)*10}%,.55)`;ctx.lineWidth=Math.max(1,w*.017);for(const sg of [-1,1]){ctx.beginPath();ctx.moveTo(px,0);ctx.quadraticCurveTo(px+bl*.06,sg*bl*.55,px+bl*.62,sg*bl*.95);ctx.stroke()}}
+  const ex=len*.83;[[1,'#d4c04a'],[.88,'#8d6e3b'],[.74,'#1e9e8f'],[.58,'#4dd0e1'],[.42,'#283593']].forEach(([k,c])=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(ex,0,w*.66*k,w*.54*k,0,0,TAU);ctx.fill()});
+  ctx.fillStyle='#0d1b5e';ctx.beginPath();ctx.moveTo(ex+w*.2,0);ctx.bezierCurveTo(ex+w*.1,-w*.2,ex-w*.18,-w*.16,ex-w*.12,0);ctx.bezierCurveTo(ex-w*.18,w*.16,ex+w*.1,w*.2,ex+w*.2,0);ctx.fill();
+  ctx.strokeStyle='rgba(240,215,120,.9)';ctx.lineWidth=w*.035;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len*.95,0);ctx.stroke();
+  ctx.restore();
+}
+function flute(ctx,x,y,len,ang,s){ctx.save();ctx.translate(x,y);ctx.rotate(ang);const th=32*s,g=ctx.createLinearGradient(0,-th/2,0,th/2);g.addColorStop(0,'#ffe0a3');g.addColorStop(.45,'#c68a3c');g.addColorStop(1,'#6d3f0e');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(0,-th/2,len,th,th/2);ctx.fill();
+  ctx.fillStyle='#ffd54f';for(const f of [.04,.09,.91,.96])ctx.fillRect(len*f,-th/2,9*s,th);
+  ctx.fillStyle='#2b160a';for(let i=0;i<6;i++){ctx.beginPath();ctx.ellipse(len*(.44+i*.075),0,7*s,5*s,0,0,TAU);ctx.fill()}ctx.beginPath();ctx.ellipse(len*.2,0,8*s,6*s,0,0,TAU);ctx.fill();
+  ctx.strokeStyle='#d32f2f';ctx.lineWidth=4*s;for(let i=-3;i<=3;i++){ctx.beginPath();ctx.moveTo(len*.065,th/2);ctx.quadraticCurveTo(len*.065+i*5*s,th/2+60*s,len*.065+i*11*s,th/2+130*s);ctx.stroke()}
+  ctx.fillStyle='#ffd54f';ctx.beginPath();ctx.arc(len*.065,th/2+8*s,11*s,0,TAU);ctx.fill();ctx.restore()}
+function heart(ctx,x,y,r,col,lw){ctx.beginPath();ctx.moveTo(x,y+r*.9);ctx.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.6,y-r*1.3,x,y-r*.45);ctx.bezierCurveTo(x+r*.6,y-r*1.3,x+r*1.6,y-r*.2,x,y+r*.9);if(lw){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke()}else{ctx.fillStyle=col;ctx.fill()}}
+function chai(ctx,x,y,w,s){
+  ctx.save();let g=ctx.createLinearGradient(0,y-w*.2,0,y+w*.2);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#d7ccc8');
+  ctx.shadowColor='rgba(60,20,0,.4)';ctx.shadowBlur=34*s;ctx.shadowOffsetY=16*s;ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,w*.8,w*.2,0,0,TAU);ctx.fill();ctx.restore();
+  ctx.strokeStyle='#c9a227';ctx.lineWidth=5*s;ctx.beginPath();ctx.ellipse(x,y,w*.66,w*.155,0,0,TAU);ctx.stroke();
+  const top=y-w*.62;
+  ctx.lineCap='round';ctx.strokeStyle='#f3ece8';ctx.lineWidth=w*.08;ctx.beginPath();ctx.ellipse(x+w*.47,y-w*.36,w*.16,w*.15,0,-1.5,1.45);ctx.stroke();ctx.strokeStyle='rgba(120,90,70,.35)';ctx.lineWidth=2*s;ctx.stroke();
+  g=ctx.createLinearGradient(x-w*.5,0,x+w*.5,0);g.addColorStop(0,'#cfc2bc');g.addColorStop(.35,'#ffffff');g.addColorStop(1,'#b9a8a1');ctx.fillStyle=g;
+  ctx.beginPath();ctx.moveTo(x-w*.5,top);ctx.bezierCurveTo(x-w*.5,y-w*.2,x-w*.34,y-w*.06,x-w*.2,y-w*.04);ctx.lineTo(x+w*.2,y-w*.04);ctx.bezierCurveTo(x+w*.34,y-w*.06,x+w*.5,y-w*.2,x+w*.5,top);ctx.closePath();ctx.fill();
+  ctx.save();ctx.clip();ctx.fillStyle='#b71c1c';ctx.fillRect(x-w*.6,top+w*.12,w*1.2,w*.075);ctx.fillStyle='#d4af37';ctx.fillRect(x-w*.6,top+w*.1,w*1.2,w*.022);ctx.fillRect(x-w*.6,top+w*.195,w*1.2,w*.022);ctx.fillStyle='#ffe082';for(let i=-5;i<=5;i++){ctx.beginPath();ctx.arc(x+i*w*.1,top+w*.157,w*.017,0,TAU);ctx.fill()}ctx.restore();
+  ctx.fillStyle='#fafafa';ctx.beginPath();ctx.ellipse(x,top,w*.5,w*.11,0,0,TAU);ctx.fill();
+  g=ctx.createRadialGradient(x-w*.12,top-w*.02,w*.02,x,top,w*.45);g.addColorStop(0,'#e0aa70');g.addColorStop(1,'#8d4f1e');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,top+w*.008,w*.45,w*.088,0,0,TAU);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.82)';ctx.lineWidth=w*.04;
+  for(const [dx,h,k] of [[-.18,.72,1],[0,.92,-1],[.18,.66,1]]){const sx=x+dx*w,sy=top-w*.05;ctx.beginPath();ctx.moveTo(sx,sy);ctx.bezierCurveTo(sx+k*w*.15,sy-h*w*.35,sx-k*w*.15,sy-h*w*.62,sx+k*w*.04,sy-h*w);ctx.stroke()}
+  heart(ctx,x,top-w*1.12,w*.19,'rgba(255,255,255,.9)',w*.034);
+}
+function diya(ctx,x,y,w){
+  let g=ctx.createRadialGradient(x,y-w*.45,0,x,y-w*.45,w*1.4);g.addColorStop(0,'rgba(255,214,102,.6)');g.addColorStop(1,'rgba(255,214,102,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y-w*.45,w*1.4,0,TAU);ctx.fill();
+  g=ctx.createLinearGradient(0,y-w*.1,0,y+w*.35);g.addColorStop(0,'#ff8a3d');g.addColorStop(1,'#7f250a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w*.62,y-w*.06);ctx.quadraticCurveTo(x,y+w*.62,x+w*.5,y-w*.04);ctx.lineTo(x+w*.86,y-w*.24);ctx.quadraticCurveTo(x+w*.5,y-w*.14,x+w*.3,y-w*.08);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffcc80';ctx.beginPath();ctx.ellipse(x-w*.06,y-w*.06,w*.56,w*.075,0,0,TAU);ctx.fill();
+  g=ctx.createRadialGradient(x+w*.62,y-w*.45,w*.02,x+w*.62,y-w*.45,w*.32);g.addColorStop(0,'#fffde7');g.addColorStop(.45,'#ffeb3b');g.addColorStop(1,'#ff6f00');ctx.fillStyle=g;const fx=x+w*.66,fy=y-w*.22;ctx.beginPath();ctx.moveTo(fx,fy-w*.62);ctx.bezierCurveTo(fx+w*.2,fy-w*.3,fx+w*.16,fy,fx,fy);ctx.bezierCurveTo(fx-w*.16,fy,fx-w*.2,fy-w*.3,fx,fy-w*.62);ctx.fill();
+}
+function butterfly(ctx,x,y,sz,ang,c1,c2){ctx.save();ctx.translate(x,y);ctx.rotate(ang);for(const sg of [-1,1]){const g=ctx.createRadialGradient(sg*sz*.5,-sz*.3,sz*.05,sg*sz*.5,-sz*.3,sz*.7);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(sg*sz*.48,-sz*.32,sz*.5,sz*.36,sg*-.5,0,TAU);ctx.fill();ctx.beginPath();ctx.ellipse(sg*sz*.32,sz*.3,sz*.3,sz*.24,sg*.5,0,TAU);ctx.fill()}ctx.fillStyle='#3e2723';ctx.beginPath();ctx.ellipse(0,0,sz*.07,sz*.45,0,0,TAU);ctx.fill();ctx.strokeStyle='#3e2723';ctx.lineWidth=sz*.04;for(const sg of [-1,1]){ctx.beginPath();ctx.moveTo(0,-sz*.4);ctx.quadraticCurveTo(sg*sz*.15,-sz*.75,sg*sz*.3,-sz*.85);ctx.stroke()}ctx.restore()}
+function cloud(ctx,x,y,w,col){ctx.fillStyle=col;ctx.beginPath();for(const [dx,dy,r] of [[0,0,.26],[.24,-.12,.24],[.48,0,.2],[-.24,.02,.19],[.12,.08,.22]]){ctx.moveTo(x+dx*w+r*w,y+dy*w);ctx.arc(x+dx*w,y+dy*w,r*w,0,TAU)}ctx.fill()}
+function hills(ctx,W,H,base,amp,col,R,n){const pts=[];for(let i=0;i<=n;i++)pts.push([W*i/n,base-amp*(.3+R()*.7)]);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,pts[0][1]);for(let i=1;i<=n;i++){const [px,py]=pts[i-1],[x,y]=pts[i],mx=(px+x)/2;ctx.bezierCurveTo(mx,py,mx,y,x,y)}ctx.lineTo(W,H);ctx.closePath();ctx.fill()}
+function birds(ctx,R,n,x0,y0,w,h,s,col){ctx.strokeStyle=col;ctx.lineWidth=5*s;ctx.lineCap='round';for(let i=0;i<n;i++){const x=x0+R()*w,y=y0+R()*h,z=(16+R()*20)*s;ctx.beginPath();ctx.moveTo(x-z,y-z*.35);ctx.quadraticCurveTo(x-z*.4,y-z*.65,x,y);ctx.quadraticCurveTo(x+z*.4,y-z*.65,x+z,y-z*.35);ctx.stroke()}}
+function mandala(ctx,cx,cy,R,col,a=.5){ctx.save();ctx.translate(cx,cy);ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=Math.max(1,R*.006);
+  for(const k of [1,.9,.64,.47]){ctx.beginPath();ctx.arc(0,0,R*k,0,TAU);ctx.stroke()}
+  for(let i=0;i<32;i++){ctx.save();ctx.rotate(i/32*TAU);ctx.translate(0,-R*.66);petalPath(ctx,R*.22,R*.055);ctx.stroke();ctx.restore()}
+  ctx.globalAlpha=a*.5;for(let i=0;i<16;i++){ctx.save();ctx.rotate(i/16*TAU+.1);ctx.translate(0,-R*.47);petalPath(ctx,R*.16,R*.07);ctx.fill();ctx.restore()}ctx.globalAlpha=a;
+  for(let i=0;i<64;i++){const q=i/64*TAU;ctx.beginPath();ctx.arc(Math.cos(q)*R*.95,Math.sin(q)*R*.95,R*.011,0,TAU);ctx.fill()}
+  for(let i=0;i<24;i++){const q=i/24*TAU;ctx.beginPath();ctx.arc(Math.cos(q)*R*.9,Math.sin(q)*R*.9,R*.04,q-Math.PI/2,q+Math.PI/2);ctx.stroke()}
+  ctx.restore()}
+function sparkle(ctx,x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill()}
+function bokeh(ctx,R,n,x0,y0,w,h,s,cols){for(let i=0;i<n;i++){const x=x0+R()*w,y=y0+R()*h,r=(14+R()*70)*s,c=cols[i%cols.length],g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c+'70');g.addColorStop(.7,c+'30');g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}}
+function sun(ctx,x,y,r,glow=3){let g=ctx.createRadialGradient(x,y,r*.6,x,y,r*glow);g.addColorStop(0,'rgba(255,232,150,.8)');g.addColorStop(1,'rgba(255,200,100,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*glow,0,TAU);ctx.fill();g=ctx.createRadialGradient(x,y-r*.2,r*.1,x,y,r);g.addColorStop(0,'#fffbe6');g.addColorStop(.6,'#ffe082');g.addColorStop(1,'#ffb300');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
+function rays(ctx,x,y,n,len,col,w=.06){ctx.fillStyle=col;for(let i=0;i<n;i++){const a=i/n*TAU;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a-w)*len,y+Math.sin(a-w)*len);ctx.lineTo(x+Math.cos(a+w)*len,y+Math.sin(a+w)*len);ctx.closePath();ctx.fill()}}
+
+/* Good Morning text block: pill, big headline, script sub-headline, wish */
+const LAT=L=>L==='en'||L==='hg';
+function gmM(ctx,p,s,maxW,o={}){
+  const L=p.L,hF=f=>LAT(L)?`700 ${f*s}px Dancing`:L==='hi'?`${f*s}px Yatra, Baloo`:`800 ${f*s}px Baloo`;
+  let hs=o.hs||(LAT(L)?210:L==='hi'?200:150);ctx.font=hF(hs);while(ctx.measureText(p.head).width>maxW&&hs>50){hs-=4;ctx.font=hF(hs)}
+  let h2s=0;if(p.head2){h2s=o.h2s||90;ctx.font=`700 ${h2s*s}px Dancing`;while(ctx.measureText(p.head2).width>maxW&&h2s>40){h2s-=4;ctx.font=`700 ${h2s*s}px Dancing`}}
+  const qw=maxW*(o.qw||.92),qF=f=>`${f*s}px Tiro, Baloo`;let qs=o.qs||(LAT(L)?58:L==='hi'?62:50);ctx.font=qF(qs);let qL=wrap(ctx,p.q,qw);while(qL.length>(o.ql||3)&&qs>34){qs-=2;ctx.font=qF(qs);qL=wrap(ctx,p.q,qw)}
+  if(qL.length>1){for(let k=.97;k>.5;k-=.03){const t=wrap(ctx,p.q,qw*k);if(t.length>qL.length)break;qL=t}}
+  const ph=o.noPill?0:64*s,g1=o.noPill?0:24*s,hh=hs*s*(LAT(L)?1.0:.95),h2h=h2s?h2s*s*1.08:0,g2=(o.g2||36)*s,qlh=qs*s*1.34;
+  return {hF,hs,h2s,qs,qF,qL,qw,ph,g1,hh,h2h,g2,qlh,w:maxW,h:ph+g1+hh+h2h+g2+qlh*qL.length+(o.card?22*s:0)};
+}
+function gmD(ctx,p,M,cx,y,s,st){
+  ctx.textAlign='center';ctx.lineJoin='round';
+  if(M.ph){ctx.font=`800 ${40*s}px Baloo`;const pt=st.pillText||p.pill,pw=ctx.measureText(pt).width+64*s;ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=14*s;ctx.fillStyle=grad(ctx,0,y,0,y+M.ph,st.pill);ctx.beginPath();ctx.roundRect(cx-pw/2,y,pw,M.ph,M.ph/2);ctx.fill();ctx.restore();if(st.pillLine){ctx.strokeStyle=st.pillLine;ctx.lineWidth=3*s;ctx.beginPath();ctx.roundRect(cx-pw/2,y,pw,M.ph,M.ph/2);ctx.stroke()}ctx.fillStyle=st.pillInk;ctx.fillText(pt,cx,y+M.ph*.7)}
+  const yy=y+M.ph+M.g1+M.hs*s*.8;ctx.font=M.hF(M.hs);
+  if(st.glow){ctx.save();ctx.shadowColor=st.glow;ctx.shadowBlur=(st.gb||30)*s;ctx.fillStyle=st.glowFill||st.stroke||'#000';ctx.fillText(p.head,cx,yy);ctx.restore()}
+  if(st.stroke){ctx.lineWidth=(st.sw||10)*s;ctx.strokeStyle=st.stroke;ctx.strokeText(p.head,cx,yy)}
+  ctx.fillStyle=grad(ctx,0,yy-M.hs*s*.8,0,yy+M.hs*s*.12,st.head);ctx.fillText(p.head,cx,yy);
+  if(M.h2s){const y2=y+M.ph+M.g1+M.hh+M.h2s*s*.8;ctx.font=`700 ${M.h2s*s}px Dancing`;if(st.h2Stroke){ctx.lineWidth=(st.h2sw||7)*s;ctx.strokeStyle=st.h2Stroke;ctx.strokeText(p.head2,cx,y2)}ctx.fillStyle=st.h2;ctx.fillText(p.head2,cx,y2)}
+  const q0=y+M.ph+M.g1+M.hh+M.h2h+M.g2;
+  if(st.card){const cw=M.qw+76*s,ch=M.qlh*M.qL.length+44*s;ctx.save();if(st.cardShadow){ctx.shadowColor=st.cardShadow;ctx.shadowBlur=30*s}ctx.fillStyle=st.card;ctx.beginPath();ctx.roundRect(cx-cw/2,q0-22*s,cw,ch,36*s);ctx.fill();ctx.restore();if(st.cardLine){ctx.strokeStyle=st.cardLine;ctx.lineWidth=4*s;ctx.beginPath();ctx.roundRect(cx-cw/2,q0-22*s,cw,ch,36*s);ctx.stroke()}}
+  ctx.font=M.qF(M.qs);ctx.save();if(st.qShadow){ctx.shadowColor=st.qShadow;ctx.shadowBlur=14*s}ctx.fillStyle=st.q;M.qL.forEach((l,i)=>ctx.fillText(l,cx,q0+M.qs*s*.95+i*M.qlh));ctx.restore();
+}
+function gmBand(ctx,W,H,s,cs,line='#ffe27a'){const y=H-230*s;ctx.fillStyle=grad(ctx,0,y,W,H,cs);const edge=()=>{ctx.beginPath();ctx.moveTo(0,y+26*s);ctx.quadraticCurveTo(W/2,y-34*s,W,y+26*s)};edge();ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=6*s;edge();ctx.stroke()}
+function archPath(ctx,ax,top,aw,bot){const r=aw/2;ctx.beginPath();ctx.moveTo(ax,bot);ctx.lineTo(ax,top+r);ctx.arc(ax+r,top+r,r,Math.PI,TAU);ctx.lineTo(ax+aw,bot);ctx.closePath()}
+function archPts(ax,top,aw,bot,step){const r=aw/2,L1=bot-top-r,tot=2*L1+Math.PI*r,out=[];for(let d=0;d<=tot;d+=step){if(d<L1)out.push([ax,bot-d]);else if(d<L1+Math.PI*r){const q=Math.PI+(d-L1)/r;out.push([ax+r+Math.cos(q)*r,top+r+Math.sin(q)*r])}else out.push([ax+aw,top+r+(d-L1-Math.PI*r)])}return out}
+
+const GMT=[
+ /* 0 Suryoday: sunrise over hills, marigold toran */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  const R=rnd('sun'+p.L);
+  ctx.fillStyle=grad(ctx,0,0,0,H*.7,['#1d1a5a','#55297f','#c2457a','#ff7b54','#ffc46b']);ctx.fillRect(0,0,W,H);
+  const sx=W/2,sy=1240*s;ctx.save();ctx.globalAlpha=.1;rays(ctx,sx,sy,30,1900*s,'#fff3c4',.05);ctx.restore();
+  sun(ctx,sx,sy,200*s,3.2);
+  ctx.save();ctx.globalAlpha=.6;cloud(ctx,170*s,980*s,300*s,'#ffd1dc');cloud(ctx,820*s,930*s,340*s,'#ffc9d6');ctx.restore();
+  hills(ctx,W,H,1330*s,150*s,'#a8487a',R,4);hills(ctx,W,H,1430*s,130*s,'#6d2a6b',R,5);hills(ctx,W,H,1540*s,110*s,'#3a1747',R,3);
+  birds(ctx,R,6,120*s,1040*s,330*s,140*s,s,'rgba(40,10,50,.85)');
+  toran(ctx,W,s,0);
+  const M=gmM(ctx,p,s,940*s);gmD(ctx,p,M,W/2,236*s,s,{pill:['#ff9f1c','#e8590c'],pillInk:'#fff',head:['#fff8d6','#ffd54a','#ff9800'],stroke:'#3b0a3a',sw:12,glow:'rgba(0,0,0,.5)',gb:24,h2:'#ffffff',h2Stroke:'rgba(59,10,58,.75)',h2sw:6,q:'#ffffff',qShadow:'rgba(0,0,0,.65)'});
+  gmBand(ctx,W,H,s,['#2a0c3a','#5a1a5e','#a8325e']);userName(ctx,u,W,H,s,logo);
+ },
+ /* 1 Gulab Bahaar: roses, bokeh, butterflies */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  const R=rnd('rose'+p.L);
+  ctx.fillStyle=grad(ctx,0,0,W,H,['#fff5f9','#ffe0ec','#f8e1ff']);ctx.fillRect(0,0,W,H);
+  bokeh(ctx,R,26,0,0,W,H-200*s,s,['#ff80ab','#f8bbd0','#ffd54f','#ce93d8']);
+  const cl=(x,y,f)=>{for(const [a,dx,dy,l] of [[.35,110,150,180],[1.9,-30,190,150],[-.5,190,0,150],[2.7,-90,60,130]])leaf(ctx,x+f*dx*s,y+dy*s,l*s,f>0?a:Math.PI-a,'#1b5e20','#81c784');
+    rose(ctx,x,y,120*s);rose(ctx,x+f*175*s,y+62*s,86*s,['#ffcdd2','#f06292','#c2185b']);rose(ctx,x+f*42*s,y+180*s,74*s,['#fff0f5','#f48fb1','#d81b60'])};
+  cl(70*s,70*s,1);cl(W-70*s,70*s,-1);
+  butterfly(ctx,800*s,350*s,46*s,.35,'#ffe0f0','#ab47bc');butterfly(ctx,270*s,380*s,34*s,-.4,'#fff3c4','#f06292');
+  const bx=hasCut(u)?300*s:W/2,by=1360*s;
+  ctx.strokeStyle='#2e7d32';ctx.lineCap='round';ctx.lineWidth=12*s;for(const d of [-60,-25,10,45,80]){ctx.beginPath();ctx.moveTo(bx+d*s,by);ctx.quadraticCurveTo(bx+d*.4*s,by+150*s,bx+d*.15*s,by+300*s);ctx.stroke()}
+  for(const [x,y,a,l] of [[-150,-60,-2.6,200],[150,-90,-.5,190],[-170,60,2.75,180],[170,40,.35,180],[-60,-230,-2.0,170],[70,-240,-1.1,170],[-90,150,2.2,150],[100,150,.9,150]])leaf(ctx,bx+x*s,by+y*s,l*s,a,'#1b5e20','#7cb342');
+  ctx.fillStyle='#ec407a';for(const sg of [-1,1]){ctx.beginPath();ctx.moveTo(bx,by+215*s);ctx.quadraticCurveTo(bx+sg*90*s,by+150*s,bx+sg*95*s,by+215*s);ctx.quadraticCurveTo(bx+sg*90*s,by+270*s,bx,by+215*s);ctx.fill();ctx.beginPath();ctx.moveTo(bx,by+215*s);ctx.quadraticCurveTo(bx+sg*40*s,by+280*s,bx+sg*70*s,by+330*s);ctx.lineTo(bx+sg*40*s,by+330*s);ctx.closePath();ctx.fill()}ctx.fillStyle='#ad1457';ctx.beginPath();ctx.arc(bx,by+215*s,18*s,0,TAU);ctx.fill();
+  rose(ctx,bx-125*s,by-40*s,112*s,['#ffcdd2','#f06292','#c2185b']);rose(ctx,bx+120*s,by-60*s,104*s,['#fff0f5','#f48fb1','#d81b60']);rose(ctx,bx-40*s,by-190*s,118*s);rose(ctx,bx+70*s,by-170*s,90*s,['#ffcdd2','#f06292','#c2185b']);rose(ctx,bx,by+40*s,100*s,['#ff9ec4','#e91e63','#880e4f']);
+  const M=gmM(ctx,p,s,900*s,{card:1});gmD(ctx,p,M,W/2,380*s,s,{pill:['#ec407a','#ab47bc'],pillInk:'#fff',head:['#ff5c9d','#d81b60','#8e24aa'],stroke:'#ffffff',sw:18,glow:'rgba(216,27,96,.35)',gb:30,glowFill:'#fff',h2:'#8e24aa',h2Stroke:'#ffffff',h2sw:9,q:'#5b1a46',card:'rgba(255,255,255,.74)',cardLine:'rgba(236,64,122,.45)',cardShadow:'rgba(173,20,87,.2)'});
+  gmBand(ctx,W,H,s,['#d81b60','#ad1457','#6a1b9a']);userName(ctx,u,W,H,s,logo,{ink2:'#ffe6fa'});
+ },
+ /* 2 Chai ki Chuski: warm rays, cup of chai, marigolds */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  const R=rnd('chai'+p.L);
+  ctx.fillStyle=grad(ctx,0,0,0,H,['#ffeccb','#ffc078','#f08a4b','#a8481f']);ctx.fillRect(0,0,W,H);
+  const cx=hasCut(u)?330*s:W/2,cy=1570*s;
+  ctx.save();ctx.globalAlpha=.14;rays(ctx,cx,cy-300*s,28,1800*s,'#fff',.055);ctx.restore();
+  bokeh(ctx,R,16,0,0,W,1100*s,s,['#ffffff','#ffe082']);
+  for(const [a,dx,dy,l] of [[-2.6,-300,30,150],[-.5,300,20,140],[-3,-380,-40,120]])leaf(ctx,cx+dx*s,cy+dy*s,l*s,a,'#1b5e20','#7cb342');
+  for(const [dx,dy,r] of [[-330,50,54],[-240,120,40],[320,80,48],[400,-10,34],[-410,-30,32]])genda(ctx,cx+dx*s,cy+dy*s,r*s,dx>0);
+  chai(ctx,cx,cy,380*s,s);
+  const M=gmM(ctx,p,s,940*s,{card:1});gmD(ctx,p,M,W/2,110*s,s,{pill:['#6d2a0c','#3e1405'],pillInk:'#ffe082',head:['#ffffff','#fff1dc'],stroke:'#7a2e0e',sw:13,glow:'rgba(122,46,14,.5)',gb:26,h2:'#7a2e0e',h2Stroke:'rgba(255,255,255,.9)',h2sw:7,q:'#4a1e05',card:'rgba(255,248,235,.72)',cardLine:'rgba(122,46,14,.25)'});
+  gmBand(ctx,W,H,s,['#3e1405','#6d2a0c','#9a3f12']);userName(ctx,u,W,H,s,logo);
+ },
+ /* 3 Bhakti Prabhat: deity in a garlanded mandir arch, diyas */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  ctx.fillStyle=grad(ctx,0,0,0,H,['#fff4d6','#ffd38a','#ff9f43']);ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=.13;rays(ctx,W/2,1100*s,32,1800*s,'#fff',.05);ctx.restore();
+  const M=gmM(ctx,p,s,920*s,{ql:2,qs:50});
+  const top=56*s+M.h+44*s,bot=H-250*s,aw=Math.min(760*s,(bot-top)*.8),ax=(W-aw)/2;
+  mandala(ctx,W/2,top+aw/2,aw*.75,'#c2410c',.16);
+  ctx.save();ctx.shadowColor='rgba(90,20,0,.5)';ctx.shadowBlur=40*s;ctx.fillStyle='#5b0b20';archPath(ctx,ax,top,aw,bot);ctx.fill();ctx.restore();
+  if(bg){ctx.save();archPath(ctx,ax,top,aw,bot);ctx.clip();cover(ctx,bg,ax,top,aw,bot-top,FOCUS[p.img]??.3,.16);ctx.restore()}
+  ctx.lineWidth=14*s;ctx.strokeStyle=grad(ctx,ax,0,ax+aw,0,['#b7791f','#ffe27a','#d48a0a','#ffe27a','#b7791f']);archPath(ctx,ax,top,aw,bot);ctx.stroke();
+  archPts(ax,top,aw,bot,40*s).forEach(([x,y],i)=>genda(ctx,x,y,23*s,i%2));
+  for(const x of [ax-62*s,ax+aw+62*s]){ctx.strokeStyle='#a87a20';ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(x,top+aw*.5);ctx.lineTo(x,top+aw*.5+5*44*s);ctx.stroke();for(let k=0;k<5;k++)genda(ctx,x,top+aw*.5+k*44*s+20*s,(24-k)*s,k%2)}
+  diya(ctx,ax-60*s,bot+10*s,80*s);diya(ctx,ax+aw-10*s,bot+10*s,80*s);
+  gmD(ctx,p,M,W/2,56*s,s,{pillText:p.m,pill:['#8f1537','#5b0b20'],pillInk:'#ffe27a',head:['#c2123f','#7a0a24'],stroke:'#fff8e1',sw:14,glow:'rgba(122,10,36,.3)',gb:20,glowFill:'#fff',h2:'#c2410c',h2Stroke:'#fff8e1',h2sw:8,q:'#4a1208'});
+  gmBand(ctx,W,H,s,['#5b0b20','#8f1537','#c2410c']);userName(ctx,u,W,H,s,logo);
+ },
+ /* 4 Kamal Sarovar: dawn lake, lotus flowers, shimmer */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  const R=rnd('lotus'+p.L),hz=1010*s;
+  ctx.fillStyle=grad(ctx,0,0,0,hz,['#ffc2d8','#ffb3c6','#ffcf9e','#ffe8b0']);ctx.fillRect(0,0,W,hz);
+  sun(ctx,W/2,hz-20*s,175*s,3.2);ctx.save();ctx.globalAlpha=.55;cloud(ctx,190*s,hz-250*s,260*s,'#ffe0ec');cloud(ctx,860*s,hz-300*s,300*s,'#ffd6e4');ctx.restore();
+  ctx.fillStyle=grad(ctx,0,hz,0,H,['#f5aac0','#b483c9','#5b4b9a','#2f2f6b']);ctx.fillRect(0,hz,W,H-hz);
+  ctx.fillStyle='rgba(255,236,170,.6)';for(let i=0;i<14;i++){const y=hz+16*s+i*26*s,w=(230-i*13)*s*(.7+R()*.6);ctx.beginPath();ctx.roundRect(W/2-w/2+(R()-.5)*40*s,y,w,7*s,4*s);ctx.fill()}
+  ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=3*s;for(let i=0;i<20;i++){const y=hz+60*s+R()*(H-hz-300*s),x=R()*W,w=(60+R()*160)*s;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke()}
+  birds(ctx,R,5,140*s,900*s,280*s,120*s,s,'rgba(120,40,80,.6)');
+  pad(ctx,120*s,1262*s,130*s,38*s,1);pad(ctx,820*s,1345*s,180*s,52*s,2);pad(ctx,560*s,1420*s,120*s,34*s,4);pad(ctx,270*s,1525*s,240*s,72*s);
+  lotus(ctx,125*s,1250*s,96*s);lotus(ctx,815*s,1330*s,136*s);lotus(ctx,285*s,1505*s,205*s);
+  ctx.save();ctx.translate(560*s,1415*s);petalPath(ctx,90*s,30*s);ctx.fillStyle=grad(ctx,0,0,0,-90*s,['#fde7ef','#ec407a']);ctx.fill();ctx.restore();
+  const M=gmM(ctx,p,s,940*s);gmD(ctx,p,M,W/2,110*s,s,{pill:['#ec407a','#c2185b'],pillInk:'#fff',head:['#ffffff','#ffe4ef'],stroke:'#c2185b',sw:13,glow:'rgba(194,24,91,.4)',gb:26,h2:'#ad1457',h2Stroke:'rgba(255,255,255,.95)',h2sw:8,q:'#6a1b4d',qShadow:'rgba(255,255,255,.9)'});
+  gmBand(ctx,W,H,s,['#2f2f6b','#5b3f8f','#a23b8f']);userName(ctx,u,W,H,s,logo);
+ },
+ /* 5 Divya Mandal: deity in a golden mandala halo, night sparkle */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  const R=rnd('mand'+p.L);
+  ctx.fillStyle=grad(ctx,0,0,0,H,['#1a0326','#3d0a3f','#6b0f35']);ctx.fillRect(0,0,W,H);
+  for(let i=0;i<60;i++)sparkle(ctx,R()*W,R()*H*.9,(4+R()*12)*s,`rgba(255,${200+R()*55|0},120,${(.3+R()*.6).toFixed(2)})`);
+  const M=gmM(ctx,p,s,940*s,{ql:2,qs:50});
+  const top=60*s+M.h+40*s,av=H-260*s-top,D=Math.min(700*s,av-90*s),cx=W/2,cy=top+av/2;
+  mandala(ctx,cx,cy,D*.5+190*s,'#ffd36b',.5);ctx.save();ctx.translate(cx,cy);ctx.rotate(.2);mandala(ctx,0,0,D*.5+110*s,'#ffb74d',.35);ctx.restore();
+  const hg=ctx.createRadialGradient(cx,cy,D*.4,cx,cy,D*.5+160*s);hg.addColorStop(0,'rgba(255,200,80,.55)');hg.addColorStop(1,'rgba(255,200,80,0)');ctx.fillStyle=hg;ctx.beginPath();ctx.arc(cx,cy,D*.5+160*s,0,TAU);ctx.fill();
+  ctx.save();ctx.translate(cx,cy);ctx.fillStyle=grad(ctx,0,-D*.5-70*s,0,-D*.5,['#fff1a8','#d48a0a']);for(let i=0;i<24;i++){ctx.save();ctx.rotate(i/24*TAU);ctx.translate(0,-D*.5-10*s);petalPath(ctx,62*s,22*s);ctx.fill();ctx.restore()}ctx.restore();
+  if(bg){ctx.save();ctx.beginPath();ctx.arc(cx,cy,D/2,0,TAU);ctx.clip();cover(ctx,bg,cx-D/2,cy-D/2,D,D,FOCUS[p.img]??.3,.28);ctx.restore()}
+  goldRing(ctx,cx,cy,D/2+4*s,14*s);
+  gmD(ctx,p,M,W/2,60*s,s,{pillText:p.m,pill:['#ffe27a','#f2a20c'],pillInk:'#4a0820',head:['#fffbe0','#ffd84d','#f5a524'],stroke:'rgba(30,2,20,.9)',sw:10,glow:'rgba(255,190,60,.55)',gb:34,glowFill:'#ffb300',h2:'#ffffff',q:'#ffe9c4',qShadow:'rgba(0,0,0,.6)'});
+  gmBand(ctx,W,H,s,['#1a0326','#4a0a3a','#8f1537']);userName(ctx,u,W,H,s,logo,{ink2:'#ffe9c4'});
+ },
+ /* 6 Surajmukhi: fresh blue sky, sunflowers, butterflies */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  const R=rnd('sunf'+p.L);
+  ctx.fillStyle=grad(ctx,0,0,0,H,['#7fcbff','#c6ecff','#fff8dc','#fff0b0']);ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=.2;rays(ctx,W-80*s,100*s,26,1600*s,'#fff59d',.05);ctx.restore();sun(ctx,W-80*s,100*s,120*s,3.4);
+  cloud(ctx,190*s,150*s,250*s,'rgba(255,255,255,.92)');cloud(ctx,600*s,80*s,190*s,'rgba(255,255,255,.85)');
+  ctx.fillStyle=grad(ctx,0,1380*s,0,H,['#9ccc65','#558b2f']);ctx.beginPath();ctx.moveTo(0,1440*s);ctx.bezierCurveTo(W*.35,1360*s,W*.65,1470*s,W,1400*s);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+  const F=hasCut(u)?[[190,1330,170],[455,1450,128],[80,1560,120]]:[[180,1330,165],[450,1450,124],[80,1560,118],[880,1340,160],[680,1500,112]];
+  F.forEach(([x,y,r])=>{ctx.strokeStyle='#33691e';ctx.lineWidth=r*.14*s;ctx.beginPath();ctx.moveTo(x*s,y*s);ctx.quadraticCurveTo((x+20)*s,(y+r)*s,(x-10)*s,H);ctx.stroke();leaf(ctx,(x+8)*s,(y+r*1.1)*s,r*.9*s,-.5,'#33691e','#8bc34a');leaf(ctx,(x+2)*s,(y+r*1.5)*s,r*.8*s,Math.PI+.5,'#33691e','#8bc34a')});
+  F.forEach(([x,y,r])=>sunflower(ctx,x*s,y*s,r*s));
+  butterfly(ctx,(hasCut(u)?560:560)*s,1250*s,40*s,.4,'#fff9c4','#ff9800');butterfly(ctx,860*s,1080*s,30*s,-.3,'#e1f5fe','#7e57c2');
+  const M=gmM(ctx,p,s,920*s,{card:1});gmD(ctx,p,M,W/2,270*s,s,{pill:['#ff9800','#f57c00'],pillInk:'#fff',head:['#ffb300','#ff8f00','#e65100'],stroke:'#ffffff',sw:18,glow:'rgba(230,81,0,.3)',gb:24,glowFill:'#fff',h2:'#1565c0',h2Stroke:'#ffffff',h2sw:9,q:'#1b3a57',card:'rgba(255,255,255,.7)',cardLine:'rgba(255,152,0,.45)',cardShadow:'rgba(21,101,192,.15)'});
+  gmBand(ctx,W,H,s,['#bf360c','#ef6c00','#f9a825']);userName(ctx,u,W,H,s,logo,{ink2:'#fff3c4'});
+ },
+ /* 7 Mor Pankh: peacock feathers and flute, teal and gold */
+ (ctx,W,H,s,bg,p,u,logo)=>{
+  const R=rnd('mor'+p.L);
+  ctx.fillStyle=grad(ctx,0,0,W,H,['#012836','#03506f','#0a7c86']);ctx.fillRect(0,0,W,H);
+  bokeh(ctx,R,22,0,0,W,H,s,['#ffd54f','#4dd0e1','#a5d6a7']);
+  for(const [x,y,ww] of [[80,820,112],[430,860,124],[720,1080,104]])feather(ctx,190*s,1840*s,x*s,y*s,ww*s);if(!hasCut(u))feather(ctx,W-60*s,1840*s,890*s,930*s,104*s);
+  flute(ctx,130*s,1230*s,800*s,-.3,s);
+  for(let i=0;i<40;i++)sparkle(ctx,R()*W,R()*H*.85,(4+R()*11)*s,`rgba(255,230,150,${(.3+R()*.6).toFixed(2)})`);
+  const M=gmM(ctx,p,s,940*s);gmD(ctx,p,M,W/2,120*s,s,{pill:['#ffe27a','#d4a017'],pillInk:'#01303f',head:['#fff6c8','#ffd54a','#e0a800'],stroke:'#01222e',sw:11,glow:'rgba(255,213,74,.45)',gb:32,glowFill:'#d4a017',h2:'#bdf4ff',q:'#e6fbff',qShadow:'rgba(0,0,0,.6)'});
+  gmBand(ctx,W,H,s,['#011d27','#02394a','#05707a']);userName(ctx,u,W,H,s,logo,{ink2:'#bdf4ff'});
+ }
+];
+const GMDEI=new Set([3,5]);
 async function render(cv,p,u,opt={}){
   const W=cv.width,H=cv.height,s=W/1080,ctx=cv.getContext('2d');
-  const [bg,logo]=await Promise.all([opt.thumb?thumb(p.img):full(p.img),logoP,fontsReady]);
+  const gm=p.cat==='gm',need=!gm||GMDEI.has(p.t%GMT.length);
+  const [bg,logo]=await Promise.all([need?(opt.thumb?thumb(p.img):full(p.img)):null,logoP,fontsReady,fontsFor(p.L)]);
   ctx.save();ctx.clearRect(0,0,W,H);ctx.textBaseline='alphabetic';
-  TPL[(p.t||0)%TPL.length](ctx,W,H,s,bg,p,u,logo);ctx.restore();
+  (gm?GMT[p.t%GMT.length]:TPL[(p.t||0)%TPL.length])(ctx,W,H,s,bg,p,u,logo);ctx.restore();
   return cv;
 }
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}}
 async function miniInto(el,p){const cv=document.createElement('canvas');cv.width=270;cv.height=480;await render(cv,p,S,{thumb:true});el.querySelector('canvas')?.remove();el.querySelector('.sk')?.remove();el.appendChild(cv)}
 
 /* ---------- home ---------- */
-const CATS=['भक्ति','सुप्रभात','जन्मदिन','Couple','Hero Look','घूमना-फिरना'];
-$('#cats').innerHTML=CATS.map((c,i)=>`<button class="chip${i?'':' on'}" data-cat="${i}">${c}${i?'':'<span class="new">NEW</span>'}</button>`).join('');
 const tg=byDay(today);
-$('#heroImg').src=U(''+tg.v[0][0]+'_t.jpg');
-$('#todayH').textContent='आज का मंत्र';$('#todayS').textContent=DAYS[today];
-$('#todayDay').textContent=DAYS[today]+' विशेष';$('#todayGod').textContent=tg.n;
-$('#todayTxt').textContent=tg.v[0][1].replace(/\|/g,' ');
 const order=[1,2,3,4,5,6,0];
-$('#week').innerHTML=order.map((d,k)=>{const g=byDay(d);return `<button class="day${d===today?' now':''}" data-god="${g.id}"><div class="pv" data-mini="${g.id}" data-t="${(k+3)%6}">${d===today?'<span class="aaj">आज</span>':''}<div class="sk"></div></div><b>${g.n}</b><small>${DAYS[d]}</small></button>`}).join('');
-$('#grid').innerHTML=GODS.map((g,k)=>`<button class="gc" data-god="${g.id}"><div class="pv" data-mini="${g.id}" data-vi="${g.v.length>1?1:0}" data-t="${k%6}"><div class="sk"></div></div><b>${g.n}</b><small>${g.v[g.v.length>1?1:0][1].replace(/\|/g,' ')}</small></button>`).join('');
-
-let homeDrawn=false;
+const gmG=(k,L=LANG)=>GODS[(GODS.indexOf(tg)+(k===3?0:1)+(L===LANG?0:2))%GODS.length];
+const gmOf=el=>{const [k,L]=el.dataset.gm.split('|');return gmPost(+k,L,gmG(+k,L))};
+const curPost=()=>S.cat==='gm'?gmPost(S.gmT||0,S.gmL||LANG,gmG(S.gmT||0,S.gmL||LANG)):post(G[S.god||tg.id],0);
+function catsHTML(){const C=[['b',tx('cBhakti')],['gm','Good Morning'],['x',tx('cBday')],['x','Couple'],['x','Hero Look'],['x',tx('cTravel')]];
+  $('#cats').innerHTML=C.map(([k,n])=>`<button class="chip${k===S.cat?' on':''}" data-cat="${k}">${n}${k==='gm'?'<span class="new">NEW</span>':''}</button>`).join('')}
+function homeContent(){
+  const gm=S.cat==='gm';catsHTML();
+  $('#heroCard').classList.toggle('gmh',gm);
+  $('#heroTag').textContent=tx(gm?'gmTag':'heroTag');$('#heroH').textContent=tx(gm?'gmHeroH':'heroH');$('#heroP').textContent=tx(gm?'gmHeroP':'heroP');
+  if(gm)$('#heroImg').removeAttribute('src');else $('#heroImg').src=U(''+tg.v[0][0]+'_t.jpg');
+  $('#todayH').textContent=tx(gm?'gmTodayH':'todayH');$('#todayS').textContent=dayName(today);
+  const tp=gm?gmPost(today%GMT.length,LANG,gmG(today%GMT.length)):post(tg,0,2);
+  $('#todayDay').textContent=gm?tp.pill:tx('special').replace('{d}',dayName(today));
+  $('#todayGod').textContent=gm?tp.head:gName(tg);
+  $('#todayTxt').textContent=gm?tp.q:tp.m.replace(/\|/g,' ');
+  $('#weekSec').hidden=gm;$('#week').hidden=gm;
+  $('#gridT').textContent=tx(gm?'gmH':'gridH');$('#gridS').textContent=tx(gm?'gmS':'gridS');
+  $('#week').innerHTML=gm?'':order.map((d,k)=>{const g=byDay(d);return `<button class="day${d===today?' now':''}" data-god="${g.id}"><div class="pv" data-mini="${g.id}" data-t="${(k+3)%6}">${d===today?`<span class="aaj">${tx('todayBadge')}</span>`:''}<div class="sk"></div></div><b>${gName(g)}</b><small>${dayName(d)}</small></button>`}).join('');
+  $('#grid').innerHTML=gm?[LANG,L2()].flatMap(L=>GMT.map((_,k)=>`<button class="gc" data-gmk="${k}|${L}"><div class="pv" data-gm="${k}|${L}"><div class="sk"></div></div><b>${gmTName(k)}</b><small>${langName(L)} · Good Morning</small></button>`)).join('')
+    :GODS.map((g,k)=>{const vi=g.v.length>1?1:0;return `<button class="gc" data-god="${g.id}"><div class="pv" data-mini="${g.id}" data-vi="${vi}" data-t="${k%6}"><div class="sk"></div></div><b>${gName(g)}</b><small>${mantraL(g,vi).replace(/\|/g,' ')}</small></button>`}).join('');
+  $('#todayPv').innerHTML='<div class="sk"></div>';homeDrawn=false;
+}
+let homeDrawn=false,homeIO=null;
 function refreshHome(){
   setTimeout(()=>{const n=$('#week .now'),w=$('#week');if(n&&w.clientWidth)w.scrollLeft=Math.max(0,n.offsetLeft-w.offsetLeft-(w.clientWidth-n.clientWidth)/2)},60);
-  miniInto($('#todayPv'),post(tg,0,2));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);const gi=G[e.target.dataset.mini];miniInto(e.target,post(gi,+(e.target.dataset.vi||0),+(e.target.dataset.t||0)))}}),{root:$('#homeBody'),rootMargin:'300px'});
-  document.querySelectorAll('[data-mini]').forEach(el=>io.observe(el));homeDrawn=true;
+  const gm=S.cat==='gm';
+  miniInto($('#todayPv'),gm?gmPost(today%GMT.length,LANG,gmG(today%GMT.length)):post(tg,0,2));
+  if(gm){const cv=document.createElement('canvas');cv.width=270;cv.height=480;render(cv,gmPost(0),S,{thumb:true}).then(()=>{if(S.cat==='gm')$('#heroImg').src=cv.toDataURL('image/jpeg',.86)})}
+  homeIO&&homeIO.disconnect();
+  homeIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){homeIO.unobserve(e.target);const d=e.target.dataset;miniInto(e.target,d.gm?gmOf(e.target):post(G[d.mini],+(d.vi||0),+(d.t||0)))}}),{root:$('#homeBody'),rootMargin:'300px'});
+  document.querySelectorAll('#home [data-mini],#home [data-gm]').forEach(el=>homeIO.observe(el));homeDrawn=true;
 }
+function setCat(c){if(S.cat===c)return;S.cat=c;save();homeContent();refreshHome();$('#homeBody').scrollTo({top:0})}
+function startCat(){if(S.cat==='gm'){S.gmT=today%GMT.length;S.gmL=LANG}else S.god=tg.id;if(S.pic){buildFeed();go('feed')}else go('photo')}
 
 /* ---------- navigation ---------- */
 const screens=['home','photo','edit','making','feed','rset','result'];
@@ -552,25 +901,26 @@ window.addEventListener('hashchange',route);
 function go(h,rep){if(location.hash==='#'+h){show(h);return}if(rep){repl=true;location.replace('#'+h)}else location.hash=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){if(stack.length>1)history.back();else go('home',1)}});
 document.addEventListener('click',e=>{
-  const gb=e.target.closest('[data-god]');if(gb){S.god=gb.dataset.god;if(S.pic){buildFeed();go('feed')}else go('photo');return}
-  if(e.target.closest('[data-go="start"]')){S.god=tg.id;if(S.pic){buildFeed();go('feed')}else go('photo');return}
-  const c=e.target.closest('[data-cat]');if(c){if(c.dataset.cat!=='0')toast('जल्द आ रहा है');return}
+  const gb=e.target.closest('[data-god]');if(gb){S.cat='b';S.god=gb.dataset.god;if(S.pic){buildFeed();go('feed')}else go('photo');return}
+  const gk=e.target.closest('[data-gmk]');if(gk){const [k,L]=gk.dataset.gmk.split('|');S.cat='gm';S.gmT=+k;S.gmL=L;if(S.pic){buildFeed();go('feed')}else go('photo');return}
+  if(e.target.closest('[data-go="start"]')){startCat();return}
+  const c=e.target.closest('[data-cat]');if(c){const k=c.dataset.cat;if(k==='x')toast(tx('soon'));else setCat(k);return}
   const n=e.target.closest('[data-nav]');if(n){const v=n.dataset.nav;
-    if(v==='bhakti')$('#gridH').scrollIntoView({behavior:'smooth'});
+    if(v==='bhakti'){setCat('b');setTimeout(()=>$('#gridH').scrollIntoView({behavior:'smooth'}),60)}
     else if(v==='home')$('#homeBody').scrollTo({top:0,behavior:'smooth'});
     else if(v==='plus'){S.god=S.god||tg.id;go(S.pic?'edit':'photo')}
-    else if(v==='mine'){if(S.pic){buildFeed();go('feed')}else{toast('पहले अपनी फोटो लगाओ');go('photo')}}
+    else if(v==='mine'){if(S.pic){buildFeed();go('feed')}else{toast(tx('firstPhoto'));go('photo')}}
     else if(v==='profile')profile();
   }
 });
-$('#todayBtn').onclick=()=>{S.god=tg.id;if(S.pic){buildFeed();go('feed')}else go('photo')};
-$('#bell').onclick=()=>toast(DAYS[today]+' का मंत्र स्टेटस तैयार है');
+$('#todayBtn').onclick=startCat;
+$('#langBtn').onclick=()=>langSheet();
 
 /* ---------- photo pick ---------- */
 $('#btnGal').onclick=()=>$('#fGal').click();
 $('#btnCam').onclick=()=>$('#fCam').click();
 $('#changePic').onclick=()=>$('#fGal').click();
-function onFile(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);S.pic=c;S.z=1.15;S.ox=0;S.oy=0.05;S.cut=null;S.cz=1;S.mode='cut';clamp();go('edit');runCut()};im.onerror=()=>toast('यह फोटो नहीं खुल रही, दूसरी चुनो');im.src=url}
+function onFile(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);S.pic=c;S.z=1.15;S.ox=0;S.oy=0.05;S.cut=null;S.cz=1;S.mode='cut';clamp();go('edit');runCut()};im.onerror=()=>toast(tx('badPhoto'));im.src=url}
 $('#fGal').onchange=onFile;$('#fCam').onchange=onFile;
 
 /* ---------- crop editor ---------- */
@@ -578,7 +928,7 @@ const cropCv=$('#cropCv'),cctx=cropCv.getContext('2d');
 function clamp(){if(!S.pic)return;const m=Math.min(S.pic.width,S.pic.height),wn=S.pic.width/m*S.z,hn=S.pic.height/m*S.z;const mx=(wn-1)/2,my=(hn-1)/2;S.ox=Math.max(-mx,Math.min(mx,S.ox));S.oy=Math.max(-my,Math.min(my,S.oy))}
 function drawCrop(){const W=cropCv.width,cut=S.mode==='cut';box.classList.toggle('sq',cut);cctx.clearRect(0,0,W,W);
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
-  const z=$('#zoom');if(cut){z.min=.7;z.max=1.25;z.value=S.cz;$('#cropHint').textContent='स्लाइडर से फोटो छोटी-बड़ी करो'}else{z.min=1;z.max=3;z.value=S.z;$('#cropHint').textContent='फोटो को खिसकाओ और ज़ूम करो'}
+  const z=$('#zoom');if(cut){z.min=.7;z.max=1.25;z.value=S.cz;$('#cropHint').textContent=tx('hintCut')}else{z.min=1;z.max=3;z.value=S.z;$('#cropHint').textContent=tx('hintCircle')}
   if(cut){if(S.cut){let h=W*.96*S.cz,w=S.cut.width*h/S.cut.height;if(w>W*.96){w=W*.96;h=S.cut.height*w/S.cut.width}cctx.drawImage(S.cut,(W-w)/2,W-h,w,h)}}
   else drawUser(cctx,W/2,W/2,W/2,S)}
 let segP=null;
@@ -606,7 +956,7 @@ async function makeCut(src){
   const o=document.createElement('canvas');o.width=x1-x0;o.height=y1-y0;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o;
 }
 function runCut(){const src=S.pic;$('#busy').hidden=false;drawCrop();schedPv();
-  S.cutP=makeCut(src).then(c=>{if(S.pic!==src)return;S.cut=c;S.cutId++;S.mode='cut'}).catch(()=>{if(S.pic!==src)return;S.cut=null;S.mode='circle';toast('बैकग्राउंड नहीं हट पाया, गोल फोटो लगा दी')}).finally(()=>{if(S.pic===src){$('#busy').hidden=true;drawCrop();schedPv()}})}
+  S.cutP=makeCut(src).then(c=>{if(S.pic!==src)return;S.cut=c;S.cutId++;S.mode='cut'}).catch(()=>{if(S.pic!==src)return;S.cut=null;S.mode='circle';toast(tx('cutFail'))}).finally(()=>{if(S.pic===src){$('#busy').hidden=true;drawCrop();schedPv()}})}
 let pts=new Map(),pinch0=null;
 const box=$('#cropBox');
 box.addEventListener('pointerdown',e=>{if(S.mode==='cut')return;box.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const [a,b]=[...pts.values()];pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),z:S.z}}});
@@ -619,10 +969,10 @@ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=null};
 box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
 $('#zoom').oninput=e=>{if(S.mode==='cut')S.cz=+e.target.value;else{S.z=+e.target.value;clamp()}drawCrop();schedPv()};
 $('#seg').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;if(b.dataset.mode==='cut'&&!S.cut){if($('#busy').hidden)runCut();return}S.mode=b.dataset.mode;drawCrop();schedPv()};
-let pvT=0;function schedPv(){cancelAnimationFrame(pvT);pvT=requestAnimationFrame(()=>render($('#edCv'),post(G[S.god||tg.id],0),S,{thumb:true}))}
+let pvT=0;function schedPv(){cancelAnimationFrame(pvT);pvT=requestAnimationFrame(()=>render($('#edCv'),curPost(),S,{thumb:true}))}
 $('#nm').oninput=e=>{S.name=e.target.value.trim();schedPv()};
 $('#ln').oninput=e=>{S.line=e.target.value.trim();schedPv()};
-$('#btnMake').onclick=async()=>{if(!S.name){$('#nm').focus();toast('अपना नाम लिखो');return}if(!$('#busy').hidden){toast('एक सेकंड, बैकग्राउंड हट रहा है…');try{await S.cutP}catch(e){}}save();making()};
+$('#btnMake').onclick=async()=>{if(!S.name){$('#nm').focus();toast(tx('needName'));return}if(!$('#busy').hidden){toast(tx('waitCut'));try{await S.cutP}catch(e){}}save();making()};
 
 /* ---------- making ---------- */
 async function making(){hold=false;show('making');const mk=$('#mkCv');const c=mk.getContext('2d');c.clearRect(0,0,256,256);drawUser(c,128,128,128,S);
@@ -643,50 +993,61 @@ function finishMaking(){
 
 /* ---------- feed ---------- */
 let list=[],blobs=[],feedIO=null;
+const metaOf=p=>p.cat==='gm'?`${gmTName(p.t%GMT.length)} · ${langName(p.L)}`:`${gName(p.g,p.L)} · ${p.pill}`;
 function buildFeed(){
-  const sel=G[S.god||tg.id];const seen=new Set();list=[];
-  const add=(g,i)=>{const k=g.id+i;if(!seen.has(k)&&g.v[i]){seen.add(k);list.push(post(g,i))}};
-  sel.v.forEach((_,i)=>add(sel,i));tg.v.forEach((_,i)=>add(tg,i));
-  for(let d=1;d<=7;d++){const g=byDay((today+d)%7);add(g,0)}
-  GODS.forEach(g=>g.v.forEach((_,i)=>add(g,i)));
-  list.forEach((p,k)=>p.t=k%TPL.length);
+  list=[];let chips=[];
+  if(S.cat==='gm'){
+    const a=S.gmL&&S.gmL!==LANG?S.gmL:LANG,b=a===LANG?L2():LANG,N=GMT.length,t0=S.gmT||0;
+    for(const L of [a,b])for(let k=0;k<N;k++){const t=(t0+k)%N;list.push(gmPost(t,L,gmG(t,L)))}
+    chips=GMT.map((_,k)=>[gmTName(k),list.findIndex(p=>p.t===k),k===t0]);
+    $('#feedTitle').textContent=tx('feedG');
+  }else{
+    const sel=G[S.god||tg.id];const seen=new Set();
+    const add=(g,i)=>{const k=g.id+i;if(!seen.has(k)&&g.v[i]){seen.add(k);list.push(post(g,i))}};
+    sel.v.forEach((_,i)=>add(sel,i));tg.v.forEach((_,i)=>add(tg,i));
+    for(let d=1;d<=7;d++){const g=byDay((today+d)%7);add(g,0)}
+    GODS.forEach(g=>g.v.forEach((_,i)=>add(g,i)));
+    list.forEach((p,k)=>p.t=k%TPL.length);
+    chips=GODS.map(g=>[gName(g),list.findIndex(p=>p.g.id===g.id),g.id===sel.id]);
+    $('#feedTitle').textContent=tx('feedB');
+  }
   blobs.forEach(b=>b&&b.url&&URL.revokeObjectURL(b.url));blobs=list.map(()=>null);
-  $('#fchips').innerHTML=GODS.map(g=>`<button class="chip${g.id===sel.id?' on':''}" data-jump="${g.id}">${g.n}</button>`).join('');
-  const dailyCard=`<div class="daily"><div style="flex:1"><b>रोज़ सुबह नया मंत्र स्टेटस</b><small>हर दिन का भगवान, आपकी फोटो के साथ तैयार मिलेगा</small></div><button class="tg${S.daily?' on':''}" id="tg" aria-label="रोज़ याद दिलाओ"></button></div>`;
-  $('#cards').innerHTML=list.map((p,i)=>(i===1?dailyCard:'')+`<div class="card" id="c${i}"><div class="pv"><div class="sk"></div></div><div class="meta"><span>${p.g.n} · ${p.pill}</span><button class="dz" data-tpl="${i}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.8 1.3-1.7-.4-1 .2-2.3 1.6-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>डिज़ाइन बदलो</button></div><div class="acts"><button class="ab" data-ed="${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a3a5f" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>एडिट</button><button class="ab" data-dl="${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a3a5f" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>डाउनलोड</button><button class="wa" data-wa="${i}"><svg width="26" height="26" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3.6 28.8l6.6-1.7c1.8 1 3.8 1.6 5.9 1.6 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3z"/><path fill="#1faa59" d="M22.6 18.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg>स्टेटस लगाओ</button></div></div>`).join('');
+  $('#fchips').innerHTML=chips.map(([n,k,on])=>`<button class="chip${on?' on':''}" data-jump="${k}">${n}</button>`).join('');
+  const dailyCard=`<div class="daily"><div style="flex:1"><b>${tx('dailyB')}</b><small>${tx('dailyS')}</small></div><button class="tg${S.daily?' on':''}" id="tg" aria-label="${tx('dailyB')}"></button></div>`;
+  $('#cards').innerHTML=list.map((p,i)=>(i===1?dailyCard:'')+`<div class="card" id="c${i}"><div class="pv"><div class="sk"></div></div><div class="meta"><span>${metaOf(p)}</span><button class="dz" data-tpl="${i}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.8 1.3-1.7-.4-1 .2-2.3 1.6-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>${tx('design')}</button></div><div class="acts"><button class="ab" data-ed="${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a3a5f" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>${tx('edit')}</button><button class="ab" data-dl="${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a3a5f" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${tx('download')}</button><button class="wa" data-wa="${i}"><svg width="26" height="26" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3.6 28.8l6.6-1.7c1.8 1 3.8 1.6 5.9 1.6 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3z"/><path fill="#1faa59" d="M22.6 18.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg>${tx('putStatus')}</button></div></div>`).join('');
   feedIO&&feedIO.disconnect();
   feedIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){feedIO.unobserve(e.target);renderCard(+e.target.id.slice(1))}}),{root:$('#feedBody'),rootMargin:'900px'});
   document.querySelectorAll('.card').forEach(c=>feedIO.observe(c));
   $('#cards').dataset.v=sig();
 }
-const sig=()=>[S.name,S.line,S.z,S.ox,S.oy,S.god,!!S.pic,S.mode,S.cz,S.cutId].join('~');
+const sig=()=>[S.name,S.line,S.z,S.ox,S.oy,S.god,!!S.pic,S.mode,S.cz,S.cutId,LANG,S.cat,S.gmT,S.gmL].join('~');
 function renderCard(i){
   if(blobs[i])return blobs[i].p;
   const p=(async()=>{const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;await render(cv,list[i],S);
     const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const url=URL.createObjectURL(blob);
-    const pv=document.querySelector('#c'+i+' .pv');if(pv){const im=new Image();im.alt=list[i].g.n+' mantra status';im.src=url;pv.innerHTML='';pv.appendChild(im)}
+    const pv=document.querySelector('#c'+i+' .pv');if(pv){const im=new Image();im.alt=metaOf(list[i]);im.src=url;pv.innerHTML='';pv.appendChild(im)}
     blobs[i].blob=blob;blobs[i].url=url;return blob})();
   blobs[i]={p};return p;
 }
-const fname=i=>`SundarAI_${list[i].g.r.replace(/\s+/g,'')}_${DAYR[today]}.jpg`;
+const fname=i=>{const p=list[i];return p.cat==='gm'?`SundarAI_GoodMorning_${p.L}_${i+1}.jpg`:`SundarAI_${p.g.r.replace(/\s+/g,'')}_${DAYR[today]}.jpg`};
 async function saveImg(i){const blob=await renderCard(i);
   if(downloads){try{await downloads.save({filename:fname(i),data:blob});return true}catch(e){return false}}
   try{const a=document.createElement('a');a.href=blobs[i].url;a.download=fname(i);document.body.appendChild(a);a.click();a.remove();return true}catch(e){return null}}
 document.addEventListener('click',async e=>{
-  const j=e.target.closest('[data-jump]');if(j){const k=list.findIndex(p=>p.g.id===j.dataset.jump);document.querySelectorAll('#fchips .chip').forEach(c=>c.classList.toggle('on',c===j));if(k>=0){renderCard(k);document.getElementById('c'+k).scrollIntoView({behavior:'smooth'})}return}
-  const tp=e.target.closest('[data-tpl]');if(tp){const i=+tp.dataset.tpl;list[i].t=(list[i].t+1)%TPL.length;if(blobs[i]&&blobs[i].url)URL.revokeObjectURL(blobs[i].url);blobs[i]=null;const c=document.getElementById('c'+i);c.querySelector('.pv').innerHTML='<div class="sk"></div>';renderCard(i).then(()=>toast(TPLN[list[i].t]+' डिज़ाइन'));return}
-  const ed=e.target.closest('[data-ed]');if(ed){S.god=list[+ed.dataset.ed].g.id;go('edit');return}
-  const dl=e.target.closest('[data-dl]');if(dl){const r=await saveImg(+dl.dataset.dl);if(r)toast('फोटो गैलरी में सेव हो गई');else toast('फोटो पर दबाकर रखें और "Download image" चुनें');return}
+  const j=e.target.closest('[data-jump]');if(j){const k=+j.dataset.jump;document.querySelectorAll('#fchips .chip').forEach(c=>c.classList.toggle('on',c===j));if(k>=0){renderCard(k);document.getElementById('c'+k).scrollIntoView({behavior:'smooth'})}return}
+  const tp=e.target.closest('[data-tpl]');if(tp){const i=+tp.dataset.tpl;const gmX=list[i].cat==='gm';list[i].t=(list[i].t+1)%(gmX?GMT.length:TPL.length);if(blobs[i]&&blobs[i].url)URL.revokeObjectURL(blobs[i].url);blobs[i]=null;const c=document.getElementById('c'+i);c.querySelector('.pv').innerHTML='<div class="sk"></div>';renderCard(i).then(()=>toast((gmX?gmTName(list[i].t):tplName(list[i].t))+' · '+tx('newDesign')));return}
+  const ed=e.target.closest('[data-ed]');if(ed){const p=list[+ed.dataset.ed];if(p.cat==='gm'){S.gmT=p.t;S.gmL=p.L}else S.god=p.g.id;go('edit');return}
+  const dl=e.target.closest('[data-dl]');if(dl){const r=await saveImg(+dl.dataset.dl);toast(tx(r?'saved':'holdSave'));return}
   const wa=e.target.closest('[data-wa]');if(wa){shareWA(+wa.dataset.wa);return}
 });
 $('#feedEdit').onclick=()=>go('edit');
-document.addEventListener('click',e=>{if(e.target.closest('#tg')){S.daily=!S.daily;$('#tg').classList.toggle('on',S.daily);save();toast(S.daily?'ठीक है! रोज़ सुबह नया स्टेटस मिलेगा':'रिमाइंडर बंद')}});
-const waText=i=>`${list[i].pill}! ${list[i].m.replace(/\|/g,' ')} - मैंने अपना भक्ति स्टेटस Sundar AI से बनाया`;
+document.addEventListener('click',e=>{if(e.target.closest('#tg')){S.daily=!S.daily;$('#tg').classList.toggle('on',S.daily);save();toast(tx(S.daily?'dailyOn':'dailyOff'))}});
+const waText=i=>{const p=list[i];return p.cat==='gm'?`${p.head}! ${p.q} - ${tx('waText')}`:`${p.pill}! ${p.m.replace(/\|/g,' ')} - ${tx('waText')}`};
 async function shareWA(i){
   const blob=await renderCard(i);const file=new File([blob],fname(i),{type:'image/jpeg'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:waText(i)});return}}catch(err){if(err&&err.name==='AbortError')return}
   const r=await saveImg(i);
-  sheet(`<div class="h"></div><h3><svg width="26" height="26" viewBox="0 0 24 24" fill="#22c55e"><circle cx="12" cy="12" r="11"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.6" fill="none"/></svg>${r?'स्टेटस फोटो सेव हो गई':'स्टेटस फोटो तैयार है'}</h3><p>${r?'अब WhatsApp पर Status लगाएं:':'फोटो पर दबाकर रखें, "Download image" चुनें, फिर:'}</p><ol><li>WhatsApp खोलें</li><li>Updates / Status में कैमरा दबाएं</li><li>गैलरी से यह फोटो चुनें और भेज दें</li></ol><a class="wa" href="https://wa.me/?text=${encodeURIComponent(waText(i))}" target="_blank" rel="noopener">WhatsApp खोलें</a>`);
+  sheet(`<div class="h"></div><h3><svg width="26" height="26" viewBox="0 0 24 24" fill="#22c55e"><circle cx="12" cy="12" r="11"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.6" fill="none"/></svg>${tx(r?'shSaved':'shReady')}</h3><p>${r?tx('shNow'):tx('holdSave')}</p><ol><li>${tx('sh1')}</li><li>${tx('sh2')}</li><li>${tx('sh3')}</li></ol><a class="wa" href="https://wa.me/?text=${encodeURIComponent(waText(i))}" target="_blank" rel="noopener">${tx('sh1')}</a>`);
 }
 function sheet(html){$('#sheet').innerHTML=html;$('#mask').classList.add('on')}
 $('#mask').onclick=e=>{if(e.target.id==='mask'||e.target.closest('a'))$('#mask').classList.remove('on')};
@@ -695,27 +1056,42 @@ let bip=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').mat
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const canInstall=()=>!!window.__SITE&&!isStandalone();
 const isAndroid=/android/i.test(navigator.userAgent);
-const APPV='1.3';
+const APPV='1.4';
 function showInst(){$('#installCard').hidden=!canInstall()}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst()});
-window.addEventListener('appinstalled',()=>{bip=null;showInst();toast('ऐप इंस्टॉल हो गया! होम स्क्रीन पर देखें')});
+window.addEventListener('appinstalled',()=>{bip=null;showInst();toast(tx('installed'))});
 async function doInstall(){$('#mask').classList.remove('on');
   if(bip){bip.prompt();try{await bip.userChoice}catch(e){}bip=null;showInst()}
-  else if(isIOS)sheet(`<div class="h"></div><h3>iPhone पर ऐप लगाएं</h3><ol><li>Safari में नीचे Share बटन दबाएं</li><li>"Add to Home Screen" चुनें</li><li>ऊपर "Add" दबाएं</li></ol>`);
+  else if(isIOS)sheet(`<div class="h"></div><h3>${tx('iosT')}</h3><ol><li>${tx('ios1')}</li><li>${tx('ios2')}</li><li>${tx('ios3')}</li></ol>`);
   else{const chrome='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';
-    sheet(`<div class="h"></div><h3>फोन में ऐप लगाएं</h3><ol><li>अगर ऊपर ✕ (क्रॉस) दिख रहा है, तो यह किसी दूसरी ऐप के अंदर खुला है। नीचे वाला बटन दबाकर Chrome में खोलें।</li><li>Chrome में ऊपर ⋮ (तीन बिंदु) दबाएं</li><li>"Install app" या "Add to Home screen" चुनें, फिर "Install" दबाएं</li></ol>${isAndroid?`<a class="wa" style="background:#1a73e8;box-shadow:none" href="${chrome}">Chrome में खोलें</a>`:''}`)}}
+    sheet(`<div class="h"></div><h3>${tx('instT')}</h3><ol><li>${tx('insA1')}</li><li>${tx('insA2')}</li><li>${tx('insA3')}</li></ol>${isAndroid?`<a class="wa" style="background:#1a73e8;box-shadow:none" href="${chrome}">${tx('insChrome')}</a>`:''}`)}}
 $('#installBtn').onclick=doInstall;setTimeout(showInst,0);
-async function forceUpdate(){$('#mask').classList.remove('on');toast('नया वर्ज़न ला रहे हैं…');
+async function forceUpdate(){$('#mask').classList.remove('on');toast(tx('updating'));
   try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{});const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
   setTimeout(()=>location.replace(location.pathname+'?u='+Date.now()+'#home'),600)}
 if(window.__SITE&&navigator.serviceWorker){let had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}had=true})}
-function profile(){sheet(`<div class="h"></div><h3>प्रोफाइल</h3><p>${S.name?esc(S.name)+(S.line?' · '+esc(S.line):''):'अभी फोटो नहीं लगी'}</p><button class="row" id="pEdit">फोटो और नाम बदलें</button><button class="row" id="pRes">रिज़ल्ट फोटो सेट करो</button>${R.file?'<button class="row" id="pResView">मेरी रिज़ल्ट फोटो देखें</button>':''}${canInstall()?'<button class="row" id="pInst">Sundar AI ऐप फोन में इंस्टॉल करें</button>':''}${window.__SITE?'<button class="row" id="pUpd">ऐप अपडेट करें (नया वर्ज़न लें)</button>':''}<button class="row" id="pReset" style="color:#c2410c">सब हटाओ, नया शुरू करो</button><p style="margin:10px 0 0;font-size:12px;color:#9a8fab;text-align:center">Sundar AI भक्ति · वर्ज़न ${APPV}</p>`);
+function profile(){sheet(`<div class="h"></div><h3>${tx('profile')}</h3><p>${S.name?esc(S.name)+(S.line?' · '+esc(S.line):''):tx('noPhoto')}</p><button class="row" id="pLang">${tx('pLang')} · ${langName(LANG)}</button><button class="row" id="pEdit">${tx('pEdit')}</button><button class="row" id="pRes">${tx('pRes')}</button>${R.file?`<button class="row" id="pResView">${tx('pResView')}</button>`:''}${canInstall()?`<button class="row" id="pInst">${tx('instT')}</button>`:''}${window.__SITE?`<button class="row" id="pUpd">${tx('pUpd')}</button>`:''}<button class="row" id="pReset" style="color:#c2410c">${tx('pReset')}</button><p style="margin:10px 0 0;font-size:12px;color:#9a8fab;text-align:center">Sundar AI · ${tx('version')} ${APPV}</p>`);
+  $('#pLang').onclick=()=>langSheet();
   if($('#pInst'))$('#pInst').onclick=doInstall;
   if($('#pUpd'))$('#pUpd').onclick=forceUpdate;
   $('#pRes').onclick=()=>{$('#mask').classList.remove('on');go('rset')};if($('#pResView'))$('#pResView').onclick=()=>{$('#mask').classList.remove('on');go('result')};
   $('#pEdit').onclick=()=>{$('#mask').classList.remove('on');S.god=S.god||tg.id;go(S.pic?'edit':'photo')};
-  $('#pReset').onclick=()=>{try{localStorage.removeItem('saBhakti')}catch(e){}Object.assign(S,{name:'',line:'',pic:null,z:1,ox:0,oy:0,god:null,daily:false,mode:'cut',cut:null,cz:1,cutP:null});S.cutId++;$('#nm').value='';$('#ln').value='';$('#mask').classList.remove('on');homeDrawn=false;refreshHome();toast('सब साफ़! नया शुरू करो')}}
+  $('#pReset').onclick=()=>{try{localStorage.removeItem('saBhakti')}catch(e){}Object.assign(S,{name:'',line:'',pic:null,z:1,ox:0,oy:0,god:null,daily:false,mode:'cut',cut:null,cz:1,cutP:null});S.cutId++;$('#nm').value='';$('#ln').value='';$('#mask').classList.remove('on');homeDrawn=false;refreshHome();toast(tx('cleared'))}}
 let tt=0;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}
+
+/* ---------- language picker ---------- */
+function applyLang(){
+  document.documentElement.lang={hi:'hi',hg:'hi-Latn',en:'en',ta:'ta',te:'te',kn:'kn'}[LANG];
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=tx(el.dataset.i)});
+  document.querySelectorAll('[data-ip]').forEach(el=>{el.placeholder=tx(el.dataset.ip)});
+  $('#langLbl').textContent=langName(LANG);
+}
+function setLang(L){if(!TX[L])return;LANG=L;try{localStorage.setItem('saLang',L)}catch(e){}
+  applyLang();homeContent();if($('#home').classList.contains('on'))refreshHome();
+  if($('#feed').classList.contains('on')&&S.pic)buildFeed();
+  if($('#edit').classList.contains('on')){drawCrop();schedPv()}}
+function langSheet(){sheet(`<div class="h"></div><h3>${tx('langT')}</h3><p>Choose your language</p><div class="lgrid">${LANGS.map(([c,n,e,a])=>`<button class="lt${c===LANG?' on':''}" data-lang="${c}"><i>${a}</i><span><b>${n}</b><small>${e}</small></span></button>`).join('')}</div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){$('#mask').classList.remove('on');try{localStorage.setItem('saLang',b.dataset.lang)}catch(err){}if(b.dataset.lang!==LANG)setLang(b.dataset.lang)}});
 
 /* ---------- result photo (profile) ---------- */
 const R={file:null,url:null,prompt:'',fav:false};
@@ -729,18 +1105,18 @@ async function saveRes(){try{let img=null;if(R.file){const bm=await createImageB
 function loadRes(){try{const d=JSON.parse(localStorage.getItem('saResult')||'null');if(!d)return;R.prompt=d.prompt||'';R.fav=!!d.fav;if(d.img){const b=b64Blob(d.img);R.file=new File([b],'SundarAI_result.jpg',{type:b.type});setResUrl()}}catch(e){}}
 $('#rsPick').onclick=()=>$('#fRes').click();
 $('#rRep').onclick=()=>$('#fRes').click();
-$('#fRes').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type||'image/')){toast('यह फोटो नहीं है, दूसरी चुनो');return}R.file=f;setResUrl();paintResult();if($('#result').classList.contains('on')){saveRes();toast('नई फोटो लग गई')}};
-$('#rsDone').onclick=()=>{if(!R.file){toast('पहले रिज़ल्ट फोटो चुनें');$('#fRes').click();return}R.prompt=$('#rsPrompt').value.trim();paintResult();saveRes();go('result')};
-$('#rHeart').onclick=()=>{R.fav=!R.fav;paintResult();saveRes();if(R.fav)toast('Favourite में सेव हो गई')};
+$('#fRes').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type||'image/')){toast(tx('notImg'));return}R.file=f;setResUrl();paintResult();if($('#result').classList.contains('on')){saveRes();toast(tx('rsNew'))}};
+$('#rsDone').onclick=()=>{if(!R.file){toast(tx('rsNeed'));$('#fRes').click();return}R.prompt=$('#rsPrompt').value.trim();paintResult();saveRes();go('result')};
+$('#rHeart').onclick=()=>{R.fav=!R.fav;paintResult();saveRes();if(R.fav)toast(tx('fav'))};
 $('#rEdit').onclick=()=>{if(stack[stack.length-2]==='rset')history.back();else go('rset')};
 const resName=()=>'SundarAI_'+((R.prompt||'result').replace(/[^\wऀ-ॿ]+/g,'_').slice(0,40)||'result')+(/png/.test(R.file&&R.file.type)?'.png':'.jpg');
 async function saveResImg(){if(!R.file)return false;if(downloads){try{await downloads.save({filename:resName(),data:R.file});return true}catch(e){return false}}
   try{const a=document.createElement('a');a.href=R.url;a.download=resName();document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
-$('#rDl').onclick=async()=>{const ok=await saveResImg();toast(ok?'फोटो गैलरी में सेव हो गई':'फोटो पर दबाकर रखें और "Download image" चुनें')};
+$('#rDl').onclick=async()=>{const ok=await saveResImg();toast(tx(ok?'saved':'holdSave'))};
 $('#rShare').onclick=async()=>{if(!R.file)return;const file=new File([R.file],resName(),{type:R.file.type||'image/jpeg'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Sundar AI se banayi meri photo'});return}}catch(err){if(err&&err.name==='AbortError')return}
   const r=await saveResImg();const t=encodeURIComponent('Dekho meri nayi photo, Sundar AI se banayi!');
-  sheet(`<div class="h"></div><h3>${r?'फोटो सेव हो गई':'फोटो तैयार है'}</h3><p>${r?'अब WhatsApp या Instagram पर भेजें:':'फोटो पर दबाकर रखें, "Download image" चुनें, फिर:'}</p><ol><li>WhatsApp खोलें</li><li>चैट या Status में गैलरी से यह फोटो चुनें</li><li>भेज दें</li></ol><a class="wa" href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp खोलें</a>`)};
+  sheet(`<div class="h"></div><h3>${tx(r?'rSaved':'rReady')}</h3><p>${r?tx('rShNow'):tx('holdSave')}</p><ol><li>${tx('sh1')}</li><li>${tx('rSh2')}</li><li>${tx('rSh3')}</li></ol><a class="wa" href="https://wa.me/?text=${t}" target="_blank" rel="noopener">${tx('sh1')}</a>`)};
 new MutationObserver(()=>{if($('#rset').classList.contains('on')){$('#rsPrompt').value=R.prompt;setResUrl()}}).observe($('#rset'),{attributes:true,attributeFilter:['class']});
 new MutationObserver(()=>{if($('#result').classList.contains('on'))paintResult()}).observe($('#result'),{attributes:true,attributeFilter:['class']});
 loadRes();
@@ -755,8 +1131,8 @@ let fsTried=false;document.addEventListener('pointerdown',()=>{if(fsTried)return
 
 if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update().catch(()=>{})).catch(()=>{})}
 /* boot */
-load();
-setTimeout(()=>{const h=location.hash.slice(1);if(!h||h==='making')go('home',1);show(screens.includes(h)&&h!=='making'?h:'home');route();if(!homeDrawn&&$('#home').classList.contains('on'))refreshHome()},1700);
+load();applyLang();homeContent();
+setTimeout(()=>{const h=location.hash.slice(1);if(!h||h==='making')go('home',1);show(screens.includes(h)&&h!=='making'?h:'home');route();if(!homeDrawn&&$('#home').classList.contains('on'))refreshHome();let fl=null;try{fl=localStorage.getItem('saLang')}catch(e){}if(!fl)setTimeout(()=>langSheet(),400)},1700);
 }
 </script>
 </body>
