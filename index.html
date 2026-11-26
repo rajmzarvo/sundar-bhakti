@@ -77,6 +77,32 @@ svg{display:block}
 .inst b{display:block;font-size:15px;line-height:1.2}
 .inst small{display:block;font-size:12.5px;color:var(--mut);line-height:1.25}
 .inst .cta{padding:8px 15px;font-size:14px;flex:none}
+/* result photo screens */
+.rs{padding:18px 16px 24px}
+.rs label{display:block;font-size:14px;color:var(--mut);margin:0 0 6px}
+.rs input{width:100%;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid #e4d6f5;background:#fff;color:var(--ink);font-weight:600;outline:none;font-family:inherit}
+.rs input:focus{border-color:var(--v)}
+.rsdrop{display:block;width:100%;margin-top:16px;border-radius:22px;border:2px dashed #cdb5ef;background:var(--soft);min-height:300px;overflow:hidden;position:relative}
+.rsdrop img{display:block;width:100%;max-height:52vh;object-fit:contain;background:#efe7fa}
+.rsdrop span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:300px;padding:20px;text-align:center}
+.rsdrop [hidden]{display:none!important}
+.rsdrop b{font-size:19px}.rsdrop small{font-size:13.5px;color:var(--mut)}
+.rsnote{font-size:13px;color:var(--mut);text-align:center;margin:12px 6px 0}
+#result{background:#fbf9fd;font-family:Roboto,"Google Sans",-apple-system,"Segoe UI",system-ui,sans-serif}
+.rbar{display:flex;align-items:center;gap:6px;padding:14px 10px 8px 8px;background:#fbf9fd}
+.rbar h1{flex:1;margin:0;font-size:20px;font-weight:600;color:#1d1a24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%}
+.rb:active{background:#efe9f6}
+#rHeart.on path{fill:#e0245e;stroke:#e0245e}
+.rbody{padding:10px 18px 26px}
+.rimg{border-radius:26px;overflow:hidden;background:#ece6f2;box-shadow:0 2px 12px rgba(40,20,60,.06)}
+.rimg img{display:block;width:100%;height:auto;max-height:60vh;object-fit:cover}
+.rhd{text-align:center;color:#8b8494;font-size:15px;margin:14px 0 16px}
+.rshare{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:30px;background:linear-gradient(90deg,#f39046 0%,#e7608c 48%,#a02ae6 100%);color:#fff;font-size:20px;font-weight:600;box-shadow:0 8px 20px rgba(176,58,208,.22)}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.rbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:27px;background:#fff;border:1.5px solid #ebe5f1;color:#1d1a24;font-size:18px;font-weight:600}
+.rrep{display:block;margin:18px auto 0;color:#7a5cc0;font-size:16px;font-weight:500;padding:6px 10px}
+.rshare:active,.rbtn:active{transform:scale(.98)}
 .sec{padding:18px 14px 4px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .sec h3{margin:0;font-size:19px;font-weight:800}
 .sec span{font-size:13.5px;color:var(--mut)}
@@ -287,6 +313,29 @@ input[type=range]{width:100%;accent-color:var(--v);margin:6px 0 0}
   </div>
 </section>
 
+<section class="scr" id="rset">
+  <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>रिज़ल्ट फोटो सेट करो</h1></div>
+  <div class="body"><div class="rs">
+    <label for="rsPrompt">प्रॉम्प्ट (रिज़ल्ट स्क्रीन पर ऊपर टाइटल में दिखेगा)</label>
+    <input id="rsPrompt" maxlength="90" placeholder="Middle photo ko cricketer ke saath bana do" autocomplete="off">
+    <button class="rsdrop" id="rsPick"><img id="rsPrev" alt="" hidden><span id="rsHint"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8a00f0" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><b>रिज़ल्ट फोटो चुनें</b><small>गैलरी से वो फोटो चुनें जो रिज़ल्ट में दिखानी है</small></span></button>
+    <p class="rsnote">Done दबाते ही यह फोटो रिज़ल्ट स्क्रीन पर Share, Download और Edit के साथ दिखेगी।</p>
+  </div></div>
+  <div class="foot"><button class="big g" id="rsDone" style="margin:0">Done</button></div>
+  <input type="file" id="fRes" accept="image/*" hidden>
+</section>
+
+<section class="scr" id="result">
+  <div class="rbar"><button class="rb" data-back aria-label="Back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b2540" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button><h1 id="rTitle"></h1><button class="rb" id="rHeart" aria-label="Favourite"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b3160" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 8 3.4 4.6 6.9 4.6c2 0 3.6 1.2 5.1 3 1.5-1.8 3.1-3 5.1-3 3.5 0 5.4 3.4 4.2 6.6-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg></button></div>
+  <div class="body rbody">
+    <div class="rimg"><img id="rImg" alt="Result photo"></div>
+    <p class="rhd">HD · Bina watermark</p>
+    <button class="rshare" id="rShare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>Share</button>
+    <div class="r2"><button class="rbtn" id="rDl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1a24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button><button class="rbtn" id="rEdit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Edit</button></div>
+    <button class="rrep" id="rRep">Replace result image</button>
+  </div>
+</section>
+
 <div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
 <div id="toast"></div>
 </div>
@@ -490,7 +539,7 @@ function refreshHome(){
 }
 
 /* ---------- navigation ---------- */
-const screens=['home','photo','edit','making','feed'];
+const screens=['home','photo','edit','making','feed','rset','result'];
 let repl=false,hold=false;const stack=[];
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function route(){const h=location.hash.slice(1);
@@ -498,7 +547,7 @@ function route(){const h=location.hash.slice(1);
   else if(stack.length>1&&stack[stack.length-2]===h)stack.pop();
   else if(stack[stack.length-1]!==h)stack.push(h);
   if(hold)return;
-  if(screens.includes(h)){if(h==='edit'&&!S.pic){show('photo');return}if(h==='feed'&&!S.pic){show('home');return}if(h==='making'){show('home');return}show(h);if(h==='home'&&!homeDrawn)refreshHome()}else if(!document.getElementById('splash').classList.contains('on'))show('home')}
+  if(screens.includes(h)){if(h==='edit'&&!S.pic){show('photo');return}if(h==='feed'&&!S.pic){show('home');return}if(h==='making'){show('home');return}if(h==='result'&&!R.file){show('rset');return}show(h);if(h==='home'&&!homeDrawn)refreshHome()}else if(!document.getElementById('splash').classList.contains('on'))show('home')}
 window.addEventListener('hashchange',route);
 function go(h,rep){if(location.hash==='#'+h){show(h);return}if(rep){repl=true;location.replace('#'+h)}else location.hash=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){if(stack.length>1)history.back();else go('home',1)}});
@@ -653,11 +702,40 @@ async function doInstall(){$('#mask').classList.remove('on');
   else if(isIOS)sheet(`<div class="h"></div><h3>iPhone पर ऐप लगाएं</h3><ol><li>Safari में नीचे Share बटन दबाएं</li><li>"Add to Home Screen" चुनें</li><li>ऊपर "Add" दबाएं</li></ol>`);
   else sheet(`<div class="h"></div><h3>फोन में ऐप लगाएं</h3><ol><li>Chrome में ऊपर ⋮ (तीन बिंदु) दबाएं</li><li>"Install app" या "Add to Home screen" चुनें</li><li>"Install" दबाएं</li></ol>`)}
 $('#installBtn').onclick=doInstall;setTimeout(showInst,0);
-function profile(){sheet(`<div class="h"></div><h3>प्रोफाइल</h3><p>${S.name?esc(S.name)+(S.line?' · '+esc(S.line):''):'अभी फोटो नहीं लगी'}</p><button class="row" id="pEdit">फोटो और नाम बदलें</button>${canInstall()?'<button class="row" id="pInst">Sundar AI ऐप फोन में इंस्टॉल करें</button>':''}<button class="row" id="pReset" style="color:#c2410c">सब हटाओ, नया शुरू करो</button>`);
+function profile(){sheet(`<div class="h"></div><h3>प्रोफाइल</h3><p>${S.name?esc(S.name)+(S.line?' · '+esc(S.line):''):'अभी फोटो नहीं लगी'}</p><button class="row" id="pEdit">फोटो और नाम बदलें</button><button class="row" id="pRes">रिज़ल्ट फोटो सेट करो</button>${R.file?'<button class="row" id="pResView">मेरी रिज़ल्ट फोटो देखें</button>':''}${canInstall()?'<button class="row" id="pInst">Sundar AI ऐप फोन में इंस्टॉल करें</button>':''}<button class="row" id="pReset" style="color:#c2410c">सब हटाओ, नया शुरू करो</button>`);
   if($('#pInst'))$('#pInst').onclick=doInstall;
+  $('#pRes').onclick=()=>{$('#mask').classList.remove('on');go('rset')};if($('#pResView'))$('#pResView').onclick=()=>{$('#mask').classList.remove('on');go('result')};
   $('#pEdit').onclick=()=>{$('#mask').classList.remove('on');S.god=S.god||tg.id;go(S.pic?'edit':'photo')};
   $('#pReset').onclick=()=>{try{localStorage.removeItem('saBhakti')}catch(e){}Object.assign(S,{name:'',line:'',pic:null,z:1,ox:0,oy:0,god:null,daily:false,mode:'cut',cut:null,cz:1,cutP:null});S.cutId++;$('#nm').value='';$('#ln').value='';$('#mask').classList.remove('on');homeDrawn=false;refreshHome();toast('सब साफ़! नया शुरू करो')}}
 let tt=0;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}
+
+/* ---------- result photo (profile) ---------- */
+const R={file:null,url:null,prompt:'',fav:false};
+const DEF_T='Aapki photo taiyaar hai';
+function b64Blob(d){const [h,b]=d.split(',');const m=(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg';const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})}
+function setResUrl(){if(R.url)URL.revokeObjectURL(R.url);R.url=R.file?URL.createObjectURL(R.file):null;
+  const pv=$('#rsPrev');if(R.url){pv.src=R.url;pv.hidden=false;$('#rsHint').hidden=true;$('#rImg').src=R.url}else{pv.hidden=true;$('#rsHint').hidden=false}}
+function paintResult(){$('#rTitle').textContent=R.prompt||DEF_T;$('#rHeart').classList.toggle('on',R.fav);if(R.url)$('#rImg').src=R.url}
+async function saveRes(){try{let img=null;if(R.file){const bm=await createImageBitmap(R.file);const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.9)}
+  const o={prompt:R.prompt,fav:R.fav,img};try{localStorage.setItem('saResult',JSON.stringify(o))}catch(e){o.img=null;localStorage.setItem('saResult',JSON.stringify(o))}}catch(e){}}
+function loadRes(){try{const d=JSON.parse(localStorage.getItem('saResult')||'null');if(!d)return;R.prompt=d.prompt||'';R.fav=!!d.fav;if(d.img){const b=b64Blob(d.img);R.file=new File([b],'SundarAI_result.jpg',{type:b.type});setResUrl()}}catch(e){}}
+$('#rsPick').onclick=()=>$('#fRes').click();
+$('#rRep').onclick=()=>$('#fRes').click();
+$('#fRes').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type||'image/')){toast('यह फोटो नहीं है, दूसरी चुनो');return}R.file=f;setResUrl();paintResult();if($('#result').classList.contains('on')){saveRes();toast('नई फोटो लग गई')}};
+$('#rsDone').onclick=()=>{if(!R.file){toast('पहले रिज़ल्ट फोटो चुनें');$('#fRes').click();return}R.prompt=$('#rsPrompt').value.trim();paintResult();saveRes();go('result')};
+$('#rHeart').onclick=()=>{R.fav=!R.fav;paintResult();saveRes();if(R.fav)toast('Favourite में सेव हो गई')};
+$('#rEdit').onclick=()=>{if(stack[stack.length-2]==='rset')history.back();else go('rset')};
+const resName=()=>'SundarAI_'+((R.prompt||'result').replace(/[^\wऀ-ॿ]+/g,'_').slice(0,40)||'result')+(/png/.test(R.file&&R.file.type)?'.png':'.jpg');
+async function saveResImg(){if(!R.file)return false;if(downloads){try{await downloads.save({filename:resName(),data:R.file});return true}catch(e){return false}}
+  try{const a=document.createElement('a');a.href=R.url;a.download=resName();document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
+$('#rDl').onclick=async()=>{const ok=await saveResImg();toast(ok?'फोटो गैलरी में सेव हो गई':'फोटो पर दबाकर रखें और "Download image" चुनें')};
+$('#rShare').onclick=async()=>{if(!R.file)return;const file=new File([R.file],resName(),{type:R.file.type||'image/jpeg'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Sundar AI se banayi meri photo'});return}}catch(err){if(err&&err.name==='AbortError')return}
+  const r=await saveResImg();const t=encodeURIComponent('Dekho meri nayi photo, Sundar AI se banayi!');
+  sheet(`<div class="h"></div><h3>${r?'फोटो सेव हो गई':'फोटो तैयार है'}</h3><p>${r?'अब WhatsApp या Instagram पर भेजें:':'फोटो पर दबाकर रखें, "Download image" चुनें, फिर:'}</p><ol><li>WhatsApp खोलें</li><li>चैट या Status में गैलरी से यह फोटो चुनें</li><li>भेज दें</li></ol><a class="wa" href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp खोलें</a>`)};
+new MutationObserver(()=>{if($('#rset').classList.contains('on')){$('#rsPrompt').value=R.prompt;setResUrl()}}).observe($('#rset'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if($('#result').classList.contains('on'))paintResult()}).observe($('#result'),{attributes:true,attributeFilter:['class']});
+loadRes();
 
 /* edit screen sync */
 new MutationObserver(()=>{if($('#edit').classList.contains('on')){$('#nm').value=S.name;$('#ln').value=S.line;drawCrop();schedPv()}}).observe($('#edit'),{attributes:true,attributeFilter:['class']});
