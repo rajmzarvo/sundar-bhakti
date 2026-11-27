@@ -332,6 +332,21 @@ html:lang(ta) .hero h2,html:lang(te) .hero h2,html:lang(kn) .hero h2{font-size:2
 .presrow b{display:block;font-size:14px;font-weight:700;margin:0 0 2px}
 .presrow small{display:block;font-size:12px;color:#7a7090;line-height:1.35}
 #ppRes{height:48px;font-size:14.5px}
+.ptile{aspect-ratio:4/5;background:#2a1838}
+.ptile.fade:after{height:45%}
+.ptile .lbl{font-size:14.5px;right:60px}
+.ptile .pbadge{position:absolute;z-index:1;left:8px;top:8px;background:#ff3d6e;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;box-shadow:0 2px 8px #0004}
+.ptile .pbadge.nw{background:#8a00f0}
+.pfeed{padding:0 0 24px}
+.psec{margin:4px 0 14px}
+.psh{display:flex;align-items:center;justify-content:space-between;padding:0 14px 8px}
+.psh b{font-size:16.5px;font-weight:700}
+.psh button{font-size:13px;font-weight:700;color:#8a3fd1}
+.prow{display:flex;gap:10px;overflow-x:auto;padding:0 14px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.prow::-webkit-scrollbar{display:none}
+.prow .ptile{flex:none;width:40%;max-width:178px;scroll-snap-align:start}
+.prow .ptile .lbl{font-size:13px;right:8px;bottom:30px}
+.prow .ptile .cb{left:8px;right:auto;bottom:7px;padding:2px 8px 2px 4px;font-size:11.5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1229,7 +1244,7 @@ let bip=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').mat
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const canInstall=()=>!!window.__SITE&&!isStandalone();
 const isAndroid=/android/i.test(navigator.userAgent);
-const APPV='1.6';
+const APPV='1.7';
 function showInst(){$('#installCard').hidden=!canInstall()}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst()});
 window.addEventListener('appinstalled',()=>{bip=null;showInst();toast(tx('installed'))});
@@ -1301,15 +1316,53 @@ try{const d=JSON.parse(localStorage.getItem('saPhoto')||'null');if(d){P.selfie=d
 function saveP(){try{localStorage.setItem('saPhoto',JSON.stringify({selfie:P.selfie,prompt:P.prompt}))}catch(e){try{localStorage.setItem('saPhoto',JSON.stringify({selfie:null,prompt:P.prompt}))}catch(e2){}}}
 function mswSync(){document.querySelectorAll('.msw button').forEach(b=>b.classList.toggle('on',b.dataset.app===MODE))}
 function setMode(m){MODE=m;try{localStorage.setItem('saMode',m)}catch(e){}mswSync();go(homeId(),1);if(m==='status'){if(!homeDrawn)refreshHome()}else renderPhome()}
-const PT=[['t1','p_t1.jpg','pT1'],['t2','p_t2.jpg','pT2'],['t3','p_t3.jpg','pT3'],['t4','p_t4.jpg','pT4']];
 const PB=['shiv','hanuman','ganesh','krishna','laxmi','ram'];
+/* AI Photo categories: [key, emoji, names by language, tiles [img, Hindi title, Hinglish title, English title, badge]] */
+const PCATS=[
+ ['trend','🔥',{hi:'ट्रेंडिंग',hg:'Trending',en:'Trending',ta:'டிரெண்டிங்',te:'ట్రెండింగ్',kn:'ಟ್ರೆಂಡಿಂಗ್'},[
+  ['trend_bride','दुल्हन लुक','Dulhan Look','Bridal Look','hot'],['couple_2','बारिश रोमांस','Baarish Romance','Rain Romance','hot'],['hero_1','डॉन लुक','Don Look','Don Look','hot'],
+  ['travel_taj','ताज महल','Taj Mahal','Taj Mahal','hot'],['style_3','साड़ी ग्लैम','Saree Glam','Saree Glam','hot'],['lux_car','रेड कार स्वैग','Red Car Swag','Red Car Swag','hot']]],
+ ['couple','❤️',{hi:'कपल फोटो',hg:'Couple Photo',en:'Couple Photos',ta:'ஜோடி படங்கள்',te:'జంట ఫోటోలు',kn:'ಜೋಡಿ ಫೋಟೋ'},[
+  ['couple_1','रूफटॉप डेट','Rooftop Date','Rooftop Date'],['couple_2','बारिश रोमांस','Baarish Romance','Rain Romance'],['couple_4','शादी वाली फोटो','Shaadi Photo','Wedding Photo'],
+  ['couple_3','हंसता कपल','Hasta Couple','Happy Couple'],['couple_5','सगाई लुक','Sagai Look','Engagement Look'],['couple_6','किले में कपल','Qile mein Couple','Fort Couple'],['couple_wedding2','दूल्हा-दुल्हन','Dulha Dulhan','Bride & Groom']]],
+ ['gm','☀️',{hi:'गुड मॉर्निंग',hg:'Good Morning',en:'Good Morning',ta:'Good Morning',te:'Good Morning',kn:'Good Morning'},[
+  ['gm_1','चाय वाली सुबह','Chai wali Subah','Morning Chai'],['gm_2','सुप्रभात चाय','Suprabhat Chai','Suprabhat Chai'],['gm_3','सूर्योदय','Suryoday','Sunrise'],
+  ['gm_4','कमल शुभ प्रभात','Kamal Suprabhat','Lotus Morning'],['gm_5','गेंदा फूल','Genda Phool','Marigold Morning'],['gm_6','सूरजमुखी','Surajmukhi','Sunflower Morning']]],
+ ['bday','🎂',{hi:'हैप्पी बर्थडे',hg:'Happy Birthday',en:'Happy Birthday',ta:'பிறந்தநாள்',te:'పుట్టినరోజు',kn:'ಹುಟ್ಟುಹಬ್ಬ'},[
+  ['bday_4','बर्थडे पार्टी','Birthday Party','Birthday Party'],['bday_1','फैमिली बर्थडे','Family Birthday','Family Birthday'],['bday_2','प्रिंसेस बर्थडे','Princess Birthday','Princess Birthday'],['bday_3','केक कटिंग','Cake Cutting','Cake Cutting']]],
+ ['name','✍️',{hi:'नाम वाली फोटो',hg:'Naam wali Photo',en:'Name Art',ta:'பெயர் படம்',te:'పేరు ఫోటో',kn:'ಹೆಸರಿನ ಫೋಟೋ'},[
+  ['name_neon','नियॉन नाम','Neon Naam','Neon Name','new'],['name_gold','गोल्डन नाम','Golden Naam','Golden Name','new'],['name_sky','आसमान में नाम','Aasmaan mein Naam','Name in the Sky','new'],['name_couple','कपल का नाम','Couple ka Naam','Couple Names','new']]],
+ ['hero','😎',{hi:'हीरो लुक',hg:'Hero Look',en:'Hero Look',ta:'ஹீரோ லுக்',te:'హీరో లుక్',kn:'ಹೀರೋ ಲುಕ್'},[
+  ['hero_1','डॉन लुक','Don Look','Don Look'],['hero_4','ब्लैक टी स्वैग','Black Tee Swag','Black Tee Swag'],['hero_party','पार्टी लुक','Party Look','Party Look'],
+  ['travel_mountain','पहाड़ी हीरो','Pahadi Hero','Mountain Hero'],['hero_3','कार वाला हीरो','Car wala Hero','Car Hero'],['hero_2','राजा लुक','Raja Look','Royal Look']]],
+ ['style','💃',{hi:'स्टाइलिश लुक',hg:'Stylish Look',en:'Stylish Look',ta:'ஸ்டைலிஷ் லுக்',te:'స్టైలిష్ లుక్',kn:'ಸ್ಟೈಲಿಶ್ ಲುಕ್'},[
+  ['style_3','साड़ी ग्लैम','Saree Glam','Saree Glam'],['style_1','बनारसी साड़ी','Banarasi Saree','Banarasi Saree'],['style_2','पिंक साड़ी','Pink Saree','Pink Saree'],
+  ['style_5','सिल्क साड़ी','Silk Saree','Silk Saree'],['style_6','रेड साड़ी','Red Saree','Red Saree'],['style_4','सरसों खेत लुक','Sarson Khet Look','Mustard Field Look']]],
+ ['travel','✈️',{hi:'ट्रैवल फ्लेक्स',hg:'Travel Flex',en:'Travel Flex',ta:'டிராவல் ஃப்ளெக்ஸ்',te:'ట్రావెల్ ఫ్లెక్స్',kn:'ಟ್ರಾವೆಲ್ ಫ್ಲೆಕ್ಸ್'},[
+  ['travel_taj','ताज महल','Taj Mahal','Taj Mahal'],['travel_burj','दुबई','Dubai','Dubai'],['travel_kashmir','कश्मीर','Kashmir','Kashmir'],['travel_dubai','बीच वेकेशन','Beach Vacation','Beach Vacation'],
+  ['travel_goa','गोवा ट्रिप','Goa Trip','Goa Trip'],['travel_snow','स्विट्ज़रलैंड','Switzerland','Switzerland'],['travel_paris','पेरिस','Paris','Paris']]],
+ ['lux','💎',{hi:'लग्ज़री लाइफ',hg:'Luxury Life',en:'Luxury Life',ta:'லக்ஷரி லைஃப்',te:'లగ్జరీ లైఫ్',kn:'ಲಕ್ಷುರಿ ಲೈಫ್'},[
+  ['lux_car','रेड कार स्वैग','Red Car Swag','Red Car Swag'],['hero_3','कार वाला हीरो','Car wala Hero','Car Hero'],['lux_bentley','शादी वाली कार','Shaadi wali Car','Wedding Car'],['lux_super','सुपरकार','Supercar','Supercar']]],
+ ['fest','🪔',{hi:'त्योहार',hg:'Tyohaar',en:'Festivals',ta:'பண்டிகை',te:'పండుగ',kn:'ಹಬ್ಬ'},[
+  ['fest_diwali','दिवाली पूजा','Diwali Puja','Diwali Puja'],['fest_diya','रंगोली दीया','Rangoli Diya','Rangoli Diya'],['fest_sparkle','फुलझड़ी नाइट','Phuljhadi Night','Sparkler Night'],['fest_holi','होली','Holi','Holi']]],
+ ['outfit','👗',{hi:'आउटफिट ट्राई',hg:'Outfit Try-on',en:'Outfit Try-on',ta:'உடை ட்ரை',te:'డ్రెస్ ట్రై',kn:'ಉಡುಗೆ ಟ್ರೈ'},[
+  ['style_lehenga','लहंगा ट्राई','Lehenga Try','Lehenga Try-on'],['trend_bride','दुल्हन लुक','Dulhan Look','Bridal Look'],['hero_2','शेरवानी ट्राई','Sherwani Try','Sherwani Try-on'],['style_4','साड़ी ट्राई','Saree Try','Saree Try-on']]],
+ ['bhakti','🙏',{hi:'भक्ति',hg:'Bhakti',en:'Bhakti',ta:'பக்தி',te:'భక్తి',kn:'ಭಕ್ತಿ'},null]
+];
+const PSEE={hi:'सभी देखें',hg:'Sab dekho',en:'See all',ta:'அனைத்தும்',te:'అన్నీ చూడండి',kn:'ಎಲ್ಲಾ ನೋಡಿ'};
+const PHOT={hi:'ट्रेंडिंग',hg:'Trending',en:'Trending',ta:'டிரெண்டிங்',te:'ట్రెండింగ్',kn:'ಟ್ರೆಂಡಿಂಗ್'};
+const tTitle=t=>LANG==='hi'?t[1]:LANG==='hg'?t[2]:t[3];
+const tPrompt=t=>LANG==='hi'?`${t[1]} वाली फोटो बनाओ`:LANG==='hg'?`${t[2]} wali photo banao`:`Make my ${t[3]} photo`;
+function ptile(t,wide){const b=t[4]==='hot'?`<span class="pbadge">🔥 ${PHOT[LANG]}</span>`:t[4]==='new'?'<span class="pbadge nw">NEW</span>':'';
+  return `<button class="ptile fade${wide?'':' sm'}" data-ptl="${t[0]}"><img src="${U('c_'+t[0]+'.jpg')}" alt="${esc(tTitle(t))}" loading="lazy">${b}<span class="lbl">${esc(tTitle(t))}</span><span class="cb"><i>★</i>10</span></button>`}
+function gtile(g,wide){return `<button class="ptile fade${wide?'':' sm'}" data-pgod="${g}"><img src="${U(''+G[g].v[0][0]+'_t.jpg')}" alt="" loading="lazy" style="object-position:50% 18%"><span class="lbl">${esc(gName(G[g]))}</span><span class="cb"><i>★</i>10</span></button>`}
+const catTiles=(c,wide)=>c[3]?c[3].map(t=>ptile(t,wide)).join(''):PB.map(g=>gtile(g,wide)).join('');
+const findTile=id=>{for(const c of PCATS)if(c[3])for(const t of c[3])if(t[0]===id)return t};
 function renderPhome(){
-  $('#pchips').innerHTML=[['all','pAll'],['b','pBday'],['c','pCouple'],['k','pBhakti']].map(([k,l])=>`<button class="${k===P.cat?'on':''}" data-pcat="${k}">${tx(l)}</button>`).join('');
-  let h='';
-  if(P.cat==='all'||P.cat==='b')h+=PT.map(([id,f,k])=>`<button class="ptile" data-ptpl="${id}"><img src="${U(''+f)}" alt="${esc(tx(k))}" loading="lazy"></button>`).join('');
-  if(P.cat==='all'||P.cat==='k')h+=PB.map(g=>`<button class="ptile fade" data-pgod="${g}"><img src="${U('pb_'+G[g].v[0][0]+'.jpg')}" alt="" loading="lazy"><span class="lbl">${esc(gName(G[g]))}</span><span class="cb"><i>★</i>10</span></button>`).join('');
-  if(P.cat==='c')h=`<div class="pempty">${tx('pCoupleSoon')}</div>`;
-  $('#pgrid').innerHTML=h;
+  $('#pchips').innerHTML=`<button class="${P.cat==='all'?'on':''}" data-pcat="all">${tx('pAll')}</button>`+PCATS.map(c=>`<button class="${c[0]===P.cat?'on':''}" data-pcat="${c[0]}">${c[1]} ${c[2][LANG]}</button>`).join('');
+  const c=PCATS.find(x=>x[0]===P.cat);
+  $('#pgrid').className=c?'pgrid':'pfeed';
+  $('#pgrid').innerHTML=c?catTiles(c,true):PCATS.map(c=>`<section class="psec"><div class="psh"><b>${c[1]} ${c[2][LANG]}</b><button data-pcat="${c[0]}">${PSEE[LANG]} ›</button></div><div class="prow">${catTiles(c,false)}</div></section>`).join('');
 }
 function selfieUI(){const y=!!P.selfie;$('#pSelNone').hidden=y;$('#pSelYes').hidden=!y;if(y)$('#pSelImg').src=P.selfie}
 function openSheet(){$('#pPrompt').value=P.prompt;selfieUI();$('#pmask').classList.add('on')}
@@ -1337,8 +1390,8 @@ function renderPprof(){const has=!!(R.url&&!R.auto);$('#ppResImg').hidden=!has;$
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-app]');if(a){if(a.dataset.app!==MODE)setMode(a.dataset.app);return}
   if(e.target.closest('[data-langbtn]')){langSheet();return}
-  const pc=e.target.closest('[data-pcat]');if(pc){P.cat=pc.dataset.pcat;renderPhome();return}
-  const pt=e.target.closest('[data-ptpl]');if(pt){const t=PT.find(x=>x[0]===pt.dataset.ptpl);P.prompt=tx(t[2]);saveP();openSheet();return}
+  const pc=e.target.closest('[data-pcat]');if(pc){P.cat=pc.dataset.pcat;renderPhome();const ch=document.querySelector(`#pchips [data-pcat="${P.cat}"]`);ch&&ch.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});const top=$('#pchips').offsetTop-8;if($('#phomeBody').scrollTop>top)$('#phomeBody').scrollTo({top});return}
+  const pt=e.target.closest('[data-ptl]');if(pt){const t=findTile(pt.dataset.ptl);P.prompt=tPrompt(t);saveP();openSheet();return}
   const pg=e.target.closest('[data-pgod]');if(pg){P.prompt=tx('pTB').replace('{g}',gName(G[pg.dataset.pgod]));saveP();openSheet();return}
   if(e.target.closest('[data-pwrite]')){if(location.hash!=='#phome')go('phome',1);setTimeout(openSheet,60);return}
   if(e.target.closest('[data-popen]')){R.from=null;go('result');return}
