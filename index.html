@@ -383,6 +383,15 @@ html:lang(ta) .pcta.phbtn,html:lang(te) .pcta.phbtn,html:lang(kn) .pcta.phbtn{fo
 
 .ptile .pyr{position:absolute;z-index:1;right:8px;top:8px;background:#000a;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;backdrop-filter:blur(4px)}
 .psec.ptr{background:linear-gradient(180deg,#fff0f5,#f6efff 70%,transparent);padding-top:10px;border-radius:22px 22px 0 0;margin-top:0}
+.psec.pfs{padding:12px 0 10px;border-radius:22px;margin:6px 8px 16px;position:relative;overflow:hidden}
+.psec.pfs .psh{padding:0 8px 10px}
+.psec.pfs .prow{padding:0 8px 4px}
+.psec.pny{background:radial-gradient(120% 60% at 50% 0%,#5a2a8a 0%,#24124a 55%,#120a2a 100%);box-shadow:0 10px 26px #24124a55}
+.psec.pny .psh b{color:#ffd86b}.psec.pny .psh b small{color:#efe2ff}.psec.pny .psh button{color:#ffd86b}
+.psec.pxm{background:radial-gradient(120% 60% at 50% 0%,#d42a3c 0%,#9c0f22 55%,#5e0613 100%);box-shadow:0 10px 26px #9c0f2255}
+.psec.pxm .psh b{color:#fff}.psec.pxm .psh b small{color:#ffe0a3}.psec.pxm .psh button{color:#ffe08a}
+.psec.pfs:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff55 1px,transparent 1.6px),radial-gradient(#ffd86b44 1px,transparent 1.6px);background-size:46px 46px,70px 70px;background-position:0 0,23px 31px}
+.psec.pfs>*{position:relative}
 .psh b small{display:block;font-size:11.5px;font-weight:500;color:#8a3fd1;margin-top:1px}
 .prow.p2{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:40%;max-width:none}
 .prow.p2 .ptile{width:auto;max-width:none}
@@ -1289,7 +1298,7 @@ let bip=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').mat
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const canInstall=()=>!!window.__SITE&&!isStandalone();
 const isAndroid=/android/i.test(navigator.userAgent);
-const APPV='1.9';
+const APPV='2.0';
 function showInst(){$('#installCard').hidden=!canInstall()}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst()});
 window.addEventListener('appinstalled',()=>{bip=null;showInst();toast(tx('installed'))});
@@ -1414,8 +1423,21 @@ const PCATS=[
   ['fest_diwali','दिवाली पूजा','Diwali Puja','Diwali Puja'],['fest_diya','रंगोली दीया','Rangoli Diya','Rangoli Diya'],['fest_sparkle','फुलझड़ी नाइट','Phuljhadi Night','Sparkler Night'],['fest_holi','होली','Holi','Holi']]],
  ['outfit','👗',{hi:'आउटफिट ट्राई',hg:'Outfit Try-on',en:'Outfit Try-on',ta:'உடை ட்ரை',te:'డ్రెస్ ట్రై',kn:'ಉಡುಗೆ ಟ್ರೈ'},[
   ['style_lehenga','लहंगा ट्राई','Lehenga Try','Lehenga Try-on'],['trend_bride','दुल्हन लुक','Dulhan Look','Bridal Look'],['hero_2','शेरवानी ट्राई','Sherwani Try','Sherwani Try-on'],['style_4','साड़ी ट्राई','Saree Try','Saree Try-on']]],
- ['bhakti','🙏',{hi:'भक्ति',hg:'Bhakti',en:'Bhakti',ta:'பக்தி',te:'భక్తి',kn:'ಭಕ್ತಿ'},null]
+ ['bhakti','🙏',{hi:'भक्ति',hg:'Bhakti',en:'Bhakti',ta:'பக்தி',te:'భక్తి',kn:'ಭಕ್ತಿ'},null],
+ ['ny','🎆',{hi:'हैप्पी न्यू ईयर',hg:'Happy New Year',en:'Happy New Year',ta:'ஹேப்பி நியூ இயர்',te:'హ్యాపీ న్యూ ఇయర్',kn:'ಹ್ಯಾಪಿ ನ್ಯೂ ಇಯರ್'},[
+  ['ny_naam','2027 नाम स्टाइल','2027 Naam Style','2027 Name Style','new'],['ny_couple','आतिशबाज़ी कपल','Aatishbaazi Couple','Fireworks Couple','hot'],
+  ['ny_gaon','गाँव का नया साल','Gaon ka Naya Saal','Village New Year','new'],['ny_balloon','गोल्डन बैलून 2027','Golden Balloon 2027','Golden Balloon 2027','hot'],
+  ['ny_party','न्यू ईयर पार्टी','New Year Party','New Year Party','hot'],['ny_cake','न्यू ईयर केक','New Year Cake','New Year Cake','new'],
+  ['ny_family','परिवार का नया साल','Parivar ka Naya Saal','Family New Year','new'],['ny_neon','नियॉन 2027','Neon 2027','Neon 2027','new']]],
+ ['xmas','🎄',{hi:'मेरी क्रिसमस',hg:'Merry Christmas',en:'Merry Christmas',ta:'மெர்ரி கிறிஸ்துமஸ்',te:'మెర్రీ క్రిస్మస్',kn:'ಮೆರ್ರಿ ಕ್ರಿಸ್ಮಸ್'},[
+  ['xm_tree','क्रिसमस ट्री कपल','Christmas Tree Couple','Christmas Tree Couple','hot'],['xm_santa','सांता टोपी सेल्फी','Santa Topi Selfie','Santa Hat Selfie','hot'],
+  ['xm_globe','स्नो ग्लोब कपल','Snow Globe Couple','Snow Globe Couple','new'],['xm_naam','क्रिसमस नाम स्टाइल','Christmas Naam Style','Christmas Name Style','new'],
+  ['xm_gift','गिफ्ट बॉक्स सरप्राइज़','Gift Box Surprise','Gift Box Surprise','new'],['xm_glam','क्रिसमस लाइट्स ग्लैम','Christmas Lights Glam','Christmas Lights Glam','hot'],
+  ['xm_family','परिवार का क्रिसमस','Parivar ka Christmas','Family Christmas','new'],['xm_snow','स्नोफॉल स्वैग','Snowfall Swag','Snowfall Swag','new']]]
 ];
+/* festive sections: class + subtitle under the section name */
+const PFEST={ny:['pny',{hi:'2027 के 8 तगड़े टेम्पलेट',hg:'2027 ke 8 tagde templates',en:'8 bold templates for 2027',ta:'2027-க்கு 8 புதிய டெம்ப்ளேட்',te:'2027 కోసం 8 కొత్త టెంప్లేట్స్',kn:'2027ಕ್ಕೆ 8 ಹೊಸ ಟೆಂಪ್ಲೇಟ್'}],
+ xmas:['pxm',{hi:'क्रिसमस के 8 तगड़े टेम्पलेट',hg:'Christmas ke 8 tagde templates',en:'8 festive Christmas templates',ta:'கிறிஸ்துமஸ் 8 புதிய டெம்ப்ளேட்',te:'క్రిస్మస్ 8 కొత్త టెంప్లేట్స్',kn:'ಕ್ರಿಸ್ಮಸ್ 8 ಹೊಸ ಟೆಂಪ್ಲೇಟ್'}]};
 const PTRS={hi:'2021–2026 के 23 वायरल ट्रेंड',hg:'2021–2026 ke 23 viral trends',en:'23 viral trends, 2021–2026',ta:'23 வைரல் டிரெண்டுகள் 2021–2026',te:'23 వైరల్ ట్రెండ్స్ 2021–2026',kn:'23 ವೈರಲ್ ಟ್ರೆಂಡ್‌ಗಳು 2021–2026'};
 const PSEE={hi:'सभी देखें',hg:'Sab dekho',en:'See all',ta:'அனைத்தும்',te:'అన్నీ చూడండి',kn:'ಎಲ್ಲಾ ನೋಡಿ'};
 const PHOT={hi:'ट्रेंडिंग',hg:'Trending',en:'Trending',ta:'டிரெண்டிங்',te:'ట్రెండింగ్',kn:'ಟ್ರೆಂಡಿಂಗ್'};
@@ -1430,7 +1452,7 @@ function renderPhome(){
   $('#pchips').innerHTML=`<button class="${P.cat==='all'?'on':''}" data-pcat="all">${tx('pAll')}</button>`+PCATS.map(c=>`<button class="${c[0]===P.cat?'on':''}" data-pcat="${c[0]}">${c[1]} ${c[2][LANG]}</button>`).join('');
   const c=PCATS.find(x=>x[0]===P.cat);
   $('#pgrid').className=c?'pgrid':'pfeed';
-  $('#pgrid').innerHTML=c?catTiles(c,true):PCATS.map(c=>{const tr=c[0]==='trend';return `<section class="psec${tr?' ptr':''}"><div class="psh"><b>${c[1]} ${c[2][LANG]}${tr?`<small>${PTRS[LANG]}</small>`:''}</b><button data-pcat="${c[0]}">${PSEE[LANG]} ›</button></div><div class="prow${tr?' p2':''}">${catTiles(c,false)}</div></section>`}).join('');
+  $('#pgrid').innerHTML=c?catTiles(c,true):PCATS.map(c=>{const tr=c[0]==='trend',fs=PFEST[c[0]],sub=tr?PTRS[LANG]:fs?fs[1][LANG]:'';return `<section class="psec${tr?' ptr':''}${fs?' pfs '+fs[0]:''}"><div class="psh"><b>${c[1]} ${c[2][LANG]}${sub?`<small>${sub}</small>`:''}</b><button data-pcat="${c[0]}">${PSEE[LANG]} ›</button></div><div class="prow${tr||fs?' p2':''}">${catTiles(c,false)}</div></section>`}).join('');
 }
 function selfieUI(){const y=!!P.selfie;$('#pSelNone').hidden=y;$('#pSelYes').hidden=!y;if(y)$('#pSelImg').src=P.selfie}
 function openSheet(){$('#pPrompt').value=P.prompt;selfieUI();$('#pmask').classList.add('on')}
