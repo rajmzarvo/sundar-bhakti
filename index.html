@@ -128,7 +128,7 @@ svg{display:block}
 .day small{font-size:12px;color:var(--mut)}
 .aaj{position:absolute;top:6px;left:6px;z-index:2;background:var(--m);color:#fff;font-size:11px;padding:0 8px;border-radius:8px;line-height:18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 14px 20px}
-.gc{text-align:left}
+.gc{text-align:left}.gnew{background:linear-gradient(100deg,#ff9b32,#f44598)!important;color:#fff!important}
 .gc b{display:block;font-size:16px;margin-top:6px;line-height:1.15}
 .gc small{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{display:flex;justify-content:space-around;align-items:flex-end;border-top:1px solid var(--line);background:#fff;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -726,16 +726,71 @@ const homeId=()=>MODE==='photo'?'phome':'home';
 const DAYS=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
 const DAYR=['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'];
 const GODS=[
- {id:'shiv',n:'शिव जी',r:'Shiv ji',day:1,v:[['shiv1','ॐ नमः शिवाय','भोलेनाथ आपकी हर मनोकामना पूरी करें'],['shiv2','हर हर महादेव','महादेव सदा आपकी रक्षा करें']]},
- {id:'hanuman',n:'हनुमान जी',r:'Hanuman ji',day:2,v:[['hanuman1','ॐ हं हनुमते नमः','बजरंगबली सारे संकट दूर करें'],['hanuman2','जय हनुमान ज्ञान गुन सागर।|जय कपीस तिहुँ लोक उजागर॥','जय श्री राम · जय बजरंगबली']]},
- {id:'ganesh',n:'गणेश जी',r:'Ganesh ji',day:3,v:[['ganesh2','ॐ गं गणपतये नमः','विघ्नहर्ता आपके सब काम सफल करें'],['ganesh1','वक्रतुण्ड महाकाय|सूर्यकोटि समप्रभ','निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा']]},
- {id:'krishna',n:'श्री कृष्ण',r:'Shri Krishna',day:4,v:[['krishna1','ॐ नमो भगवते|वासुदेवाय','श्री हरि की कृपा सदा बनी रहे'],['krishna2','हरे कृष्ण हरे कृष्ण|कृष्ण कृष्ण हरे हरे','राधे राधे · जय श्री कृष्ण']]},
- {id:'laxmi',n:'माँ लक्ष्मी',r:'Maa Laxmi',day:5,v:[['laxmi1','ॐ श्रीं महालक्ष्म्यै नमः','माँ लक्ष्मी घर में सुख-समृद्धि लाएं'],['laxmi2','नमस्तेऽस्तु महामाये|श्रीपीठे सुरपूजिते','धन, धान्य और खुशियों से भरा रहे आपका घर']]},
- {id:'shani',n:'शनि देव',r:'Shani Dev',day:6,v:[['shani','ॐ शं शनैश्चराय नमः','शनिदेव की कृपा से सब कष्ट दूर हों']]},
- {id:'ram',n:'श्री राम',r:'Shri Ram',day:0,v:[['ram1','श्री राम जय राम|जय जय राम','प्रभु श्री राम सबका भला करें'],['ram2','सियावर रामचन्द्र की जय','जय श्री राम']]},
- {id:'durga',n:'माँ दुर्गा',r:'Maa Durga',pill:'जय माता दी',v:[['durga','ॐ दुं दुर्गायै नमः','या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता']]},
- {id:'khatu',n:'खाटू श्याम',r:'Khatu Shyam',pill:'जय श्री श्याम',v:[['khatu','हारे का सहारा|बाबा श्याम हमारा','खाटू वाले श्याम की जय']]},
- {id:'saraswati',n:'माँ सरस्वती',r:'Maa Saraswati',pill:'जय माँ शारदे',v:[['saraswati','ॐ ऐं सरस्वत्यै नमः','माँ सरस्वती ज्ञान और बुद्धि दें']]}
+ {id:'murugan',n:'मुरुगन स्वामी',r:'Murugan Swami',pill:1,nw:1,v:[
+  ['murugan1','ॐ शरवणभवाय नमः','मुरुगन स्वामी हर काम में विजय दें',['Om Saravana Bhavaya Namah','Murugan Swami har kaam mein vijay dein','May Lord Murugan bring victory in every task','ஓம் சரவண பவ']],
+  ['murugan2','वेट्रिवेल मुरुगनुक्कु|अरोहरा','अरोहरा! मुरुगन स्वामी सदा रक्षा करें',['Vetrivel Muruganukku|Arogara','Arogara! Murugan Swami sada raksha karein','Arogara! May Lord Murugan always protect you','வெற்றிவேல் முருகனுக்கு|அரோகரா']],
+  ['murugan1','ॐ सुब्रह्मण्याय नमः','कार्तिकेय स्वामी ज्ञान और शक्ति दें',['Om Subrahmanyaya Namah','Kartikeya Swami gyaan aur shakti dein','May Lord Kartikeya bless you with wisdom and strength','ஓம் சுப்ரமண்யாய நமஹ']],
+  ['murugan2','वेल वेल मुरुगा|वेट्रिवेल मुरुगा','मुरुगन की कृपा से हर मुश्किल आसान हो',['Vel Vel Muruga|Vetrivel Muruga','Murugan ki kripa se har mushkil aasaan ho','By Murugan’s grace may every hardship ease','வேல் வேல் முருகா|வெற்றிவேல் முருகா']],
+  ['murugan1','षडाननं कुङ्कुमरक्तवर्णं|महामतिं दिव्यमयूरवाहनम्','रुद्रस्य सूनुं सुरसैन्यनाथं गुहं सदाहं शरणं प्रपद्ये',['Shadananam Kumkuma-rakta-varnam|Mahamatim Divya-mayura-vahanam','Rudrasya soonum sura-sainya-natham, Guham sadaham sharanam prapadye','I always take refuge in Guha, the six-faced one on the divine peacock','ஷடானனம் குங்கும ரக்த வர்ணம்|மஹாமதிம் திவ்ய மயூர வாஹனம்']]]},
+ {id:'chamundi',n:'माँ चामुंडेश्वरी',r:'Maa Chamundeshwari',pill:1,nw:1,v:[
+  ['chamundi1','ॐ ऐं ह्रीं क्लीं|चामुण्डायै विच्चे','माँ चामुंडेश्वरी सब संकट हरें',['Om Aim Hreem Kleem|Chamundayai Vichche','Maa Chamundeshwari sab sankat harein','May Maa Chamundeshwari remove all troubles','ஓம் ஐம் ஹ்ரீம் க்லீம்|சாமுண்டாயை விச்சே']],
+  ['chamundi2','या देवी सर्वभूतेषु|मातृरूपेण संस्थिता','नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः',['Ya Devi Sarvabhuteshu|Matri-rupena Samsthita','Namastasyai namastasyai namastasyai namo namah','Salutations to the Goddess who lives in all as the Mother','யா தேவீ ஸர்வபூதேஷு|மாத்ரு ரூபேண ஸம்ஸ்திதா']],
+  ['chamundi1','ॐ श्री चामुण्डेश्वर्यै|नमः','मैसूर की माँ चामुंडी सबका कल्याण करें',['Om Shri Chamundeshwaryai|Namah','Mysore ki Maa Chamundi sabka kalyan karein','May Maa Chamundi of Mysore bless everyone','ஓம் ஸ்ரீ சாமுண்டேஸ்வர்யை|நமஹ']],
+  ['chamundi2','जय माँ चामुंडी|जय दुर्गे','दशहरे वाली माँ हर घर में सुख लाएं',['Jai Maa Chamundi|Jai Durge','Dussehre wali Maa har ghar mein sukh laayein','May the Mother of Dasara bring joy to every home','ஜெய் மா சாமுண்டி|ஜெய் துர்கே']]]},
+ {id:'hanuman',n:'हनुमान जी',r:'Hanuman ji',day:2,v:[['hanuman1','ॐ हं हनुमते नमः','बजरंगबली सारे संकट दूर करें'],['hanuman2','जय हनुमान ज्ञान गुन सागर।|जय कपीस तिहुँ लोक उजागर॥','जय श्री राम · जय बजरंगबली'],
+  ['hanuman3','ॐ पञ्चमुखी हनुमते|नमः','पंचमुखी हनुमान सब बाधाएं दूर करें',['Om Panchmukhi Hanumate|Namah','Panchmukhi Hanuman sab baadhaayein door karein','May Panchmukhi Hanuman remove every obstacle','ஓம் பஞ்சமுகி ஹனுமதே|நமஹ']],
+  ['hanuman4','राम काज कीन्हे बिनु|मोहि कहाँ बिश्राम','जय सियाराम · जय बजरंगबली',['Ram Kaaj Keenhe Binu|Mohi Kahan Bishram','Jai Siyaram · Jai Bajrangbali','Jai Siyaram · Jai Bajrangbali','ராம் காஜ் கீன்ஹே பினு|மோஹி கஹாம் பிஷ்ராம்']],
+  ['hanuman1','संकट कटै मिटै सब पीरा|जो सुमिरै हनुमत बलबीरा','मंगलवार को हनुमान जी की कृपा बनी रहे',['Sankat Katai Mitai Sab Peera|Jo Sumirai Hanumat Balbeera','Mangalvar ko Hanuman ji ki kripa bani rahe','May Hanuman ji’s grace always stay with you','சங்கட் கடை மிடை சப் பீரா|ஜோ சுமிரை ஹனுமத் பல்பீரா']],
+  ['hanuman2','मनोजवं मारुततुल्यवेगं|जितेन्द्रियं बुद्धिमतां वरिष्ठम्','श्री रामदूतं शरणं प्रपद्ये',['Manojavam Maruta-tulya-vegam|Jitendriyam Buddhimatam Varishtham','Shri Ramdootam sharanam prapadye','I take refuge in Shri Rama’s messenger','மனோஜவம் மாருத துல்ய வேகம்|ஜிதேந்த்ரியம் புத்திமதாம் வரிஷ்டம்']],
+  ['hanuman3','भूत पिसाच निकट नहिं आवै|महाबीर जब नाम सुनावै','बजरंगबली हर डर से रक्षा करें',['Bhoot Pisaach Nikat Nahin Aavai|Mahabeer Jab Naam Sunaavai','Bajrangbali har darr se raksha karein','May Bajrangbali protect you from every fear','பூத் பிசாச் நிகட் நஹி ஆவை|மஹாபீர் ஜப் நாம் சுனாவை']],
+  ['hanuman4','अतुलितबलधामं|हेमशैलाभदेहम्','दनुजवनकृशानुं ज्ञानिनामग्रगण्यम्',['Atulita-bala-dhamam|Hema-shailabha-deham','Danuja-vana-krishanum gyaninam-agraganyam','Abode of matchless strength, foremost among the wise','அதுலித பல தாமம்|ஹேம சைலாப தேஹம்']]]},
+ {id:'khatu',n:'खाटू श्याम',r:'Khatu Shyam',pill:1,v:[['khatu','हारे का सहारा|बाबा श्याम हमारा','खाटू वाले श्याम की जय'],
+  ['khatu2','जय श्री श्याम|शीश के दानी','खाटू वाले बाबा श्याम सबकी लाज रखें',['Jai Shri Shyam|Sheesh Ke Daani','Khatu wale Baba Shyam sabki laaj rakhein','May Baba Shyam of Khatu keep everyone safe','ஜெய் ஸ்ரீ ஷ்யாம்|ஷீஷ் கே தானி']],
+  ['khatu','ॐ श्री श्याम देवाय|नमः','बाबा श्याम हारे का सहारा',['Om Shri Shyam Devaya|Namah','Baba Shyam haare ka sahara','Baba Shyam, the support of the defeated','ஓம் ஸ்ரீ ஷ்யாம் தேவாய|நமஹ']],
+  ['khatu2','लखदातार की जय|खाटू नरेश की जय','मोरछड़ी वाले श्याम सब पर कृपा करें',['Lakhdatar Ki Jai|Khatu Naresh Ki Jai','Morchhadi wale Shyam sab par kripa karein','May Shyam Baba bless everyone','லக்தாதார் கி ஜெய்|காட்டு நரேஷ் கி ஜெய்']]]},
+ {id:'shiv',n:'शिव जी',r:'Shiv ji',day:1,v:[['shiv1','ॐ नमः शिवाय','भोलेनाथ आपकी हर मनोकामना पूरी करें'],['shiv2','हर हर महादेव','महादेव सदा आपकी रक्षा करें'],
+  ['shiv1','ॐ त्र्यम्बकं यजामहे|सुगन्धिं पुष्टिवर्धनम्','महामृत्युंजय मंत्र · भोलेनाथ सबकी रक्षा करें',['Om Tryambakam Yajamahe|Sugandhim Pushtivardhanam','Mahamrityunjay mantra · Bholenath sabki raksha karein','The Mahamrityunjaya mantra · may Shiva protect all','ஓம் த்ர்யம்பகம் யஜாமஹே|ஸுகந்திம் புஷ்டிவர்தனம்']],
+  ['shiv2','कर्पूरगौरं करुणावतारं|संसारसारं भुजगेन्द्रहारम्','सदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि',['Karpura-gauram Karunavataram|Sansara-saram Bhujagendra-haram','Sada vasantam hridayaravinde, Bhavam Bhavani-sahitam namami','I bow to Shiva and Parvati, who live in the lotus of the heart','கர்பூர கௌரம் கருணாவதாரம்|ஸம்ஸார ஸாரம் புஜகேந்த்ர ஹாரம்']],
+  ['shiv1','बम बम भोले|जय भोलेनाथ','भोले की कृपा से हर दिन मंगलमय हो',['Bam Bam Bhole|Jai Bholenath','Bhole ki kripa se har din mangalmay ho','By Bholenath’s grace, may every day be blessed','பம் பம் போலே|ஜெய் போலேநாத்']]]},
+ {id:'ganesh',n:'गणेश जी',r:'Ganesh ji',day:3,v:[['ganesh2','ॐ गं गणपतये नमः','विघ्नहर्ता आपके सब काम सफल करें'],['ganesh1','वक्रतुण्ड महाकाय|सूर्यकोटि समप्रभ','निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा'],
+  ['ganesh2','गणपति बप्पा|मोरया','मंगल मूर्ति मोरया · हर काम शुभ हो',['Ganpati Bappa|Morya','Mangal Murti Morya · har kaam shubh ho','Mangal Murti Morya · may every task be auspicious','கணபதி பப்பா|மோர்யா']],
+  ['ganesh1','गजाननं भूतगणादिसेवितं|कपित्थजम्बूफलचारुभक्षणम्','उमासुतं शोकविनाशकारकं नमामि विघ्नेश्वरपादपङ्कजम्',['Gajananam Bhoota-ganadi-sevitam|Kapittha-jambu-phala-charu-bhakshanam','Umasutam shoka-vinasha-karakam, namami Vighneshwara-pada-pankajam','I bow at the lotus feet of Vighneshwara, son of Uma','கஜானனம் பூதகணாதி ஸேவிதம்|கபித்த ஜம்பூ பல சாரு பக்ஷணம்']],
+  ['ganesh2','जय गणेश जय गणेश|जय गणेश देवा','माता जाकी पार्वती पिता महादेवा',['Jai Ganesh Jai Ganesh|Jai Ganesh Deva','Mata jaaki Parvati, pita Mahadeva','Whose mother is Parvati and father is Mahadeva','ஜெய் கணேஷ் ஜெய் கணேஷ்|ஜெய் கணேஷ் தேவா']]]},
+ {id:'krishna',n:'श्री कृष्ण',r:'Shri Krishna',day:4,v:[['krishna1','ॐ नमो भगवते|वासुदेवाय','श्री हरि की कृपा सदा बनी रहे'],['krishna2','हरे कृष्ण हरे कृष्ण|कृष्ण कृष्ण हरे हरे','राधे राधे · जय श्री कृष्ण'],
+  ['krishna1','कर्मण्येवाधिकारस्ते|मा फलेषु कदाचन','श्रीमद्भगवद्गीता · कर्म करो, फल की चिंता नहीं',['Karmanyevadhikaraste|Ma Phaleshu Kadachana','Shrimad Bhagavad Gita · karm karo, phal ki chinta nahin','Bhagavad Gita · do your duty, leave the fruit to Him','கர்மண்யேவாதிகாரஸ்தே|மா பலேஷு கதாசன']],
+  ['krishna2','ॐ क्लीं कृष्णाय|गोविन्दाय नमः','राधे राधे · कान्हा की कृपा बनी रहे',['Om Kleem Krishnaya|Govindaya Namah','Radhe Radhe · Kanha ki kripa bani rahe','Radhe Radhe · may Kanha’s grace be with you','ஓம் க்லீம் க்ருஷ்ணாய|கோவிந்தாய நமஹ']],
+  ['krishna1','कृष्णाय वासुदेवाय|हरये परमात्मने','प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः',['Krishnaya Vasudevaya|Haraye Paramatmane','Pranatah klesha-nashaya Govindaya namo namah','Salutations to Govinda, who removes all sorrow','க்ருஷ்ணாய வாஸுதேவாய|ஹரயே பரமாத்மனே']]]},
+ {id:'laxmi',n:'माँ लक्ष्मी',r:'Maa Laxmi',day:5,v:[['laxmi1','ॐ श्रीं महालक्ष्म्यै नमः','माँ लक्ष्मी घर में सुख-समृद्धि लाएं'],['laxmi2','नमस्तेऽस्तु महामाये|श्रीपीठे सुरपूजिते','धन, धान्य और खुशियों से भरा रहे आपका घर'],
+  ['laxmi1','ॐ महालक्ष्म्यै च विद्महे|विष्णुपत्न्यै च धीमहि','तन्नो लक्ष्मीः प्रचोदयात् · लक्ष्मी गायत्री',['Om Mahalakshmyai Cha Vidmahe|Vishnupatnyai Cha Dheemahi','Tanno Lakshmih prachodayat · Lakshmi Gayatri','Lakshmi Gayatri · may Maa Lakshmi bless your home','ஓம் மஹாலக்ஷ்ம்யை ச வித்மஹே|விஷ்ணுபத்ன்யை ச தீமஹி']],
+  ['laxmi2','ॐ ह्रीं श्रीं|लक्ष्मीभ्यो नमः','माँ लक्ष्मी घर को धन-धान्य से भर दें',['Om Hreem Shreem|Lakshmibhyo Namah','Maa Lakshmi ghar ko dhan-dhaanya se bhar dein','May Maa Lakshmi fill your home with plenty','ஓம் ஹ்ரீம் ஸ்ரீம்|லக்ஷ்மீப்யோ நமஹ']]]},
+ {id:'ram',n:'श्री राम',r:'Shri Ram',day:0,v:[['ram1','श्री राम जय राम|जय जय राम','प्रभु श्री राम सबका भला करें'],['ram2','सियावर रामचन्द्र की जय','जय श्री राम'],
+  ['ram1','श्री रामचन्द्र कृपालु भजु मन|हरण भवभय दारुणम्','नवकंज लोचन कंज मुख कर कंज पद कंजारुणम्',['Shri Ramchandra Kripalu Bhaju Man|Haran Bhavbhay Darunam','Navkanj lochan kanj mukh kar kanj pad kanjarunam','Worship the merciful Shri Ramachandra, O mind','ஸ்ரீ ராமசந்த்ர க்ருபாளு பஜு மன்|ஹரண பவபய தாருணம்']],
+  ['ram2','राम रामेति रामेति|रमे रामे मनोरमे','सहस्रनाम तत्तुल्यं रामनाम वरानने',['Ram Rameti Rameti|Rame Rame Manorame','Sahasranaam tattulyam Ramnaam varanane','One name of Rama equals a thousand names','ராம ராமேதி ராமேதி|ரமே ராமே மனோரமே']],
+  ['ram1','ॐ श्री रामाय नमः','प्रभु श्री राम हर घर में खुशियाँ भरें',['Om Shri Ramaya Namah','Prabhu Shri Ram har ghar mein khushiyan bharein','May Lord Rama fill every home with joy','ஓம் ஸ்ரீ ராமாய நமஹ']]]},
+ {id:'durga',n:'माँ दुर्गा',r:'Maa Durga',pill:1,v:[['durga','ॐ दुं दुर्गायै नमः','या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता'],
+  ['durga','सर्वमंगल मांगल्ये|शिवे सर्वार्थ साधिके','शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते',['Sarva-mangala Mangalye|Shive Sarvartha Sadhike','Sharanye Tryambake Gauri, Narayani namostu te','Salutations to Narayani, the giver of all good','ஸர்வமங்கள மாங்கல்யே|சிவே ஸர்வார்த்த ஸாதிகே']],
+  ['durga','या देवी सर्वभूतेषु|शक्तिरूपेण संस्थिता','नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः',['Ya Devi Sarvabhuteshu|Shakti-rupena Samsthita','Namastasyai namastasyai namastasyai namo namah','Salutations again and again to the Goddess','யா தேவீ ஸர்வபூதேஷு|சக்திரூபேண ஸம்ஸ்திதா']],
+  ['durga','जय माता दी|जय अम्बे गौरी','माँ शेरावाली सबकी झोली भरें',['Jai Mata Di|Jai Ambe Gauri','Maa Sherawali sabki jholi bharein','May Maa Sherawali fulfil every wish','ஜெய் மாதா தி|ஜெய் அம்பே கௌரி']]]},
+ {id:'ayyappa',n:'अय्यप्पा स्वामी',r:'Ayyappa Swami',pill:1,nw:1,v:[
+  ['ayyappa','स्वामिये शरणम्|अय्यप्पा','हरिहर पुत्र अय्यप्पा सबकी मनोकामना पूरी करें',['Swamiye Saranam|Ayyappa','Harihar putra Ayyappa sabki manokamna poori karein','May Lord Ayyappa fulfil everyone’s wishes','சுவாமியே சரணம்|ஐயப்பா']],
+  ['ayyappa','ॐ भूतनाथाय विद्महे|भवपुत्राय धीमहि','तन्नो शास्ता प्रचोदयात् · अय्यप्पा गायत्री',['Om Bhootanathaya Vidmahe|Bhavaputraya Dheemahi','Tanno Shasta prachodayat · Ayyappa Gayatri','Ayyappa Gayatri · may Lord Shasta guide us','ஓம் பூதநாதாய வித்மஹே|பவபுத்ராய தீமஹி']],
+  ['ayyappa','हरिवरासनं|विश्वमोहनम्','स्वामी शरणम् · अय्यप्पा शरणम्',['Harivarasanam|Vishwamohanam','Swami Saranam · Ayyappa Saranam','Swami Saranam · Ayyappa Saranam','ஹரிவராசனம்|விஸ்வமோஹனம்']]]},
+ {id:'balaji',n:'तिरुपति बालाजी',r:'Tirupati Balaji',pill:1,nw:1,v:[
+  ['balaji','ॐ नमो वेंकटेशाय','बालाजी सबके घर सुख-समृद्धि लाएं',['Om Namo Venkateshaya','Balaji sabke ghar sukh-samriddhi laayein','May Balaji bring joy and prosperity to every home','ஓம் நமோ வேங்கடேசாய']],
+  ['balaji','कौसल्या सुप्रजा राम|पूर्वा सन्ध्या प्रवर्तते','श्री वेंकटेश्वर सुप्रभातम् · शुभ प्रभात',['Kausalya Supraja Rama|Poorva Sandhya Pravartate','Shri Venkateshwara Suprabhatam · shubh prabhat','Sri Venkateswara Suprabhatam · a blessed morning','கௌஸல்யா ஸுப்ரஜா ராம|பூர்வா ஸந்த்யா ப்ரவர்த்ததே']],
+  ['balaji','गोविंदा गोविंदा|वेंकटरमणा गोविंदा','श्रीनिवासा गोविंदा · जय बालाजी',['Govinda Govinda|Venkataramana Govinda','Srinivasa Govinda · Jai Balaji','Srinivasa Govinda · Jai Balaji','கோவிந்தா கோவிந்தா|வெங்கடரமணா கோவிந்தா']]]},
+ {id:'sai',n:'साईं बाबा',r:'Sai Baba',pill:1,nw:1,v:[
+  ['sai','ॐ साईं राम','श्रद्धा और सबुरी · सबका मालिक एक',['Om Sai Ram','Shraddha aur saburi · sabka maalik ek','Faith and patience · one God for all','ஓம் சாயி ராம்']],
+  ['sai','ॐ साईं नमो नमः|श्री साईं नमो नमः','जय जय साईं नमो नमः · सद्गुरु साईं नमो नमः',['Om Sai Namo Namah|Shri Sai Namo Namah','Jai Jai Sai namo namah · Sadguru Sai namo namah','Salutations to Sadguru Sai','ஓம் சாயி நமோ நமஹ|ஸ்ரீ சாயி நமோ நமஹ']]]},
+ {id:'jagannath',n:'जगन्नाथ प्रभु',r:'Jagannath Prabhu',pill:1,nw:1,v:[
+  ['jagannath','जगन्नाथः स्वामी|नयनपथगामी भवतु मे','जय जगन्नाथ · प्रभु सबका कल्याण करें',['Jagannathah Swami|Nayana-patha-gami Bhavatu Me','Jai Jagannath · Prabhu sabka kalyan karein','Jai Jagannath · may the Lord bless all','ஜகந்நாத ஸ்வாமீ|நயனபதகாமீ பவது மே']],
+  ['jagannath','ॐ जगन्नाथाय नमः','महाप्रभु की कृपा से हर दिन शुभ हो',['Om Jagannathaya Namah','Mahaprabhu ki kripa se har din shubh ho','By Mahaprabhu’s grace may every day be good','ஓம் ஜகந்நாதாய நமஹ']]]},
+ {id:'shani',n:'शनि देव',r:'Shani Dev',day:6,v:[['shani','ॐ शं शनैश्चराय नमः','शनिदेव की कृपा से सब कष्ट दूर हों'],
+  ['shani','नीलांजनसमाभासं|रविपुत्रं यमाग्रजम्','छायामार्तण्डसम्भूतं तं नमामि शनैश्चरम्',['Neelanjana-samabhasam|Raviputram Yamagrajam','Chhaya-martanda-sambhutam tam namami Shanaishcharam','I bow to Shani Dev, son of the Sun','நீலாஞ்ஜன ஸமாபாஸம்|ரவிபுத்ரம் யமாக்ரஜம்']],
+  ['shani','ॐ प्रां प्रीं प्रौं|सः शनैश्चराय नमः','शनिवार को शनिदेव सब कष्ट हरें',['Om Praam Preem Praum|Sah Shanaishcharaya Namah','Shanivar ko Shanidev sab kasht harein','May Shani Dev take away all troubles','ஓம் ப்ராம் ப்ரீம் ப்ரௌம்|ஸஹ சனைச்சராய நமஹ']]]},
+ {id:'saraswati',n:'माँ सरस्वती',r:'Maa Saraswati',pill:1,v:[['saraswati','ॐ ऐं सरस्वत्यै नमः','माँ सरस्वती ज्ञान और बुद्धि दें'],
+  ['saraswati','या कुन्देन्दुतुषारहारधवला|या शुभ्रवस्त्रावृता','सा मां पातु सरस्वती भगवती निःशेषजाड्यापहा',['Ya Kundendu-tushara-hara-dhavala|Ya Shubhra-vastravrita','Sa maam paatu Saraswati Bhagavati','May Goddess Saraswati protect me and remove all dullness','யா குந்தேந்து துஷார ஹார தவளா|யா சுப்ர வஸ்த்ராவ்ருதா']],
+  ['saraswati','सरस्वति नमस्तुभ्यं|वरदे कामरूपिणि','विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा',['Saraswati Namastubhyam|Varade Kamarupini','Vidyarambham karishyami siddhir bhavatu me sada','As I begin to learn, may I always succeed','ஸரஸ்வதி நமஸ்துப்யம்|வரதே காமரூபிணி']]]}
 ];
 const G=Object.fromEntries(GODS.map(g=>[g.id,g]));
 const today=new Date().getDay();
@@ -748,10 +803,10 @@ const langName=L=>(LANGS.find(x=>x[0]===L)||LANGS[0])[1];
 const DAYL={hi:['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],hg:['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ta:['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'],te:['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'],kn:['ಭಾನುವಾರ','ಸೋಮವಾರ','ಮಂಗಳವಾರ','ಬುಧವಾರ','ಗುರುವಾರ','ಶುಕ್ರವಾರ','ಶನಿವಾರ']};
 const dayName=(d,L=LANG)=>DAYL[L][d];
 const dayPill=(L=LANG,d=today)=>({hi:'शुभ ',hg:'Shubh ',en:'Happy ',ta:'இனிய ',te:'శుభ ',kn:'ಶುಭ '}[L])+DAYL[L][d];
-const GN={en:{shiv:'Lord Shiva',hanuman:'Lord Hanuman',ganesh:'Lord Ganesha',krishna:'Lord Krishna',laxmi:'Maa Lakshmi',shani:'Shani Dev',ram:'Lord Rama',durga:'Maa Durga',khatu:'Khatu Shyam',saraswati:'Maa Saraswati'},
- ta:{shiv:'சிவபெருமான்',hanuman:'அனுமன்',ganesh:'விநாயகர்',krishna:'ஸ்ரீ கிருஷ்ணர்',laxmi:'மகாலட்சுமி',shani:'சனீஸ்வரர்',ram:'ஸ்ரீ ராமர்',durga:'துர்கை அம்மன்',khatu:'ஸ்ரீ ஷ்யாம் பாபா',saraswati:'சரஸ்வதி தேவி'},
- te:{shiv:'శివుడు',hanuman:'హనుమంతుడు',ganesh:'వినాయకుడు',krishna:'శ్రీ కృష్ణుడు',laxmi:'లక్ష్మీ దేవి',shani:'శని దేవుడు',ram:'శ్రీ రాముడు',durga:'దుర్గా దేవి',khatu:'ఖాటు శ్యామ్',saraswati:'సరస్వతి దేవి'},
- kn:{shiv:'ಶಿವ',hanuman:'ಹನುಮಂತ',ganesh:'ಗಣೇಶ',krishna:'ಶ್ರೀ ಕೃಷ್ಣ',laxmi:'ಲಕ್ಷ್ಮೀ ದೇವಿ',shani:'ಶನಿ ದೇವ',ram:'ಶ್ರೀ ರಾಮ',durga:'ದುರ್ಗಾ ದೇವಿ',khatu:'ಖಾಟು ಶ್ಯಾಮ್',saraswati:'ಸರಸ್ವತಿ ದೇವಿ'}};
+const GN={en:{shiv:'Lord Shiva',hanuman:'Lord Hanuman',ganesh:'Lord Ganesha',krishna:'Lord Krishna',laxmi:'Maa Lakshmi',shani:'Shani Dev',ram:'Lord Rama',durga:'Maa Durga',khatu:'Khatu Shyam',saraswati:'Maa Saraswati',murugan:'Lord Murugan',chamundi:'Maa Chamundeshwari',ayyappa:'Lord Ayyappa',balaji:'Lord Venkateswara',sai:'Sai Baba',jagannath:'Lord Jagannath'},
+ ta:{shiv:'சிவபெருமான்',hanuman:'அனுமன்',ganesh:'விநாயகர்',krishna:'ஸ்ரீ கிருஷ்ணர்',laxmi:'மகாலட்சுமி',shani:'சனீஸ்வரர்',ram:'ஸ்ரீ ராமர்',durga:'துர்கை அம்மன்',khatu:'ஸ்ரீ ஷ்யாம் பாபா',saraswati:'சரஸ்வதி தேவி',murugan:'முருகப்பெருமான்',chamundi:'சாமுண்டீஸ்வரி அம்மன்',ayyappa:'ஐயப்பன்',balaji:'திருப்பதி வெங்கடாஜலபதி',sai:'ஷீரடி சாயி பாபா',jagannath:'ஜகந்நாதர்'},
+ te:{shiv:'శివుడు',hanuman:'హనుమంతుడు',ganesh:'వినాయకుడు',krishna:'శ్రీ కృష్ణుడు',laxmi:'లక్ష్మీ దేవి',shani:'శని దేవుడు',ram:'శ్రీ రాముడు',durga:'దుర్గా దేవి',khatu:'ఖాటు శ్యామ్',saraswati:'సరస్వతి దేవి',murugan:'సుబ్రహ్మణ్య స్వామి',chamundi:'చాముండేశ్వరి దేవి',ayyappa:'అయ్యప్ప స్వామి',balaji:'శ్రీ వేంకటేశ్వర స్వామి',sai:'షిర్డీ సాయి బాబా',jagannath:'జగన్నాథ స్వామి'},
+ kn:{shiv:'ಶಿವ',hanuman:'ಹನುಮಂತ',ganesh:'ಗಣೇಶ',krishna:'ಶ್ರೀ ಕೃಷ್ಣ',laxmi:'ಲಕ್ಷ್ಮೀ ದೇವಿ',shani:'ಶನಿ ದೇವ',ram:'ಶ್ರೀ ರಾಮ',durga:'ದುರ್ಗಾ ದೇವಿ',khatu:'ಖಾಟು ಶ್ಯಾಮ್',saraswati:'ಸರಸ್ವತಿ ದೇವಿ',murugan:'ಸುಬ್ರಹ್ಮಣ್ಯ ಸ್ವಾಮಿ',chamundi:'ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಿ',ayyappa:'ಅಯ್ಯಪ್ಪ ಸ್ವಾಮಿ',balaji:'ತಿರುಪತಿ ವೆಂಕಟೇಶ್ವರ',sai:'ಶಿರಡಿ ಸಾಯಿ ಬಾಬಾ',jagannath:'ಜಗನ್ನಾಥ'}};
 const gName=(g,L=LANG)=>L==='hi'?g.n:L==='hg'?g.r:GN[L][g.id];
 /* per poster: [roman mantra, hinglish line, english line, tamil mantra] */
 const MX={shiv1:['Om Namah Shivaya','Bholenath aapki har manokamna poori karein','May Lord Shiva fulfil all your wishes','ஓம் நமசிவாய'],
@@ -775,11 +830,17 @@ function trI(str,L){const off=L==='te'?0x300:0x380;let o='';for(const ch of str)
 const RSUB={ta:[n=>`${n} என்றும் உங்களுக்கு நல்லருள் புரியட்டும்`,n=>`ஜெய் ${n}! உங்கள் இல்லம் மகிழ்ச்சியால் நிறையட்டும்`],
  te:[n=>`${n} మీకు ఎల్లప్పుడూ శుభం కలిగించాలి`,n=>`జై ${n}! మీ ఇంట సుఖసంతోషాలు నిండాలి`],
  kn:[n=>`${n} ನಿಮಗೆ ಸದಾ ಒಳ್ಳೆಯದನ್ನು ಮಾಡಲಿ`,n=>`ಜೈ ${n}! ನಿಮ್ಮ ಮನೆ ಸುಖ ಸಂತೋಷದಿಂದ ತುಂಬಿರಲಿ`]};
-const mantraL=(g,i,L=LANG)=>{const v=g.v[i],x=MX[v[0]];return L==='hi'?v[1]:LAT(L)?x[0]:L==='ta'?x[3]:trI(v[1],L)};
-const subL=(g,i,L=LANG)=>{const v=g.v[i],x=MX[v[0]];return L==='hi'?v[2]:L==='hg'?x[1]:L==='en'?x[2]:RSUB[L][i%2](gName(g,L))};
+const mantraL=(g,i,L=LANG)=>{const v=g.v[i],x=v[3]||MX[v[0]];return L==='hi'?v[1]:LAT(L)?x[0]:L==='ta'?x[3]:trI(v[1],L)};
+const subL=(g,i,L=LANG)=>{const v=g.v[i],x=v[3]||MX[v[0]];return L==='hi'?v[2]:L==='hg'?x[1]:L==='en'?x[2]:RSUB[L][i%2](gName(g,L))};
 const PILLX={durga:{hi:'जय माता दी',hg:'Jai Mata Di',en:'Jai Mata Di',ta:'ஜெய் மாதா தி',te:'జై మాతా ది',kn:'ಜೈ ಮಾತಾ ದಿ'},
  khatu:{hi:'जय श्री श्याम',hg:'Jai Shri Shyam',en:'Jai Shri Shyam',ta:'ஜெய் ஸ்ரீ ஷ்யாம்',te:'జై శ్రీ శ్యామ్',kn:'ಜೈ ಶ್ರೀ ಶ್ಯಾಮ್'},
- saraswati:{hi:'जय माँ शारदे',hg:'Jai Maa Sharde',en:'Jai Maa Sharde',ta:'ஜெய் மா சாரதே',te:'జై మా శారదే',kn:'ಜೈ ಮಾ ಶಾರದೆ'}};
+ saraswati:{hi:'जय माँ शारदे',hg:'Jai Maa Sharde',en:'Jai Maa Sharde',ta:'ஜெய் மா சாரதே',te:'జై మా శారదే',kn:'ಜೈ ಮಾ ಶಾರದೆ'},
+ murugan:{hi:'वेल वेल मुरुगा',hg:'Vel Vel Muruga',en:'Vel Vel Muruga',ta:'வேல் வேல் முருகா',te:'వేల్ వేల్ మురుగా',kn:'ವೇಲ್ ವೇಲ್ ಮುರುಗಾ'},
+ chamundi:{hi:'जय माँ चामुंडी',hg:'Jai Maa Chamundi',en:'Jai Maa Chamundi',ta:'ஜெய் சாமுண்டீஸ்வரி',te:'జై చాముండేశ్వరి',kn:'ಜೈ ಚಾಮುಂಡೇಶ್ವರಿ'},
+ ayyappa:{hi:'स्वामिये शरणम्',hg:'Swamiye Saranam',en:'Swamiye Saranam',ta:'சுவாமியே சரணம்',te:'స్వామియే శరణం',kn:'ಸ್ವಾಮಿಯೇ ಶರಣಂ'},
+ balaji:{hi:'गोविंदा गोविंदा',hg:'Govinda Govinda',en:'Govinda Govinda',ta:'கோவிந்தா கோவிந்தா',te:'గోవిందా గోవిందా',kn:'ಗೋವಿಂದಾ ಗೋವಿಂದಾ'},
+ sai:{hi:'ॐ साईं राम',hg:'Om Sai Ram',en:'Om Sai Ram',ta:'ஓம் சாயி ராம்',te:'ఓం సాయి రామ్',kn:'ಓಂ ಸಾಯಿ ರಾಮ್'},
+ jagannath:{hi:'जय जगन्नाथ',hg:'Jai Jagannath',en:'Jai Jagannath',ta:'ஜெய் ஜகந்நாத்',te:'జై జగన్నాథ్',kn:'ಜೈ ಜಗನ್ನಾಥ'}};
 const TPLNL={hi:['दर्शन पट्टी','मंदिर द्वार','शुभ लाल','दिव्य रात','सुंदर गुलाबी','सुनहरी दीया'],x:['Darshan Patti','Mandir Dwar','Shubh Laal','Divya Raat','Sundar Gulabi','Sunehri Diya']};
 const tplName=i=>(LANG==='hi'?TPLNL.hi:TPLNL.x)[i];
 /* Good Morning words */
@@ -1226,7 +1287,7 @@ function homeContent(){
   $('#gridT').textContent=tx(gm?'gmH':'gridH');$('#gridS').textContent=tx(gm?'gmS':'gridS');
   $('#week').innerHTML=gm?'':order.map((d,k)=>{const g=byDay(d);return `<button class="day${d===today?' now':''}" data-god="${g.id}"><div class="pv" data-mini="${g.id}" data-t="${(k+3)%6}">${d===today?`<span class="aaj">${tx('todayBadge')}</span>`:''}<div class="sk"></div></div><b>${gName(g)}</b><small>${dayName(d)}</small></button>`}).join('');
   $('#grid').innerHTML=gm?[LANG,L2()].flatMap(L=>GMT.map((_,k)=>`<button class="gc" data-gmk="${k}|${L}"><div class="pv" data-gm="${k}|${L}"><div class="sk"></div></div><b>${gmTName(k)}</b><small>${langName(L)} · Good Morning</small></button>`)).join('')
-    :GODS.map((g,k)=>{const vi=g.v.length>1?1:0;return `<button class="gc" data-god="${g.id}"><div class="pv" data-mini="${g.id}" data-vi="${vi}" data-t="${k%6}"><div class="sk"></div></div><b>${gName(g)}</b><small>${mantraL(g,vi).replace(/\|/g,' ')}</small></button>`}).join('');
+    :GODS.map((g,k)=>{const vi=g.v.length>1?1:0;return `<button class="gc" data-god="${g.id}"><div class="pv" data-mini="${g.id}" data-vi="${vi}" data-t="${k%6}">${g.nw?'<span class="aaj gnew">NEW</span>':''}<div class="sk"></div></div><b>${gName(g)}</b><small>${mantraL(g,vi).replace(/\|/g,' ')}</small></button>`}).join('');
   $('#todayPv').innerHTML='<div class="sk"></div>';homeDrawn=false;
 }
 let homeDrawn=false,homeIO=null;
@@ -1411,7 +1472,7 @@ let bip=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').mat
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const canInstall=()=>!!window.__SITE&&!isStandalone();
 const isAndroid=/android/i.test(navigator.userAgent);
-const APPV='2.1';
+const APPV='2.2';
 function showInst(){$('#installCard').hidden=!canInstall()}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst()});
 window.addEventListener('appinstalled',()=>{bip=null;showInst();toast(tx('installed'))});
