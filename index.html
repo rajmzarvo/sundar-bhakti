@@ -396,6 +396,97 @@ html:lang(ta) .pcta.phbtn,html:lang(te) .pcta.phbtn,html:lang(kn) .pcta.phbtn{fo
 .prow.p2{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:40%;max-width:none}
 .prow.p2 .ptile{width:auto;max-width:none}
 @media(min-width:460px){.prow.p2{grid-auto-columns:178px}}
+
+/* v2.1: couple 2-photo, 1 photo se 10 photo pack */
+.ptile .pcp{background:#e0249fd9}
+.ppkban{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:14px 14px 0;padding:14px 12px 14px 14px;border-radius:22px;text-align:left;color:#fff;background:linear-gradient(120deg,#ff7a3d 0%,#f43f8e 45%,#8a1be6 100%);box-shadow:0 12px 26px #c026d340;position:relative;overflow:hidden;isolation:isolate}
+.ppkban:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff40 1px,transparent 1.6px);background-size:22px 22px;opacity:.7}
+.ppkban .ppkx{flex:1;min-width:0}
+.ppkban .ppkt{display:inline-block;background:#fff;color:#d41f8e;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:20px;margin-bottom:6px}
+.ppkban b{display:block;font-size:17px;line-height:1.25;font-weight:700}
+.ppkban small{display:block;font-size:12px;opacity:.95;margin-top:3px;line-height:1.3}
+.ppkban .ppkgo{display:inline-flex;align-items:center;gap:6px;margin-top:9px;background:#fff;color:#c0168c;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:20px}
+.ppkfan{position:relative;width:104px;height:112px;flex:none}
+.ppkfan img{position:absolute;width:58px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2.5px solid #fff;box-shadow:0 6px 14px #0004}
+.ppkfan img:nth-child(1){left:0;top:16px;transform:rotate(-14deg)}
+.ppkfan img:nth-child(2){left:22px;top:4px;transform:rotate(-4deg)}
+.ppkfan img:nth-child(3){left:42px;top:10px;transform:rotate(8deg)}
+.ppkfan img:nth-child(4){left:30px;top:30px;width:64px;transform:rotate(1deg);z-index:2}
+.ppkfan i{position:absolute;z-index:3;right:-2px;bottom:-2px;background:#ffd84d;color:#5a1a00;font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;border-radius:20px;box-shadow:0 4px 10px #0003}
+.psec.ppk{background:linear-gradient(160deg,#fff1e6,#ffe3f1 50%,#efe3ff);box-shadow:0 8px 22px #f4459822}
+.psec.ppk:before{display:none}
+.psec.ppk .psh b{color:#3b1260}.psec.ppk .psh b small{color:#c0168c}
+.pktile{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#2a1838;padding:0}
+.pktile .pkm{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+.pktile .pkm img{width:100%;height:100%;object-fit:cover;display:block}
+.pktile:after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(transparent,#000c)}
+.pktile .lbl{position:absolute;z-index:1;left:9px;right:8px;bottom:30px;color:#fff;font-weight:700;font-size:13.5px;line-height:1.15;text-align:left;text-shadow:0 1px 6px #0008}
+.pktile .pk10{position:absolute;z-index:1;left:8px;top:8px;background:#ffd84d;color:#5a1a00;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;box-shadow:0 2px 8px #0004}
+.pktile .pk1{position:absolute;z-index:1;left:8px;bottom:8px;background:#fff;color:#211b32;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
+.prow .pktile{flex:none;width:40%;max-width:178px;scroll-snap-align:start}
+.pgrid .pktile .lbl{font-size:15px}
+.pshs{margin:-8px 0 12px!important;font-size:13px!important;color:#7a7090!important}
+.ppkrow{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 4px;scrollbar-width:none}
+.ppkrow::-webkit-scrollbar{display:none}
+.ppkrow button{flex:none;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:30px;background:#fff;border:1.5px solid #ece6f3;font-size:13px;font-weight:700;color:#3b2a57}
+.ppkrow button img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.ppkrow button.on{border-color:#e0249f;background:#fff0f8;color:#c0168c}
+.pseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding:4px;border-radius:16px;background:#f1edf7}
+.pseg button{height:38px;border-radius:12px;font-size:13.5px;font-weight:700;color:#5a4a70}
+.pseg button.on{background:#fff;color:#c0168c;box-shadow:0 2px 8px #b04fe022}
+.pcpl{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:4px}
+.pslot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:4/5;border-radius:18px;border:2px dashed #d9c6ee;background:#fff;text-align:center;padding:8px;overflow:hidden}
+.pslot .pse{font-size:30px;line-height:1}
+.pslot b{font-size:13px;font-weight:700;color:#3b2a57;line-height:1.2}
+.pslot small{font-size:11px;color:#8a80a0}
+.pslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pslot.on{border:3px solid #e0249f}
+.pslot .pscam{position:absolute;z-index:2;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003;display:grid;place-items:center;font-style:normal;font-size:15px}
+.pslot .psx{position:absolute;z-index:2;right:6px;top:6px;width:28px;height:28px;border-radius:50%;background:#000a;color:#fff;font-size:17px;line-height:1;display:none}
+.pslot.on .psx{display:block}
+.pslot .ptag2{position:absolute;z-index:2;left:6px;top:6px;background:#fff;color:#c0168c;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;display:none}
+.pslot.on .ptag2{display:block}
+.pheart{font-size:22px;text-align:center;animation:pfl 2s ease-in-out infinite}
+.phint{display:block;margin-top:8px;font-size:12px;color:#7a7090;text-align:center}
+#pload .plcard img+img{display:none}
+#pload.two .plcard{width:150px;height:192px;transform:translateX(-46px) rotate(-6deg);animation:none}
+#pload.two .plcard img+img{display:block;position:absolute;left:96px;top:-14px;width:150px;height:192px;transform:rotate(12deg);box-shadow:0 14px 30px #b04fe033}
+#pload.two .plcard b{right:-84px;top:auto;bottom:-18px;z-index:3}
+#pload .plcnt{position:relative;display:none;margin:-10px 0 14px;font-size:15px;font-weight:700;color:#c0168c}
+#pload.pk .plcnt{display:block}
+#pload .plfan{position:absolute;inset:0;pointer-events:none;display:none}
+#pload.pk .plfan{display:block}
+#pload .plfan img{position:absolute;width:62px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 8px 18px #b04fe033;opacity:0;transform:scale(.6);transition:opacity .4s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+#pload .plfan img.on{opacity:1;transform:scale(1) rotate(var(--r,0deg))}
+#ppack .rbar h1{font-size:18px}
+.pkbody{padding:0 12px 120px}
+.pksub{margin:0 4px 12px;font-size:13px;color:#7a7090;text-align:center}
+.pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pkgrid button{position:relative;display:block;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#eee;box-shadow:0 4px 12px #3b0a5a1f;animation:ppop .5s cubic-bezier(.2,1.4,.4,1) both}
+.pkgrid button:first-child{grid-column:1/-1;aspect-ratio:auto;height:min(118vw,520px)}
+.pkgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.pkgrid i{position:absolute;left:8px;top:8px;background:#000a;color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
+.pkfoot{position:absolute;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1.25fr 1fr;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#faf8fd 30%)}
+.pkfoot .pcta{height:50px;font-size:15px;border-radius:26px}
+.pkfoot .pbtn2{height:50px;border-radius:26px}
+.pklb{position:absolute;inset:0;z-index:60;background:#0b0612f2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 14px calc(96px + env(safe-area-inset-bottom))}
+.pklb.on{display:flex}
+.pklb img{max-width:100%;max-height:100%;border-radius:16px;object-fit:contain}
+.pklb .pkx{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#ffffff26;color:#fff;font-size:22px}
+.pklb .pkn{position:absolute;left:0;right:0;top:20px;text-align:center;color:#fff;font-size:14px;font-weight:700}
+.pklb .pkpv,.pklb .pknx{position:absolute;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:#ffffff2e;color:#fff;font-size:24px}
+.pklb .pkpv{left:8px}.pklb .pknx{right:8px}
+.pklb .pkact{position:absolute;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pklb .pkact button{height:48px;border-radius:24px;font-size:15px;font-weight:700}
+.pklb .pkact .pkdl1{background:#fff;color:#211b32}
+.pklb .pkact .pksh1{background:linear-gradient(100deg,#ff9b32,#f44598 55%,#ad0be6);color:#fff}
+.pph.pk{position:relative}
+.pph.pk .pkm{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden}
+.pph.pk .pkm img{width:100%;height:100%;object-fit:cover}
+.ppkstrip{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;scrollbar-width:none}
+.ppkstrip img{width:44px;height:55px;border-radius:8px;object-fit:cover;flex:none}
+.pcard .psel2 .pcta{width:100%;min-height:46px}
+.ppkcnt{display:block;font-size:12.5px;color:#5f5674;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -478,6 +569,7 @@ html:lang(ta) .pcta.phbtn,html:lang(te) .pcta.phbtn,html:lang(kn) .pcta.phbtn{fo
       <div class="psteps"><span>📸 <b data-i="pStep1">Photo lagao</b></span><i>›</i><span>✍️ <b data-i="pStep2">Likho kaisi chahiye</b></span><i>›</i><span>✨ <b data-i="pStep3">Nayi photo taiyaar</b></span></div>
       <button class="pcta phbtn" data-pwrite><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span data-i="pWrite">Likh kar photo banao</span><b class="parr">→</b></button>
     </div>
+    <button class="ppkban" data-pkban><div class="ppkx"><span class="ppkt">🆕 NEW</span><b data-i="nPackT">Ek photo se banaiye, anek photo</b><small data-i="nPackS">1 photo upload karo, 10 nayi photo pao</small><span class="ppkgo"><span data-i="nBannerCta">Abhi try karo</span> →</span></div><div class="ppkfan"><img src="c_xm_candycane.jpg" alt=""><img src="c_ny_goldballoon.jpg" alt=""><img src="c_xm_saree.jpg" alt=""><img src="c_ny_kurta.jpg" alt=""><i>×10</i></div></button>
     <h3 class="ph3" data-i="pTpl">Photo Templates</h3>
     <div class="pchips" id="pchips"></div>
     <div class="pgrid" id="pgrid"></div>
@@ -495,6 +587,7 @@ html:lang(ta) .pcta.phbtn,html:lang(te) .pcta.phbtn,html:lang(kn) .pcta.phbtn{fo
     <h1 class="ptitle" data-i="profile">Profile</h1>
     <div class="pprof"><img src="icon.png" alt=""><b>Sundar AI</b><small data-i="tag">Apni photo, apne andaaz mein</small></div>
     <div class="pcard"><b data-i="pDemoT">Photo demo</b><p data-i="pDemoS"></p><div class="presrow"><img id="ppResImg" alt="" hidden><span id="ppResNo">🖼️</span><div><b id="ppResT"></b><small data-i="pDemoS2"></small></div></div><button class="pcta wide" id="ppRes"><span data-i="pResChange">Result photo</span></button></div>
+    <div class="pcard"><b data-i="nProfPackT">1 se 10 photo demo</b><p data-i="nProfPackS"></p><div class="ppkstrip" id="ppPkStrip"></div><small class="ppkcnt" id="ppPkT"></small><div class="psel2"><button class="pcta" id="ppPkBtn"><span data-i="nProfPackBtn">Pack photos chuno</span></button><button class="pbtn2" id="ppPkClr"><span data-i="nProfPackClr">Hatao</span></button></div></div>
     <div class="pcard"><b data-i="pLangCard">App language</b><p id="ppLangCur"></p><button class="pbtn2" data-langbtn><span data-i="pLang">Change language</span></button></div>
     <div class="pcard"><b data-i="pPhoneT">Sundar AI on your phone</b><p data-i="pPhoneS"></p><button class="pcta wide" id="ppAdd"><span data-i="pAdd">Add to phone</span></button></div>
     <button class="pghost" id="ppUpd"><span data-i="pUpd">Update app</span></button>
@@ -506,8 +599,10 @@ html:lang(ta) .pcta.phbtn,html:lang(te) .pcta.phbtn,html:lang(kn) .pcta.phbtn{fo
 
 <section class="scr pm" id="pload">
   <i class="blob b1"></i><i class="blob b2"></i><span class="spk s1">✦</span><span class="spk s2">✧</span><span class="spk s3">✦</span>
-  <div class="plcard"><img id="plImg" alt=""><b>✦</b></div>
-  <h2><span data-i="pLoad1">Photo </span><em data-i="pLoad2">ban rahi hai…</em></h2>
+  <div class="plfan" id="plFan"></div>
+  <div class="plcard"><img id="plImg" alt=""><img id="plImg2" alt=""><b>✦</b></div>
+  <h2><span id="plT1" data-i="pLoad1">Photo </span><em id="plT2" data-i="pLoad2">ban rahi hai…</em></h2>
+  <b class="plcnt" id="plCnt">0/10</b>
   <p data-i="pLoadS">Template mein jaadu bhar rahe hain...</p>
   <div class="plbar"><i id="plBar"></i></div>
   <small data-i="pLoadF">Thoda sa intezaar, kuchh hi second!</small>
@@ -515,18 +610,28 @@ html:lang(ta) .pcta.phbtn,html:lang(te) .pcta.phbtn,html:lang(kn) .pcta.phbtn{fo
 
 <div class="mask" id="pmask"><div class="sheet psheet" role="dialog" aria-label="Likh kar photo banao">
   <div class="h"></div>
-  <h3 data-i="pWrite">Likh kar photo banao</h3>
+  <h3 id="pShT">Likh kar photo banao</h3>
+  <p class="pshs" id="pShS" hidden></p>
+  <div class="ppkrow" id="pPkRow" hidden></div>
   <textarea id="pPrompt" rows="3" data-ip="pPh" placeholder="Jaise: Mujhe cricketer ke saath photo chahiye"></textarea>
-  <label data-i="pSelfie">Apni selfie lagao</label>
+  <div class="pseg" id="pSeg"><button data-pmode="one"><span data-i="nOneP">👤 1 Photo</span></button><button data-pmode="couple"><span data-i="nTwoP">👫 Couple · 2 Photo</span></button></div>
+  <label id="pSelLbl">Apni selfie lagao</label>
+  <div class="pcpl" id="pCplBox" hidden><div class="pslot" data-slot="1"><img alt="" hidden><span class="ptag2">👦</span><span class="pse">👦</span><b data-i="nBoy">Ladke ki photo</b><small data-i="nTapAdd">Tap karke lagao</small><i class="pscam" data-scam="1" aria-label="Camera">📷</i><button class="psx" data-sx="1" aria-label="Remove">×</button></div><div class="pheart">❤️</div><div class="pslot" data-slot="2"><img alt="" hidden><span class="ptag2">👧</span><span class="pse">👧</span><b data-i="nGirl">Ladki ki photo</b><small data-i="nTapAdd">Tap karke lagao</small><i class="pscam" data-scam="2" aria-label="Camera">📷</i><button class="psx" data-sx="2" aria-label="Remove">×</button></div></div>
+  <small class="phint" id="pCplHint" data-i="nBothHint" hidden>Gallery se dono photo ek saath chun sakte ho</small>
+  <div id="pOneBox">
   <div class="psel2" id="pSelNone"><button class="pbtn2" id="pGal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span data-i="gallery">Gallery se upload</span></button><button class="pbtn2" id="pCam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i="camera">Camera se kheecho</span></button></div>
   <div class="pselrow" id="pSelYes" hidden><img id="pSelImg" alt=""><div><b data-i="pSel">Selfie selected ✓</b><small data-i="pSelS">Photo badalne ke liye tap karein</small></div><button id="pSelChg" aria-label="Change selfie">⟳</button><button id="pSelDel" aria-label="Remove selfie">×</button></div>
+  </div>
   <div style="height:14px"></div>
-  <button class="pcta wide" id="pGoBtn"><span data-i="pGo">Photo banao</span>&nbsp;· 🪙 10</button>
+  <button class="pcta wide" id="pGoBtn"><span id="pGoLbl">Photo banao</span>&nbsp;· 🪙 10</button>
   <small class="pcoins" data-i="pCoins">Aapke paas 10 coins hain</small>
 </div></div>
 <input type="file" id="pfGal" accept="image/*" hidden>
 <input type="file" id="pfCam" accept="image/*" capture="user" hidden>
 <input type="file" id="pfRes" accept="image/*" hidden>
+<input type="file" id="pfGal2" accept="image/*" multiple hidden>
+<input type="file" id="pfCam2" accept="image/*" capture="user" hidden>
+<input type="file" id="pfPk" accept="image/*" multiple hidden>
 
 <section class="scr" id="photo">
   <div class="bar"><button class="ib" data-back aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-i="addPhoto">अपनी फोटो लगाओ</h1></div>
@@ -575,6 +680,13 @@ html:lang(ta) .pcta.phbtn,html:lang(te) .pcta.phbtn,html:lang(kn) .pcta.phbtn{fo
     <div class="chips fchips" id="fchips"></div>
     <div id="cards"></div>
   </div>
+</section>
+
+<section class="scr pm" id="ppack">
+  <div class="rbar"><button class="rb" data-back aria-label="Back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b2540" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button><h1 id="pkTitle"></h1><span style="width:44px;flex:none"></span></div>
+  <div class="body pkbody"><p class="pksub" id="pkSub"></p><div class="pkgrid" id="pkGrid"></div></div>
+  <div class="pkfoot"><button class="pcta wide" id="pkShare"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg><span data-i="nShareAll">Sab share karo</span></button><button class="pbtn2" id="pkDl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-i="nDlAll">Sab download karo</span></button></div>
+  <div class="pklb" id="pkLb"><span class="pkn" id="pkN"></span><button class="pkx" id="pkX" aria-label="Close">×</button><img id="pkImg" alt=""><button class="pkpv" id="pkPv" aria-label="Previous">‹</button><button class="pknx" id="pkNx" aria-label="Next">›</button><div class="pkact"><button class="pkdl1" id="pkDl1">⬇ Download</button><button class="pksh1" id="pkSh1">Share</button></div></div>
 </section>
 
 <section class="scr" id="rset">
@@ -630,6 +742,7 @@ const today=new Date().getDay();
 /* ---------- language ---------- */
 const LANGS=[['hi','हिंदी','Hindi','अ'],['hg','Hinglish','Hindi in English letters','Aa'],['en','English','English','A'],['ta','தமிழ்','Tamil','அ'],['te','తెలుగు','Telugu','అ'],['kn','ಕನ್ನಡ','Kannada','ಅ']];
 let LANG=(()=>{try{const l=localStorage.getItem('saLang');if(l&&TX[l])return l}catch(e){}return 'hi'})();
+const NX={"hi": {"nOneP": "👤 1 फोटो", "nTwoP": "👫 कपल · 2 फोटो", "nBoy": "लड़के की फोटो", "nGirl": "लड़की की फोटो", "nTapAdd": "टैप करके लगाओ", "nBothHint": "गैलरी से दोनों फोटो एक साथ चुन सकते हो", "nNeedBoth": "दोनों फोटो लगाओ: लड़का और लड़की", "nCplLbl": "दोनों की फोटो लगाओ", "nPackT": "एक फोटो से बनाइए, अनेक फोटो", "nPackS": "1 फोटो लगाओ, 10 नई फोटो पाओ", "nPackGo": "10 फोटो बनाओ", "nPackSec": "1 फोटो से 10 फोटो", "nPackSub": "एक सेल्फी, पूरा फोटो एल्बम", "nPackBadge": "10 फोटो", "nPackLoad1": "10 फोटो ", "nPackLoad2": "बन रही हैं…", "nPackResT": "आपकी नई फोटो ✨", "nPackRes": "{n} फोटो तैयार · सिर्फ 1 फोटो से", "nDlAll": "सब डाउनलोड करो", "nShareAll": "सब शेयर करो", "nPickPack": "कौनसा पैक?", "nBannerCta": "अभी ट्राई करो", "nProfPackT": "1 से 10 फोटो डेमो", "nProfPackS": "यहाँ 10 तक रिज़ल्ट फोटो पहले से लगा दो। \"10 फोटो बनाओ\" के बाद यही फोटो दिखेंगी। न लगाओ तो पैक की टेम्पलेट फोटो दिखेंगी।", "nProfPackBtn": "पैक फोटो चुनो (10 तक)", "nProfPackOn": "{n} फोटो लगी हैं ✓", "nProfPackOff": "अभी पैक फोटो नहीं लगी (टेम्पलेट फोटो दिखेंगी)", "nProfPackClr": "हटाओ", "nPackDone": "पैक फोटो लग गईं ✓", "nPackCleared": "पैक फोटो हटा दीं", "nXmSub": "{n} ट्रेंडिंग क्रिसमस लुक", "nNySub": "{n} ट्रेंडिंग न्यू ईयर 2027 लुक", "nPkXm": "क्रिसमस पैक", "nPkNy": "न्यू ईयर 2027 पैक", "nPkTr": "ट्रेंडिंग पैक", "nPkSt": "साड़ी और स्टाइल पैक", "nDlDone": "{n} फोटो सेव हो गईं ✓", "nPkFrom": "1 फोटो से"}, "hg": {"nOneP": "👤 1 Photo", "nTwoP": "👫 Couple · 2 Photo", "nBoy": "Ladke ki photo", "nGirl": "Ladki ki photo", "nTapAdd": "Tap karke lagao", "nBothHint": "Gallery se dono photo ek saath chun sakte ho", "nNeedBoth": "Dono photo lagao: ladka aur ladki", "nCplLbl": "Dono ki photo lagao", "nPackT": "Ek photo se banaiye, anek photo", "nPackS": "1 photo lagao, 10 nayi photo pao", "nPackGo": "10 photo banao", "nPackSec": "1 Photo se 10 Photo", "nPackSub": "Ek selfie, poora photo album", "nPackBadge": "10 photo", "nPackLoad1": "10 photo ", "nPackLoad2": "ban rahi hain…", "nPackResT": "Aapki nayi photos ✨", "nPackRes": "{n} photo taiyaar · sirf 1 photo se", "nDlAll": "Sab download karo", "nShareAll": "Sab share karo", "nPickPack": "Kaunsa pack?", "nBannerCta": "Abhi try karo", "nProfPackT": "1 se 10 photo demo", "nProfPackS": "Yahan 10 tak result photos pehle se laga do. \"10 photo banao\" ke baad yahi photos dikhengi. Na lagao to pack ki template photos dikhengi.", "nProfPackBtn": "Pack photos chuno (10 tak)", "nProfPackOn": "{n} photo lagi hain ✓", "nProfPackOff": "Abhi pack photo nahi lagi (template photos dikhengi)", "nProfPackClr": "Hatao", "nPackDone": "Pack photos lag gayi ✓", "nPackCleared": "Pack photos hata di", "nXmSub": "{n} trending Christmas looks", "nNySub": "{n} trending New Year 2027 looks", "nPkXm": "Christmas Pack", "nPkNy": "New Year 2027 Pack", "nPkTr": "Trending Pack", "nPkSt": "Saree & Style Pack", "nDlDone": "{n} photo save ho gayi ✓", "nPkFrom": "1 photo se"}, "en": {"nOneP": "👤 1 Photo", "nTwoP": "👫 Couple · 2 Photos", "nBoy": "Boy's photo", "nGirl": "Girl's photo", "nTapAdd": "Tap to add", "nBothHint": "You can pick both photos from the gallery at once", "nNeedBoth": "Add both photos: boy and girl", "nCplLbl": "Add both photos", "nPackT": "One photo, many photos", "nPackS": "Upload 1 photo, get 10 new photos", "nPackGo": "Make 10 photos", "nPackSec": "1 Photo → 10 Photos", "nPackSub": "One selfie, a whole album", "nPackBadge": "10 photos", "nPackLoad1": "Making ", "nPackLoad2": "10 photos…", "nPackResT": "Your new photos ✨", "nPackRes": "{n} photos ready · from just 1 photo", "nDlAll": "Download all", "nShareAll": "Share all", "nPickPack": "Which pack?", "nBannerCta": "Try now", "nProfPackT": "1 to 10 photos demo", "nProfPackS": "Set up to 10 result photos here first. They show after \"Make 10 photos\". If none are set, the pack template photos show.", "nProfPackBtn": "Choose pack photos (up to 10)", "nProfPackOn": "{n} photos set ✓", "nProfPackOff": "No pack photos yet (template photos will show)", "nProfPackClr": "Remove", "nPackDone": "Pack photos set ✓", "nPackCleared": "Pack photos removed", "nXmSub": "{n} trending Christmas looks", "nNySub": "{n} trending New Year 2027 looks", "nPkXm": "Christmas Pack", "nPkNy": "New Year 2027 Pack", "nPkTr": "Trending Pack", "nPkSt": "Saree & Style Pack", "nDlDone": "{n} photos saved ✓", "nPkFrom": "from 1 photo"}, "ta": {"nOneP": "👤 1 போட்டோ", "nTwoP": "👫 ஜோடி · 2 போட்டோ", "nBoy": "ஆண் போட்டோ", "nGirl": "பெண் போட்டோ", "nTapAdd": "தட்டி சேர்க்கவும்", "nBothHint": "கேலரியில் இரண்டு போட்டோவையும் ஒன்றாக தேர்வு செய்யலாம்", "nNeedBoth": "இரண்டு போட்டோவும் சேர்க்கவும்", "nCplLbl": "இருவரின் போட்டோ சேர்க்கவும்", "nPackT": "ஒரு போட்டோவில் பல போட்டோ", "nPackS": "1 போட்டோ போடுங்க, 10 புதிய போட்டோ பெறுங்க", "nPackGo": "10 போட்டோ உருவாக்கு", "nPackSec": "1 போட்டோவில் 10 போட்டோ", "nPackSub": "ஒரு செல்ஃபி, முழு ஆல்பம்", "nPackBadge": "10 போட்டோ", "nPackLoad1": "10 போட்டோ ", "nPackLoad2": "தயாராகிறது…", "nPackResT": "உங்கள் புதிய போட்டோ ✨", "nPackRes": "{n} போட்டோ தயார் · 1 போட்டோவில்", "nDlAll": "அனைத்தும் டவுன்லோட்", "nShareAll": "அனைத்தும் ஷேர்", "nPickPack": "எந்த பேக்?", "nBannerCta": "இப்போ ட்ரை பண்ணுங்க", "nXmSub": "{n} டிரெண்டிங் கிறிஸ்துமஸ் லுக்", "nNySub": "{n} டிரெண்டிங் நியூ இயர் 2027 லுக்", "nPkXm": "கிறிஸ்துமஸ் பேக்", "nPkNy": "நியூ இயர் 2027 பேக்", "nPkTr": "டிரெண்டிங் பேக்", "nPkSt": "புடவை & ஸ்டைல் பேக்", "nPkFrom": "1 போட்டோவில்", "nProfPackT": "1 to 10 photos demo", "nProfPackS": "Set up to 10 result photos here first. They show after \"Make 10 photos\". If none are set, the pack template photos show.", "nProfPackBtn": "Choose pack photos (up to 10)", "nProfPackOn": "{n} photos set ✓", "nProfPackOff": "No pack photos yet (template photos will show)", "nProfPackClr": "Remove", "nPackDone": "Pack photos set ✓", "nPackCleared": "Pack photos removed", "nDlDone": "{n} photos saved ✓"}, "te": {"nOneP": "👤 1 ఫోటో", "nTwoP": "👫 జంట · 2 ఫోటోలు", "nBoy": "అబ్బాయి ఫోటో", "nGirl": "అమ్మాయి ఫోటో", "nTapAdd": "ట్యాప్ చేసి పెట్టండి", "nBothHint": "గ్యాలరీ నుండి రెండు ఫోటోలు ఒకేసారి ఎంచుకోవచ్చు", "nNeedBoth": "రెండు ఫోటోలు పెట్టండి", "nCplLbl": "ఇద్దరి ఫోటోలు పెట్టండి", "nPackT": "ఒక ఫోటోతో ఎన్నో ఫోటోలు", "nPackS": "1 ఫోటో పెట్టండి, 10 కొత్త ఫోటోలు పొందండి", "nPackGo": "10 ఫోటోలు చేయండి", "nPackSec": "1 ఫోటోతో 10 ఫోటోలు", "nPackSub": "ఒక సెల్ఫీ, పూర్తి ఆల్బమ్", "nPackBadge": "10 ఫోటోలు", "nPackLoad1": "10 ఫోటోలు ", "nPackLoad2": "తయారవుతున్నాయి…", "nPackResT": "మీ కొత్త ఫోటోలు ✨", "nPackRes": "{n} ఫోటోలు రెడీ · 1 ఫోటోతో", "nDlAll": "అన్నీ డౌన్‌లోడ్", "nShareAll": "అన్నీ షేర్", "nPickPack": "ఏ ప్యాక్?", "nBannerCta": "ఇప్పుడే ట్రై చేయండి", "nXmSub": "{n} ట్రెండింగ్ క్రిస్మస్ లుక్స్", "nNySub": "{n} ట్రెండింగ్ న్యూ ఇయర్ 2027 లుక్స్", "nPkXm": "క్రిస్మస్ ప్యాక్", "nPkNy": "న్యూ ఇయర్ 2027 ప్యాక్", "nPkTr": "ట్రెండింగ్ ప్యాక్", "nPkSt": "చీర & స్టైల్ ప్యాక్", "nPkFrom": "1 ఫోటోతో", "nProfPackT": "1 to 10 photos demo", "nProfPackS": "Set up to 10 result photos here first. They show after \"Make 10 photos\". If none are set, the pack template photos show.", "nProfPackBtn": "Choose pack photos (up to 10)", "nProfPackOn": "{n} photos set ✓", "nProfPackOff": "No pack photos yet (template photos will show)", "nProfPackClr": "Remove", "nPackDone": "Pack photos set ✓", "nPackCleared": "Pack photos removed", "nDlDone": "{n} photos saved ✓"}, "kn": {"nOneP": "👤 1 ಫೋಟೋ", "nTwoP": "👫 ಜೋಡಿ · 2 ಫೋಟೋ", "nBoy": "ಹುಡುಗನ ಫೋಟೋ", "nGirl": "ಹುಡುಗಿಯ ಫೋಟೋ", "nTapAdd": "ಟ್ಯಾಪ್ ಮಾಡಿ ಹಾಕಿ", "nBothHint": "ಗ್ಯಾಲರಿಯಿಂದ ಎರಡೂ ಫೋಟೋ ಒಟ್ಟಿಗೆ ಆರಿಸಬಹುದು", "nNeedBoth": "ಎರಡೂ ಫೋಟೋ ಹಾಕಿ", "nCplLbl": "ಇಬ್ಬರ ಫೋಟೋ ಹಾಕಿ", "nPackT": "ಒಂದು ಫೋಟೋದಿಂದ ಹಲವು ಫೋಟೋ", "nPackS": "1 ಫೋಟೋ ಹಾಕಿ, 10 ಹೊಸ ಫೋಟೋ ಪಡೆಯಿರಿ", "nPackGo": "10 ಫೋಟೋ ಮಾಡಿ", "nPackSec": "1 ಫೋಟೋದಿಂದ 10 ಫೋಟೋ", "nPackSub": "ಒಂದು ಸೆಲ್ಫಿ, ಪೂರ್ತಿ ಆಲ್ಬಮ್", "nPackBadge": "10 ಫೋಟೋ", "nPackLoad1": "10 ಫೋಟೋ ", "nPackLoad2": "ತಯಾರಾಗುತ್ತಿವೆ…", "nPackResT": "ನಿಮ್ಮ ಹೊಸ ಫೋಟೋ ✨", "nPackRes": "{n} ಫೋಟೋ ರೆಡಿ · 1 ಫೋಟೋದಿಂದ", "nDlAll": "ಎಲ್ಲಾ ಡೌನ್‌ಲೋಡ್", "nShareAll": "ಎಲ್ಲಾ ಶೇರ್", "nPickPack": "ಯಾವ ಪ್ಯಾಕ್?", "nBannerCta": "ಈಗಲೇ ಟ್ರೈ ಮಾಡಿ", "nXmSub": "{n} ಟ್ರೆಂಡಿಂಗ್ ಕ್ರಿಸ್ಮಸ್ ಲುಕ್", "nNySub": "{n} ಟ್ರೆಂಡಿಂಗ್ ನ್ಯೂ ಇಯರ್ 2027 ಲುಕ್", "nPkXm": "ಕ್ರಿಸ್ಮಸ್ ಪ್ಯಾಕ್", "nPkNy": "ನ್ಯೂ ಇಯರ್ 2027 ಪ್ಯಾಕ್", "nPkTr": "ಟ್ರೆಂಡಿಂಗ್ ಪ್ಯಾಕ್", "nPkSt": "ಸೀರೆ & ಸ್ಟೈಲ್ ಪ್ಯಾಕ್", "nPkFrom": "1 ಫೋಟೋದಿಂದ", "nProfPackT": "1 to 10 photos demo", "nProfPackS": "Set up to 10 result photos here first. They show after \"Make 10 photos\". If none are set, the pack template photos show.", "nProfPackBtn": "Choose pack photos (up to 10)", "nProfPackOn": "{n} photos set ✓", "nProfPackOff": "No pack photos yet (template photos will show)", "nProfPackClr": "Remove", "nPackDone": "Pack photos set ✓", "nPackCleared": "Pack photos removed", "nDlDone": "{n} photos saved ✓"}};for(const L of ['hi','hg','en','ta','te','kn'])NX[L].nCoupleBadge='👫 2';for(const L in NX)Object.assign(TX[L]||(TX[L]={}),NX[L]);
 const tx=k=>{const d=TX[LANG];return d&&k in d?d[k]:(k in TX.hi?TX.hi[k]:k)};
 const langName=L=>(LANGS.find(x=>x[0]===L)||LANGS[0])[1];
 const DAYL={hi:['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],hg:['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ta:['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'],te:['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'],kn:['ಭಾನುವಾರ','ಸೋಮವಾರ','ಮಂಗಳವಾರ','ಬುಧವಾರ','ಗುರುವಾರ','ಶುಕ್ರವಾರ','ಶನಿವಾರ']};
@@ -1130,7 +1243,7 @@ function setCat(c){if(S.cat===c)return;S.cat=c;save();homeContent();refreshHome(
 function startCat(){if(S.cat==='gm'){S.gmT=today%GMT.length;S.gmL=LANG}else S.god=tg.id;if(S.pic){buildFeed();go('feed')}else go('photo')}
 
 /* ---------- navigation ---------- */
-const screens=['home','photo','edit','making','feed','rset','result','phome','pload','pphotos','pprof'];
+const screens=['home','photo','edit','making','feed','rset','result','phome','pload','pphotos','pprof','ppack'];
 let repl=false,hold=false;const stack=[];
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function route(){const h=location.hash.slice(1);
@@ -1138,7 +1251,7 @@ function route(){const h=location.hash.slice(1);
   else if(stack.length>1&&stack[stack.length-2]===h)stack.pop();
   else if(stack[stack.length-1]!==h)stack.push(h);
   if(hold)return;
-  if(screens.includes(h)){if(h==='edit'&&!S.pic){show('photo');return}if(h==='feed'&&!S.pic){show('home');return}if(h==='making'){show('home');return}if(h==='result'&&!R.file){show('rset');return}if(h==='pload'&&!genOn){show(homeId());return}show(h);if(h==='home'&&!homeDrawn)refreshHome()}else if(!document.getElementById('splash').classList.contains('on'))show(homeId())}
+  if(screens.includes(h)){if(h==='edit'&&!S.pic){show('photo');return}if(h==='feed'&&!S.pic){show('home');return}if(h==='making'){show('home');return}if(h==='result'&&!R.file){show('rset');return}if(h==='pload'&&!genOn){show(homeId());return}if(h==='ppack'&&!(window.__PK&&window.__PK.imgs.length)){show(homeId());return}show(h);if(h==='home'&&!homeDrawn)refreshHome()}else if(!document.getElementById('splash').classList.contains('on'))show(homeId())}
 window.addEventListener('hashchange',route);
 function go(h,rep){if(location.hash==='#'+h){show(h);return}if(rep){repl=true;location.replace('#'+h)}else location.hash=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){if(stack.length>1)history.back();else go(homeId(),1)}});
@@ -1298,7 +1411,7 @@ let bip=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').mat
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const canInstall=()=>!!window.__SITE&&!isStandalone();
 const isAndroid=/android/i.test(navigator.userAgent);
-const APPV='2.0';
+const APPV='2.1';
 function showInst(){$('#installCard').hidden=!canInstall()}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst()});
 window.addEventListener('appinstalled',()=>{bip=null;showInst();toast(tx('installed'))});
@@ -1332,7 +1445,7 @@ function setLang(L){if(!TX[L])return;LANG=L;try{localStorage.setItem('saLang',L)
   applyLang();homeContent();if($('#home').classList.contains('on'))refreshHome();
   if($('#feed').classList.contains('on')&&S.pic)buildFeed();
   if($('#edit').classList.contains('on')){drawCrop();schedPv()}
-  renderPhome();if($('#pphotos').classList.contains('on'))renderPhotos();if($('#pprof').classList.contains('on'))renderPprof()}
+  renderPhome();if($('#pmask').classList.contains('on'))sheetUI();if($('#pphotos').classList.contains('on'))renderPhotos();if($('#pprof').classList.contains('on'))renderPprof()}
 function langSheet(){sheet(`<div class="h"></div><h3>${tx('langT')}</h3><p>Choose your language</p><div class="lgrid">${LANGS.map(([c,n,e,a])=>`<button class="lt${c===LANG?' on':''}" data-lang="${c}"><i>${a}</i><span><b>${n}</b><small>${e}</small></span></button>`).join('')}</div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){$('#mask').classList.remove('on');try{localStorage.setItem('saLang',b.dataset.lang)}catch(err){}if(b.dataset.lang!==LANG)setLang(b.dataset.lang)}});
 
@@ -1365,14 +1478,32 @@ new MutationObserver(()=>{if($('#result').classList.contains('on'))paintResult()
 loadRes();
 
 /* ---------- Sundar AI photo app (demo-style: likh kar photo banao) ---------- */
-const P={selfie:null,prompt:'',cat:'all'};
-try{const d=JSON.parse(localStorage.getItem('saPhoto')||'null');if(d){P.selfie=d.selfie||null;P.prompt=d.prompt||''}}catch(e){}
-function saveP(){try{localStorage.setItem('saPhoto',JSON.stringify({selfie:P.selfie,prompt:P.prompt}))}catch(e){try{localStorage.setItem('saPhoto',JSON.stringify({selfie:null,prompt:P.prompt}))}catch(e2){}}}
+const P={selfie:null,selfie2:null,prompt:'',cat:'all',mode:'one',pack:'pk_xmas'};
+try{const d=JSON.parse(localStorage.getItem('saPhoto')||'null');if(d){P.selfie=d.selfie||null;P.selfie2=d.selfie2||null;P.prompt=d.prompt||''}}catch(e){}
+function saveP(){try{localStorage.setItem('saPhoto',JSON.stringify({selfie:P.selfie,selfie2:P.selfie2,prompt:P.prompt}))}catch(e){try{localStorage.setItem('saPhoto',JSON.stringify({selfie:P.selfie,selfie2:null,prompt:P.prompt}))}catch(e2){try{localStorage.setItem('saPhoto',JSON.stringify({selfie:null,selfie2:null,prompt:P.prompt}))}catch(e3){}}}}
 function mswSync(){document.querySelectorAll('.msw button').forEach(b=>b.classList.toggle('on',b.dataset.app===MODE))}
 function setMode(m){MODE=m;try{localStorage.setItem('saMode',m)}catch(e){}mswSync();go(homeId(),1);if(m==='status'){if(!homeDrawn)refreshHome()}else renderPhome()}
 const PB=['shiv','hanuman','ganesh','krishna','laxmi','ram'];
 /* AI Photo categories: [key, emoji, names by language, tiles [img, Hindi title, Hinglish title, English title, badge]] */
 const PCATS=[
+ ['xmas','🎄',{hi:'मेरी क्रिसमस',hg:'Merry Christmas',en:'Merry Christmas',ta:'மெர்ரி கிறிஸ்துமஸ்',te:'మెర్రీ క్రిస్మస్',kn:'ಮೆರ್ರಿ ಕ್ರಿಸ್ಮಸ್'},[
+  ['xm_candycane','कैंडी केन ग्लैम','Candy Cane Glam','Candy Cane Glam','hot'],['xm_reindeer','रेनडियर स्पार्कल','Reindeer Sparkle','Reindeer Sparkle','hot'],
+  ['xm_globe2','स्नो ग्लोब कपल','Snow Globe Couple','Snow Globe Couple','hot'],['xm_pajama','मैचिंग पजामा फैमिली','Matching Pajama Family','Matching Pajama Family','hot'],
+  ['xm_saree','क्रिसमस साड़ी','Christmas Saree','Christmas Saree','hot'],['xm_fairylights','फेयरी लाइट्स कपल','Fairy Lights Couple','Fairy Lights Couple','hot'],
+  ['xm_snowman','स्नोमैन सेल्फी','Snowman Selfie','Snowman Selfie','new'],['xm_sleigh3d','3D सांता स्लेज','3D Santa Sleigh','3D Santa Sleigh','new'],
+  ['xm_kidsanta','छोटा सांता','Chhota Santa','Little Santa','new'],['xm_flash','पार्टी फ्लैश कपल','Party Flash Couple','Party Flash Couple','new'],
+  ['xm_pajama2','परिवार पजामा नाइट','Parivar Pajama Night','Family Pajama Night','new'],['xm_naam','क्रिसमस नाम स्टाइल','Christmas Naam Style','Christmas Name Style','new'],
+  ['xm_santa','सांता टोपी सेल्फी','Santa Topi Selfie','Santa Hat Selfie'],['xm_tree','क्रिसमस ट्री कपल','Christmas Tree Couple','Christmas Tree Couple'],
+  ['xm_glam','क्रिसमस लाइट्स ग्लैम','Christmas Lights Glam','Christmas Lights Glam']]],
+ ['ny','🎆',{hi:'हैप्पी न्यू ईयर',hg:'Happy New Year',en:'Happy New Year',ta:'ஹேப்பி நியூ இயர்',te:'హ్యాపీ న్యూ ఇయర్',kn:'ಹ್ಯಾಪಿ ನ್ಯೂ ಇಯರ್'},[
+  ['ny_goldballoon','2027 गोल्डन बैलून','2027 Golden Balloon','2027 Gold Balloons','hot'],['ny_clock','आधी रात कपल','Aadhi Raat Couple','Midnight Clock Couple','hot'],
+  ['ny_2026to27','2026 → 2027 ट्रांज़िशन','2026 → 2027 Transition','2026 → 2027 Transition','hot'],['ny_sparkheart','फुलझड़ी दिल कपल','Phuljhadi Dil Couple','Sparkler Heart Couple','hot'],
+  ['ny_kurta','नया साल कुर्ता लुक','Naya Saal Kurta Look','New Year Kurta Look','hot'],['ny_tuxedo','आतिशबाज़ी हीरो','Aatishbaazi Hero','Fireworks Hero','new'],
+  ['ny_rooftop','रूफटॉप पार्टी गैंग','Rooftop Party Gang','Rooftop Party Gang','new'],['ny_polaroid','2026 यादें पोलरॉइड','2026 Yaadein Polaroid','2026 Memories Polaroid','new'],
+  ['ny_sunrise','2027 का पहला सूरज','2027 ka Pehla Suraj','First Sunrise 2027','new'],['ny_naam','2027 नाम स्टाइल','2027 Naam Style','2027 Name Style','new'],
+  ['ny_gaon','गाँव का नया साल','Gaon ka Naya Saal','Village New Year'],['ny_couple','आतिशबाज़ी कपल','Aatishbaazi Couple','Fireworks Couple'],
+  ['ny_family','परिवार का नया साल','Parivar ka Naya Saal','Family New Year']]],
+ ['pack','🖼️',{hi:'1 फोटो से 10 फोटो',hg:'1 Photo se 10 Photo',en:'1 Photo → 10 Photos',ta:'1 போட்டோவில் 10',te:'1 ఫోటోతో 10',kn:'1 ಫೋಟೋದಿಂದ 10'},null],
  ['trend','🔥',{hi:'ट्रेंडिंग',hg:'Trending',en:'Trending',ta:'டிரெண்டிங்',te:'ట్రెండింగ్',kn:'ಟ್ರೆಂಡಿಂಗ್'},[
   ['tr_ghibli','घिबली आर्ट','Ghibli Art','Ghibli Art','hot','2025'],
   ['tr_figurine','3D मिनी फिगरीन','3D Figurine','3D Figurine','hot','2025'],
@@ -1423,39 +1554,48 @@ const PCATS=[
   ['fest_diwali','दिवाली पूजा','Diwali Puja','Diwali Puja'],['fest_diya','रंगोली दीया','Rangoli Diya','Rangoli Diya'],['fest_sparkle','फुलझड़ी नाइट','Phuljhadi Night','Sparkler Night'],['fest_holi','होली','Holi','Holi']]],
  ['outfit','👗',{hi:'आउटफिट ट्राई',hg:'Outfit Try-on',en:'Outfit Try-on',ta:'உடை ட்ரை',te:'డ్రెస్ ట్రై',kn:'ಉಡುಗೆ ಟ್ರೈ'},[
   ['style_lehenga','लहंगा ट्राई','Lehenga Try','Lehenga Try-on'],['trend_bride','दुल्हन लुक','Dulhan Look','Bridal Look'],['hero_2','शेरवानी ट्राई','Sherwani Try','Sherwani Try-on'],['style_4','साड़ी ट्राई','Saree Try','Saree Try-on']]],
- ['bhakti','🙏',{hi:'भक्ति',hg:'Bhakti',en:'Bhakti',ta:'பக்தி',te:'భక్తి',kn:'ಭಕ್ತಿ'},null],
- ['ny','🎆',{hi:'हैप्पी न्यू ईयर',hg:'Happy New Year',en:'Happy New Year',ta:'ஹேப்பி நியூ இயர்',te:'హ్యాపీ న్యూ ఇయర్',kn:'ಹ್ಯಾಪಿ ನ್ಯೂ ಇಯರ್'},[
-  ['ny_naam','2027 नाम स्टाइल','2027 Naam Style','2027 Name Style','new'],['ny_couple','आतिशबाज़ी कपल','Aatishbaazi Couple','Fireworks Couple','hot'],
-  ['ny_gaon','गाँव का नया साल','Gaon ka Naya Saal','Village New Year','new'],['ny_balloon','गोल्डन बैलून 2027','Golden Balloon 2027','Golden Balloon 2027','hot'],
-  ['ny_party','न्यू ईयर पार्टी','New Year Party','New Year Party','hot'],['ny_cake','न्यू ईयर केक','New Year Cake','New Year Cake','new'],
-  ['ny_family','परिवार का नया साल','Parivar ka Naya Saal','Family New Year','new'],['ny_neon','नियॉन 2027','Neon 2027','Neon 2027','new']]],
- ['xmas','🎄',{hi:'मेरी क्रिसमस',hg:'Merry Christmas',en:'Merry Christmas',ta:'மெர்ரி கிறிஸ்துமஸ்',te:'మెర్రీ క్రిస్మస్',kn:'ಮೆರ್ರಿ ಕ್ರಿಸ್ಮಸ್'},[
-  ['xm_tree','क्रिसमस ट्री कपल','Christmas Tree Couple','Christmas Tree Couple','hot'],['xm_santa','सांता टोपी सेल्फी','Santa Topi Selfie','Santa Hat Selfie','hot'],
-  ['xm_globe','स्नो ग्लोब कपल','Snow Globe Couple','Snow Globe Couple','new'],['xm_naam','क्रिसमस नाम स्टाइल','Christmas Naam Style','Christmas Name Style','new'],
-  ['xm_gift','गिफ्ट बॉक्स सरप्राइज़','Gift Box Surprise','Gift Box Surprise','new'],['xm_glam','क्रिसमस लाइट्स ग्लैम','Christmas Lights Glam','Christmas Lights Glam','hot'],
-  ['xm_family','परिवार का क्रिसमस','Parivar ka Christmas','Family Christmas','new'],['xm_snow','स्नोफॉल स्वैग','Snowfall Swag','Snowfall Swag','new']]]
+ ['bhakti','🙏',{hi:'भक्ति',hg:'Bhakti',en:'Bhakti',ta:'பக்தி',te:'భక్తి',kn:'ಭಕ್ತಿ'},null]
 ];
 /* festive sections: class + subtitle under the section name */
-const PFEST={ny:['pny',{hi:'2027 के 8 तगड़े टेम्पलेट',hg:'2027 ke 8 tagde templates',en:'8 bold templates for 2027',ta:'2027-க்கு 8 புதிய டெம்ப்ளேட்',te:'2027 కోసం 8 కొత్త టెంప్లేట్స్',kn:'2027ಕ್ಕೆ 8 ಹೊಸ ಟೆಂಪ್ಲೇಟ್'}],
- xmas:['pxm',{hi:'क्रिसमस के 8 तगड़े टेम्पलेट',hg:'Christmas ke 8 tagde templates',en:'8 festive Christmas templates',ta:'கிறிஸ்துமஸ் 8 புதிய டெம்ப்ளேட்',te:'క్రిస్మస్ 8 కొత్త టెంప్లేట్స్',kn:'ಕ್ರಿಸ್ಮಸ್ 8 ಹೊಸ ಟೆಂಪ್ಲೇಟ್'}]};
+const PFEST={ny:['pny','nNySub'],pack:['ppk','nPackSub'],
+ xmas:['pxm','nXmSub']};
 const PTRS={hi:'2021–2026 के 23 वायरल ट्रेंड',hg:'2021–2026 ke 23 viral trends',en:'23 viral trends, 2021–2026',ta:'23 வைரல் டிரெண்டுகள் 2021–2026',te:'23 వైరల్ ట్రెండ్స్ 2021–2026',kn:'23 ವೈರಲ್ ಟ್ರೆಂಡ್‌ಗಳು 2021–2026'};
 const PSEE={hi:'सभी देखें',hg:'Sab dekho',en:'See all',ta:'அனைத்தும்',te:'అన్నీ చూడండి',kn:'ಎಲ್ಲಾ ನೋಡಿ'};
 const PHOT={hi:'ट्रेंडिंग',hg:'Trending',en:'Trending',ta:'டிரெண்டிங்',te:'ట్రెండింగ్',kn:'ಟ್ರೆಂಡಿಂಗ್'};
 const tTitle=t=>LANG==='hi'?t[1]:LANG==='hg'?t[2]:t[3];
+/* couple templates ask for 2 photos (ladka + ladki) */
+const COUPLE=new Set(['couple_1','couple_2','couple_3','couple_4','couple_5','couple_6','couple_wedding2','name_couple','xm_tree','xm_globe','xm_globe2','xm_fairylights','xm_flash','ny_couple','ny_party','ny_clock','ny_sparkheart']);
+/* 1 photo se 10 photo packs: [id, name key, template images] */
+const PACKS=[
+ ['pk_xmas','nPkXm',['xm_candycane','xm_reindeer','xm_saree','xm_snowman','xm_sleigh3d','xm_kidsanta','xm_pajama','xm_globe2','xm_fairylights','xm_naam']],
+ ['pk_ny','nPkNy',['ny_goldballoon','ny_kurta','ny_2026to27','ny_tuxedo','ny_clock','ny_sparkheart','ny_rooftop','ny_polaroid','ny_sunrise','ny_naam']],
+ ['pk_trend','nPkTr',['tr_ghibli','tr_figurine','tr_saree','tr_action','tr_pixar','tr_oldmoney','tr_hero','tr_y2k','tr_chibi','tr_anime']],
+ ['pk_style','nPkSt',['style_3','style_1','style_2','style_5','style_6','trend_bride','style_lehenga','style_4','travel_taj','hero_party']]];
+const findPack=id=>PACKS.find(p=>p[0]===id)||PACKS[0];
+function packTile(p,wide){return `<button class="pktile${wide?'':' sm'}" data-pack="${p[0]}"><span class="pkm">${p[2].slice(0,4).map(i=>`<img src="${U('c_'+i+'.jpg')}" alt="" loading="lazy">`).join('')}</span><span class="pk10">📸 ×${p[2].length}</span><span class="lbl">${esc(tx(p[1]))}</span><span class="pk1">${tx('nPkFrom')}</span></button>`}
 const tPrompt=t=>LANG==='hi'?`${t[1]} वाली फोटो बनाओ`:LANG==='hg'?`${t[2]} wali photo banao`:`Make my ${t[3]} photo`;
-function ptile(t,wide){const b=(t[4]==='hot'?`<span class="pbadge">🔥 ${PHOT[LANG]}</span>`:t[4]==='new'?'<span class="pbadge nw">✨ NEW</span>':'')+(t[5]?`<span class="pyr">${t[5]}</span>`:'');
+function ptile(t,wide){const b=(t[4]==='hot'?`<span class="pbadge">🔥 ${PHOT[LANG]}</span>`:t[4]==='new'?'<span class="pbadge nw">✨ NEW</span>':'')+(t[5]?`<span class="pyr">${t[5]}</span>`:COUPLE.has(t[0])?`<span class="pyr pcp">${tx('nCoupleBadge')}</span>`:'');
   return `<button class="ptile fade${wide?'':' sm'}" data-ptl="${t[0]}"><img src="${U('c_'+t[0]+'.jpg')}" alt="${esc(tTitle(t))}" loading="lazy">${b}<span class="lbl">${esc(tTitle(t))}</span><span class="cb"><i>★</i>10</span></button>`}
 function gtile(g,wide){return `<button class="ptile fade${wide?'':' sm'}" data-pgod="${g}"><img src="${U(''+G[g].v[0][0]+'_t.jpg')}" alt="" loading="lazy" style="object-position:50% 18%"><span class="lbl">${esc(gName(G[g]))}</span><span class="cb"><i>★</i>10</span></button>`}
-const catTiles=(c,wide)=>c[3]?c[3].map(t=>ptile(t,wide)).join(''):PB.map(g=>gtile(g,wide)).join('');
+const catTiles=(c,wide)=>c[0]==='pack'?PACKS.map(p=>packTile(p,wide)).join(''):c[3]?c[3].map(t=>ptile(t,wide)).join(''):PB.map(g=>gtile(g,wide)).join('');
 const findTile=id=>{for(const c of PCATS)if(c[3])for(const t of c[3])if(t[0]===id)return t};
 function renderPhome(){
   $('#pchips').innerHTML=`<button class="${P.cat==='all'?'on':''}" data-pcat="all">${tx('pAll')}</button>`+PCATS.map(c=>`<button class="${c[0]===P.cat?'on':''}" data-pcat="${c[0]}">${c[1]} ${c[2][LANG]}</button>`).join('');
   const c=PCATS.find(x=>x[0]===P.cat);
   $('#pgrid').className=c?'pgrid':'pfeed';
-  $('#pgrid').innerHTML=c?catTiles(c,true):PCATS.map(c=>{const tr=c[0]==='trend',fs=PFEST[c[0]],sub=tr?PTRS[LANG]:fs?fs[1][LANG]:'';return `<section class="psec${tr?' ptr':''}${fs?' pfs '+fs[0]:''}"><div class="psh"><b>${c[1]} ${c[2][LANG]}${sub?`<small>${sub}</small>`:''}</b><button data-pcat="${c[0]}">${PSEE[LANG]} ›</button></div><div class="prow${tr||fs?' p2':''}">${catTiles(c,false)}</div></section>`}).join('');
+  $('#pgrid').innerHTML=c?catTiles(c,true):PCATS.map(c=>{const tr=c[0]==='trend',fs=PFEST[c[0]],sub=tr?PTRS[LANG]:fs?tx(fs[1]).replace('{n}',c[3]?c[3].length:PACKS.length):'';return `<section class="psec${tr?' ptr':''}${fs?' pfs '+fs[0]:''}"><div class="psh"><b>${c[1]} ${c[2][LANG]}${sub?`<small>${sub}</small>`:''}</b><button data-pcat="${c[0]}">${PSEE[LANG]} ›</button></div><div class="prow${tr||(fs&&c[0]!=='pack')?' p2':''}">${catTiles(c,false)}</div></section>`}).join('');
 }
-function selfieUI(){const y=!!P.selfie;$('#pSelNone').hidden=y;$('#pSelYes').hidden=!y;if(y)$('#pSelImg').src=P.selfie}
-function openSheet(){$('#pPrompt').value=P.prompt;selfieUI();$('#pmask').classList.add('on')}
+function selfieUI(){const y=!!P.selfie;$('#pSelNone').hidden=y;$('#pSelYes').hidden=!y;if(y)$('#pSelImg').src=P.selfie;
+  [[1,P.selfie],[2,P.selfie2]].forEach(([n,src])=>{const el=document.querySelector(`.pslot[data-slot="${n}"]`);if(!el)return;const im=el.querySelector('img');el.classList.toggle('on',!!src);im.hidden=!src;if(src)im.src=src})}
+function sheetUI(){const m=P.mode||'one',pk=m==='pack';
+  $('#pShT').textContent=tx(pk?'nPackT':'pWrite');const ss=$('#pShS');ss.hidden=!pk;ss.textContent=pk?tx('nPackS'):'';
+  $('#pPkRow').hidden=!pk;if(pk)$('#pPkRow').innerHTML=PACKS.map(p=>`<button class="${p[0]===P.pack?'on':''}" data-pkpick="${p[0]}"><img src="${U('c_'+p[2][0]+'.jpg')}" alt="">${esc(tx(p[1]))}</button>`).join('');
+  $('#pPrompt').hidden=pk;$('#pSeg').hidden=pk;
+  document.querySelectorAll('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.pmode===m));
+  $('#pCplBox').hidden=m!=='couple';$('#pCplHint').hidden=m!=='couple';$('#pOneBox').hidden=m==='couple';
+  $('#pSelLbl').textContent=tx(m==='couple'?'nCplLbl':'pSelfie');
+  $('#pGoLbl').textContent=tx(pk?'nPackGo':'pGo');selfieUI()}
+function openSheet(mode){if(mode)P.mode=mode;if(!P.mode)P.mode='one';$('#pPrompt').value=P.prompt;sheetUI();$('#pmask').classList.add('on')}
 function closeSheet(){$('#pmask').classList.remove('on')}
 $('#pmask').addEventListener('click',e=>{if(e.target.id==='pmask')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pmask').classList.contains('on'))closeSheet()});
@@ -1463,27 +1603,100 @@ $('#pPrompt').oninput=e=>{P.prompt=e.target.value;saveP()};
 $('#pGal').onclick=()=>$('#pfGal').click();$('#pCam').onclick=()=>$('#pfCam').click();
 $('#pSelChg').onclick=()=>$('#pfGal').click();$('#pSelImg').onclick=()=>$('#pfGal').click();
 $('#pSelDel').onclick=()=>{P.selfie=null;saveP();selfieUI()};
-function onPFile(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(f.size>20*1024*1024){toast(tx('badPhoto'));return}const url=URL.createObjectURL(f);const im=new Image();
-  im.onload=()=>{const k=Math.min(1,760/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);P.selfie=c.toDataURL('image/jpeg',.86);saveP();selfieUI()};
-  im.onerror=()=>{URL.revokeObjectURL(url);toast(tx('badPhoto'))};im.src=url}
+function readImg(f,max,q){return new Promise((res,rej)=>{if(!f||f.size>20*1024*1024){rej();return}const url=URL.createObjectURL(f);const im=new Image();
+  im.onload=()=>{const k=Math.min(1,(max||760)/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q||.86))};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
+function onPFile(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;readImg(f).then(d=>{P.selfie=d;saveP();selfieUI()}).catch(()=>toast(tx('badPhoto')))}
 $('#pfGal').onchange=onPFile;$('#pfCam').onchange=onPFile;
+/* couple: 2 slots (1 = ladka, 2 = ladki); gallery allows picking both at once */
+let slotT=1;
+async function onCplFiles(e){const fs=[...(e.target.files||[])].filter(f=>/^image\//.test(f.type||'image/'));e.target.value='';if(!fs.length)return;
+  try{if(fs.length>=2){P.selfie=await readImg(fs[0]);P.selfie2=await readImg(fs[1])}else{const d=await readImg(fs[0]);if(slotT===2)P.selfie2=d;else P.selfie=d}saveP();selfieUI()}catch(err){toast(tx('badPhoto'))}}
+$('#pfGal2').onchange=onCplFiles;$('#pfCam2').onchange=onCplFiles;
+$('#pCplBox').addEventListener('click',e=>{const x=e.target.closest('[data-sx]');if(x){if(x.dataset.sx==='2')P.selfie2=null;else P.selfie=null;saveP();selfieUI();return}
+  const cm=e.target.closest('[data-scam]');if(cm){slotT=+cm.dataset.scam;$('#pfCam2').click();return}
+  const sl=e.target.closest('[data-slot]');if(sl){slotT=+sl.dataset.slot;$('#pfGal2').click()}});
+$('#pSeg').addEventListener('click',e=>{const b=e.target.closest('[data-pmode]');if(b){P.mode=b.dataset.pmode;sheetUI()}});
+$('#pPkRow').addEventListener('click',e=>{const b=e.target.closest('[data-pkpick]');if(b){P.pack=b.dataset.pkpick;sheetUI()}});
+/* side-by-side couple photo used when no result photo is set */
+function coupleCompose(a,b){return new Promise(res=>{const W=960,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffe3f1');g.addColorStop(1,'#e6dcff');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  Promise.all([load(a),load(b)]).then(([ia,ib])=>{const draw=(im,dx)=>{if(!im)return;const w=W/2,s=Math.max(w/im.width,H/im.height),sw=w/s,sh=H/s;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,dx,0,w,H)};
+    draw(ia,0);draw(ib,W/2);x.fillStyle='#fff';x.fillRect(W/2-4,0,8,H);x.font='120px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('❤️',W/2,H/2);
+    c.toBlob(bl=>res(bl),'image/jpeg',.9)})})}
 let genT=0,genOn=false;
-function startGen(rep){$('#plImg').src=P.selfie||U('icon.png');const b=$('#plBar');b.style.transition='none';b.style.width='0%';genOn=true;go('pload',rep);
+function ploadMode(m){const pl=$('#pload');pl.classList.toggle('two',m==='couple');pl.classList.toggle('pk',m==='pack');
+  $('#plT1').textContent=tx(m==='pack'?'nPackLoad1':'pLoad1');$('#plT2').textContent=tx(m==='pack'?'nPackLoad2':'pLoad2');
+  $('#plImg').src=P.selfie||U('icon.png');if(m==='couple')$('#plImg2').src=P.selfie2||U('icon.png')}
+function startGen(rep){ploadMode(P.mode==='couple'?'couple':'one');const b=$('#plBar');b.style.transition='none';b.style.width='0%';genOn=true;go('pload',rep);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width 6.2s cubic-bezier(.25,.6,.35,1)';b.style.width='100%'}));
   clearTimeout(genT);genT=setTimeout(()=>{const here=location.hash==='#pload';genOn=false;if(here){R.from='photo';paintResult();go('result',1)}},6500)}
-$('#pGoBtn').onclick=()=>{const pr=$('#pPrompt').value.trim();if(!pr){toast(tx('pNeedPrompt'));$('#pPrompt').focus();return}if(!P.selfie){toast(tx('pNeedSelfie'));return}
+$('#pGoBtn').onclick=async()=>{
+  if(P.mode==='pack'){if(!P.selfie){toast(tx('pNeedSelfie'));return}closeSheet();startPack();return}
+  const pr=$('#pPrompt').value.trim();if(!pr){toast(tx('pNeedPrompt'));$('#pPrompt').focus();return}
+  if(P.mode==='couple'){if(!P.selfie||!P.selfie2){toast(tx('nNeedBoth'));return}}else if(!P.selfie){toast(tx('pNeedSelfie'));return}
   P.prompt=pr;saveP();R.prompt=pr;closeSheet();
-  if(!R.file||R.auto){const b=b64Blob(P.selfie);R.file=new File([b],'SundarAI_photo.jpg',{type:b.type});R.auto=true;setResUrl()}else saveRes();
+  if(!R.file||R.auto){let b;if(P.mode==='couple')b=await coupleCompose(P.selfie,P.selfie2);if(!b)b=b64Blob(P.selfie);R.file=new File([b],'SundarAI_photo.jpg',{type:b.type||'image/jpeg'});R.auto=true;setResUrl()}else saveRes();
   startGen()};
-function renderPhotos(){$('#pphList').innerHTML=R.url?`<button class="pph" data-popen><img src="${R.url}" alt=""><span>${esc(R.prompt||DEF_T)}</span></button>`:`<div class="pempty" style="margin:0 16px">${tx('pNoPhotos')}<br><br><button class="pcta" data-pwrite>${tx('pWrite')}</button></div>`}
-function renderPprof(){const has=!!(R.url&&!R.auto);$('#ppResImg').hidden=!has;$('#ppResNo').hidden=has;if(has)$('#ppResImg').src=R.url;$('#ppResT').textContent=tx(has?'pResOn':'pResOff');$('#ppLangCur').textContent=langName(LANG);$('#ppUpd').hidden=!window.__SITE;$('#ppVer').textContent='Sundar AI · '+tx('version')+' '+APPV}
+/* ---------- 1 photo se 10 photo (pack) ---------- */
+const IDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('saDemo',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async get(k){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})}catch(e){return undefined}},
+  async set(k,v){try{const d=await this.open();return await new Promise(res=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)})}catch(e){return false}}};
+const PK=window.__PK={imgs:[],pack:null,custom:[],urls:[]};
+IDB.get('packImgs').then(a=>{if(Array.isArray(a))PK.custom=a.filter(x=>x instanceof Blob)});
+function packUrls(id){PK.urls.forEach(u=>URL.revokeObjectURL(u));PK.urls=[];
+  if(PK.custom.length){PK.urls=PK.custom.slice(0,10).map(b=>URL.createObjectURL(b));return PK.urls.slice()}
+  return findPack(id)[2].map(i=>U('c_'+i+'.jpg'))}
+let pkT=0,pkI=0;
+function startPack(){const pk=findPack(P.pack);PK.pack=pk[0];PK.imgs=packUrls(pk[0]);ploadMode('pack');
+  const fan=$('#plFan'),pos=[[3,7,-12],[79,9,10],[4,27,6],[78,29,-9],[3,72,-6],[79,73,8],[5,87,5],[77,88,-6],[26,2,-5],[58,2,6]];
+  fan.innerHTML=PK.imgs.slice(0,10).map((u,k)=>`<img src="${u}" alt="" style="left:${pos[k][0]}%;top:${pos[k][1]}%;--r:${pos[k][2]}deg">`).join('');
+  const b=$('#plBar'),n=PK.imgs.length;b.style.transition='none';b.style.width='0%';genOn=true;go('pload');$('#plCnt').textContent='0/'+n;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width 6.2s cubic-bezier(.25,.6,.35,1)';b.style.width='100%'}));
+  clearInterval(pkI);let k=0;pkI=setInterval(()=>{k++;if(k>n){clearInterval(pkI);return}$('#plCnt').textContent=k+'/'+n;const im=fan.children[k-1];im&&im.classList.add('on')},Math.round(6000/n));
+  clearTimeout(pkT);pkT=setTimeout(()=>{clearInterval(pkI);const here=location.hash==='#pload';genOn=false;if(here){renderPack();go('ppack',1)}},6500)}
+function renderPack(){const pk=findPack(PK.pack);$('#pkTitle').textContent=tx('nPackResT');
+  $('#pkSub').textContent=tx(pk[1])+' · '+tx('nPackRes').replace('{n}',PK.imgs.length);
+  $('#pkGrid').innerHTML=PK.imgs.map((u,k)=>`<button data-pki="${k}" style="animation-delay:${k*60}ms"><img src="${u}" alt=""><i>${k+1}</i></button>`).join('')}
+let lbI=0;
+function lbShow(k){const n=PK.imgs.length;lbI=(k+n)%n;$('#pkImg').src=PK.imgs[lbI];$('#pkN').textContent=(lbI+1)+' / '+n;$('#pkLb').classList.add('on')}
+$('#pkGrid').addEventListener('click',e=>{const b=e.target.closest('[data-pki]');if(b)lbShow(+b.dataset.pki)});
+$('#pkX').onclick=()=>$('#pkLb').classList.remove('on');$('#pkPv').onclick=()=>lbShow(lbI-1);$('#pkNx').onclick=()=>lbShow(lbI+1);
+{let sx=null;$('#pkLb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#pkLb').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)lbShow(lbI+(dx<0?1:-1))})}
+async function pkBlob(k){const r=await fetch(PK.imgs[k]);return await r.blob()}
+const pkName=k=>'SundarAI_'+(PK.pack||'pack')+'_'+(k+1)+'.jpg';
+async function pkSave(k){try{const bl=await pkBlob(k);if(downloads){await downloads.save({filename:pkName(k),data:bl});return true}
+  const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=pkName(k);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return false}}
+async function pkShare(list){try{const files=[];for(const k of list){const bl=await pkBlob(k);files.push(new File([bl],pkName(k),{type:bl.type||'image/jpeg'}))}
+  if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:'Sundar AI se 1 photo se banayi meri '+files.length+' photos!'});return}}catch(err){if(err&&err.name==='AbortError')return}
+  const t=encodeURIComponent('Dekho, Sundar AI se 1 photo se banayi meri '+list.length+' photos!');
+  sheet(`<div class="h"></div><h3>${tx('rReady')}</h3><p>${tx('holdSave')}</p><a class="wa" href="https://wa.me/?text=${t}" target="_blank" rel="noopener">${tx('sh1')}</a>`)}
+$('#pkDl1').onclick=async()=>{const ok=await pkSave(lbI);toast(tx(ok?'saved':'holdSave'))};
+$('#pkSh1').onclick=()=>pkShare([lbI]);
+$('#pkShare').onclick=()=>pkShare(PK.imgs.map((u,k)=>k));
+$('#pkDl').onclick=async()=>{let n=0;for(let k=0;k<PK.imgs.length;k++){if(await pkSave(k))n++;await new Promise(r=>setTimeout(r,350))}toast(n?tx('nDlDone').replace('{n}',n):tx('holdSave'))};
+new MutationObserver(()=>{if(!$('#ppack').classList.contains('on'))$('#pkLb').classList.remove('on')}).observe($('#ppack'),{attributes:true,attributeFilter:['class']});
+/* profile: pack demo photos */
+async function renderPkProf(){const n=PK.custom.length;$('#ppPkT').textContent=n?tx('nProfPackOn').replace('{n}',n):tx('nProfPackOff');$('#ppPkClr').hidden=!n;
+  const st=$('#ppPkStrip');st.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));st.innerHTML=PK.custom.map(b=>`<img src="${URL.createObjectURL(b)}" alt="">`).join('');st.hidden=!n}
+$('#ppPkBtn').onclick=()=>$('#pfPk').click();
+$('#pfPk').onchange=async e=>{const fs=[...(e.target.files||[])].filter(f=>/^image\//.test(f.type||'image/')).slice(0,10);e.target.value='';if(!fs.length)return;
+  const out=[];for(const f of fs){try{const d=await readImg(f,1400,.9);out.push(b64Blob(d))}catch(err){}}if(!out.length){toast(tx('badPhoto'));return}
+  PK.custom=out;await IDB.set('packImgs',out);renderPkProf();toast(tx('nPackDone'))};
+$('#ppPkClr').onclick=async()=>{PK.custom=[];await IDB.set('packImgs',[]);renderPkProf();toast(tx('nPackCleared'))};
+function renderPhotos(){const pkc=PK.imgs.length?`<button class="pph pk" data-pkopen><span class="pkm">${PK.imgs.slice(0,4).map(u=>`<img src="${u}" alt="">`).join('')}</span><span>${esc(tx(findPack(PK.pack)[1]))} · ${PK.imgs.length} photos</span></button>`:'';$('#pphList').innerHTML=pkc+(R.url?`<button class="pph" data-popen><img src="${R.url}" alt=""><span>${esc(R.prompt||DEF_T)}</span></button>`:(pkc?'':`<div class="pempty" style="margin:0 16px">${tx('pNoPhotos')}<br><br><button class="pcta" data-pwrite>${tx('pWrite')}</button></div>`))}
+function renderPprof(){const has=!!(R.url&&!R.auto);$('#ppResImg').hidden=!has;$('#ppResNo').hidden=has;if(has)$('#ppResImg').src=R.url;$('#ppResT').textContent=tx(has?'pResOn':'pResOff');$('#ppLangCur').textContent=langName(LANG);$('#ppUpd').hidden=!window.__SITE;$('#ppVer').textContent='Sundar AI · '+tx('version')+' '+APPV;renderPkProf()}
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-app]');if(a){if(a.dataset.app!==MODE)setMode(a.dataset.app);return}
   if(e.target.closest('[data-langbtn]')){langSheet();return}
   const pc=e.target.closest('[data-pcat]');if(pc){P.cat=pc.dataset.pcat;renderPhome();const ch=document.querySelector(`#pchips [data-pcat="${P.cat}"]`);ch&&ch.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});const top=$('#pchips').offsetTop-8;if($('#phomeBody').scrollTop>top)$('#phomeBody').scrollTo({top});return}
-  const pt=e.target.closest('[data-ptl]');if(pt){const t=findTile(pt.dataset.ptl);P.prompt=tPrompt(t);saveP();openSheet();return}
-  const pg=e.target.closest('[data-pgod]');if(pg){P.prompt=tx('pTB').replace('{g}',gName(G[pg.dataset.pgod]));saveP();openSheet();return}
-  if(e.target.closest('[data-pwrite]')){if(location.hash!=='#phome')go('phome',1);setTimeout(openSheet,60);return}
+  const pt=e.target.closest('[data-ptl]');if(pt){const t=findTile(pt.dataset.ptl);P.prompt=tPrompt(t);saveP();openSheet(COUPLE.has(t[0])?'couple':'one');return}
+  const pkb=e.target.closest('[data-pack]');if(pkb){P.pack=pkb.dataset.pack;openSheet('pack');return}
+  if(e.target.closest('[data-pkban]')){openSheet('pack');return}
+  if(e.target.closest('[data-pkopen]')){if(PK.imgs.length){renderPack();go('ppack')}return}
+  const pg=e.target.closest('[data-pgod]');if(pg){P.prompt=tx('pTB').replace('{g}',gName(G[pg.dataset.pgod]));saveP();openSheet('one');return}
+  if(e.target.closest('[data-pwrite]')){if(location.hash!=='#phome')go('phome',1);setTimeout(()=>openSheet('one'),60);return}
   if(e.target.closest('[data-popen]')){R.from=null;go('result');return}
   const n=e.target.closest('[data-pnav]');if(n){const to=n.dataset.pnav,cur=location.hash.slice(1);if(to===cur)return;if(to==='phome')go('phome',1);else go(to,cur!=='phome');return}
 });
